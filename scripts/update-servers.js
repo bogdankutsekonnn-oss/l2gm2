@@ -16,6 +16,7 @@ function normalizeChronicle(chr) {
   const map = {
     'c1': 'C1',
     'c4': 'C4',
+    'c4+': 'C4',
     'interlude': 'Interlude',
     'interlude+': 'Interlude+',
     'classic': 'Classic',

@@ -69,7 +69,7 @@ function cleanUrl(raw) {
   try {
     const u = new URL(raw)
     for (const k of [...u.searchParams.keys()]) {
-      if (k.startsWith('utm_') || k === 'ref' || k === 'lang') u.searchParams.delete(k)
+      if (k.startsWith('utm_') || k === 'ref' || k === 'src' || k === 'lang') u.searchParams.delete(k)
     }
     const q = u.searchParams.toString()
     return `${u.protocol}//${u.host.toLowerCase()}${u.pathname === '/' ? '' : u.pathname}${q ? '?' + q : ''}`
@@ -96,38 +96,41 @@ function parseShortDate(s) {
 }
 
 // ---------- l2pick ----------
-// Блок: <div class=titles>Секция …  затем <div class="server …"> с .name/.rate/.chronicle/.date.
-// Ссылка: /out/?url=<base64 настоящего адреса>.
+// Вёрстка с 12.2026: секции — <h2> (VIP-списки лежат в #upcoming / #opened,
+// списки по датам — в .group), карточка — <div class="server …" data-server=N>
+// с .server-name > a, .rate, .chronicle, .date-desktop (dd.mm.yy).
+// Настоящий адрес — за 302 на /out/N/go.
 function parseL2pick(html) {
   const items = []
-  const re = /class="?titles"?>([^<]*)|<div class="server[^"]*">([\s\S]*?<div class="date">[\s\S]*?<\/div>)/g
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>|id="(upcoming|opened)"|<div class="server[^"]*" data-server="(\d+)">([\s\S]*?)<\/div>/g
   let section = ''
   let m
   while ((m = re.exec(html))) {
     if (m[1] !== undefined) {
-      section = m[1].trim()
+      section = stripTags(m[1])
       continue
     }
-    const block = m[2]
-    const a = block.match(/<div class="name">[\s\S]*?<a([^>]*)>([\s\S]*?)<\/a>/)
-    if (!a) continue
-    const href = (a[1].match(/href="([^"]*)"/) || [])[1] || ''
-    let target = null
-    const b64 = href.match(/[?&]url=([^"&]+)/)
-    if (b64) {
-      try {
-        target = decodeEntities(Buffer.from(decodeURIComponent(b64[1]), 'base64').toString('utf8'))
-      } catch {}
+    if (m[2]) {
+      section = 'VIP ' + section
+      continue
     }
+    const block = m[4]
+    const a = block.match(/<a[^>]*class="[^"]*server-link[^"]*"[^>]*>([\s\S]*?)<\/a>/)
+    if (!a) continue
     items.push({
       source: 'l2pick',
       section,
       vip: /VIP/i.test(section),
-      name: cleanName(a[2]),
-      target,
-      rateText: stripTags((block.match(/<div class="rate">([\s\S]*?)<\/div>/) || [])[1] || ''),
-      chronicle: stripTags((block.match(/<div class="chronicle">([\s\S]*?)<\/div>/) || [])[1] || ''),
-      startDate: parseShortDate((block.match(/<div class="date">([\s\S]*?)<\/div>/) || [])[1] || ''),
+      eternal: /без вайп/i.test(section),
+      name: cleanName(a[1]),
+      target: `https://l2pick.com/out/${m[3]}/go`,
+      rateText: stripTags((block.match(/<span class="rate">([\s\S]*?)<\/span>/) || [])[1] || ''),
+      // «God / Main» → «God»: подтипы хроник l2pick нам не нужны.
+      chronicle: stripTags((block.match(/<span class="chronicle">([\s\S]*?)<\/span>/) || [])[1] || '').replace(
+        /\s*\/\s*main$/i,
+        '',
+      ),
+      startDate: parseShortDate((block.match(/<span class="date-desktop">([\s\S]*?)<\/span>/) || [])[1] || ''),
     })
   }
   return items
