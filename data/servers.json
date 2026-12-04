@@ -272,24 +272,6 @@
     "region": "foreign"
   },
   {
-    "id": 401,
-    "name": "WESTEROS.WS",
-    "url": "https://westeros.ws/",
-    "chronicle": "Interlude",
-    "rate": 100,
-    "startDate": "2026-11-07",
-    "cardType": "basic",
-    "icons": [],
-    "avatarUrl": null,
-    "ownerId": null,
-    "description": null,
-    "createdAt": "2026-07-10",
-    "expiresAt": null,
-    "features": [
-      "multicraft"
-    ]
-  },
-  {
     "id": 580,
     "name": "FLAURON.COM",
     "url": "https://flauron.com",
@@ -1648,6 +1630,41 @@
     "description": null,
     "createdAt": "2026-12-01",
     "expiresAt": null
+  },
+  {
+    "id": 694,
+    "name": "LASTREI",
+    "url": "https://lastrei.com",
+    "chronicle": "High Five+",
+    "rate": 300,
+    "startDate": "2026-12-11",
+    "cardType": "basic",
+    "icons": [
+      "hot-start"
+    ],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-04",
+    "expiresAt": null
+  },
+  {
+    "id": 401,
+    "name": "WESTEROS.WS",
+    "url": "https://westeros.ws/",
+    "chronicle": "Interlude",
+    "rate": 100,
+    "startDate": "2026-12-12",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-07-10",
+    "expiresAt": null,
+    "features": [
+      "multicraft"
+    ]
   },
   {
     "id": 619,
