@@ -1363,6 +1363,21 @@
     "region": "foreign"
   },
   {
+    "id": 695,
+    "name": "WALKIRYA",
+    "url": "https://walkirya.org",
+    "chronicle": "Classic",
+    "rate": 9,
+    "startDate": "2026-12-04",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-05",
+    "expiresAt": null
+  },
+  {
     "id": 666,
     "name": "MULTERIA",
     "url": "https://rework.multeria.world",
