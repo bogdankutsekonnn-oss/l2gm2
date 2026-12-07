@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink to="/" class="top-banner">
+  <a href="https://l2relic.com/?utm_source=l2gm&utm_medium=banner&utm_campaign=L2Relic" class="top-banner" target="_blank" rel="sponsored noopener">
     <NuxtImg
       v-if="bannerImage"
       :src="bannerImage"
@@ -16,7 +16,7 @@
       <span class="banner-size">1920x600px</span>
     </div>
     <div class="banner-gradient"></div>
-  </NuxtLink>
+  </a>
 </template>
 
 <script setup>
