@@ -3,7 +3,7 @@
     <NuxtImg
       v-if="bannerImage"
       :src="bannerImage"
-      alt="Рекламный баннер"
+      alt="L2Relic — Interlude PTS x3, сервер открыт с 18 сентября 2026"
       class="banner-image"
       format="webp"
       quality="80"
@@ -20,7 +20,7 @@
 </template>
 
 <script setup>
-const bannerImage = ref('/images/banner.jpg')
+const bannerImage = ref('/images/banner-l2relic.webp')
 
 const handleImageError = () => {
   // Если изображение не загрузилось, показываем placeholder
@@ -55,6 +55,7 @@ const handleImageError = () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
   position: absolute;
   top: 0;
