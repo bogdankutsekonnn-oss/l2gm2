@@ -1472,6 +1472,21 @@
     "expiresAt": null
   },
   {
+    "id": 697,
+    "name": "DIJOV",
+    "url": "https://dijov.com/",
+    "chronicle": "Interlude",
+    "rate": 1,
+    "startDate": "2026-12-07",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-07",
+    "expiresAt": null
+  },
+  {
     "id": 519,
     "name": "L2CRYSTAL.COM",
     "url": "https://l2crystal.com",
