@@ -1502,6 +1502,23 @@
     "expiresAt": null
   },
   {
+    "id": 698,
+    "name": "L2DESTINY",
+    "url": "https://l2destiny.online/",
+    "chronicle": "C4",
+    "rate": 3,
+    "startDate": "2026-12-10",
+    "cardType": "basic",
+    "icons": [
+      "bonus-start"
+    ],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-08",
+    "expiresAt": null
+  },
+  {
     "id": 589,
     "name": "ELARIA.WORLD",
     "url": "https://elaria.world",
