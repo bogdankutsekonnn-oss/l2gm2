@@ -1697,7 +1697,7 @@
     "chronicle": "Interlude",
     "rate": 1,
     "startDate": "2026-12-18",
-    "cardType": "premium",
+    "cardType": "vip",
     "icons": [
       "hot-start"
     ],
@@ -1942,7 +1942,7 @@
     "chronicle": "High Five",
     "rate": 55,
     "startDate": "2026-12-25",
-    "cardType": "basic",
+    "cardType": "premium",
     "icons": [
       "bonus-start"
     ],
