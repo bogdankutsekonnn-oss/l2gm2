@@ -1,9 +1,9 @@
 <template>
-  <a href="https://l2relic.com/?utm_source=l2gm&utm_medium=banner&utm_campaign=L2Relic" class="top-banner" target="_blank" rel="sponsored noopener">
+  <a href="https://menaris.net/ru?ref=T93Z86Z7" class="top-banner" target="_blank" rel="sponsored noopener">
     <NuxtImg
       v-if="bannerImage"
       :src="bannerImage"
-      alt="L2Relic — Interlude PTS x3, сервер открыт с 18 сентября 2026"
+      alt="Menaris — Interlude x1, старт 18 декабря 2026"
       class="banner-image"
       format="webp"
       quality="80"
@@ -20,7 +20,7 @@
 </template>
 
 <script setup>
-const bannerImage = ref('/images/banner-l2relic.webp')
+const bannerImage = ref('/images/banner-menaris.webp')
 
 const handleImageError = () => {
   // Если изображение не загрузилось, показываем placeholder

@@ -54,14 +54,14 @@
 
     <div class="filter-section">
       <a
-        href="https://l2.pm/?utm_source=l2gm&utm_medium=banner&utm_campaign=L2PM"
+        href="https://menaris.net/ru?ref=T93Z86Z7"
         class="promo-banner"
         target="_blank"
         rel="sponsored nofollow noopener"
       >
         <img
-          src="/images/promo-l2pm.jpg"
-          alt="L2.PM Prime — сервер Lineage 2 High Five x100, открытие 25 сентября 2026 в 20:00"
+          src="/images/promo-menaris.webp"
+          alt="Menaris — сервер Lineage 2 Interlude x1, старт 18 декабря 2026"
           class="promo-image"
           width="240"
           height="400"
