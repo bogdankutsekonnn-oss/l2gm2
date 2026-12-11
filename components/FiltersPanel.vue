@@ -54,7 +54,7 @@
 
     <div class="filter-section">
       <a
-        href="https://menaris.net/ru?ref=T93Z86Z7"
+        href="https://menaris.net/ru?ref=DD3D6PDD"
         class="promo-banner"
         target="_blank"
         rel="sponsored nofollow noopener"
