@@ -1,12 +1,10 @@
 <template>
   <a href="https://menaris.net/ru?ref=T93Z86Z7" class="top-banner" target="_blank" rel="sponsored noopener">
-    <NuxtImg
+    <img
       v-if="bannerImage"
       :src="bannerImage"
       alt="Menaris — Interlude x1, старт 18 декабря 2026"
       class="banner-image"
-      format="webp"
-      quality="80"
       loading="eager"
       fetchpriority="high"
       @error="handleImageError"
