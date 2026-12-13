@@ -1906,6 +1906,23 @@
     "region": "foreign"
   },
   {
+    "id": 721,
+    "name": "2LINEAGE.RU",
+    "url": "https://2lineage.ru/?la2top=l2gm.com",
+    "chronicle": "Interlude",
+    "rate": 50,
+    "startDate": "2026-12-19",
+    "cardType": "basic",
+    "icons": [
+      "hot-start"
+    ],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-13",
+    "expiresAt": null
+  },
+  {
     "id": 671,
     "name": "LU4.ORG",
     "url": "https://lu4.org",
