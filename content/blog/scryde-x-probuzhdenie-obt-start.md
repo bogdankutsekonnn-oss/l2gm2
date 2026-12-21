@@ -2,7 +2,7 @@
 title: 'Скрайд X «Пробуждение»: ОБТ с 25 декабря, старт 8 января'
 description: 'Скрайд X x1 стартует 8 января 2027 года в 20:00 МСК. Расписание двух этапов ОБТ, капы уровней и доступная экипировка.'
 category: 'Новости'
-image: '/images/blog/scryde-x-probuzhdenie-obt-start.jpg'
+image: '/images/blog/scryde-x-probuzhdenie-obt-start-v2.jpg'
 date: 2026-12-21
 slug: 'scryde-x-probuzhdenie-obt-start'
 ---

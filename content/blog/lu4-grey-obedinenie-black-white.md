@@ -2,7 +2,7 @@
 title: 'LU4 объединила Black и White: что нужно знать игрокам Grey'
 description: '21 декабря Black и White объединили в Grey. Где найти всех персонажей, как работает перенос и что случилось с лотами в Таверне.'
 category: 'Новости'
-image: '/images/blog/lu4-grey-obedinenie-black-white.jpg'
+image: '/images/blog/lu4-grey-obedinenie-black-white-v2.jpg'
 date: 2026-12-21
 slug: 'lu4-grey-obedinenie-black-white'
 ---

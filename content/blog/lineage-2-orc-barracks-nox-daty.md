@@ -2,7 +2,7 @@
 title: 'Фогейм назвал даты обновлений Lineage 2: Orc Barracks для Legacy и Nox для Main'
 description: 'Orc Barracks выйдет в Lineage 2 Legacy 27 января 2027 года, а Nox для Main — 3 февраля. Что изменится в каждой версии.'
 category: 'Новости'
-image: '/images/blog/lineage-2-orc-barracks-nox-daty.jpg'
+image: '/images/blog/lineage-2-orc-barracks-nox-daty-v2.jpg'
 date: 2026-12-21
 slug: 'lineage-2-orc-barracks-nox-daty'
 ---

@@ -2,7 +2,7 @@
 title: 'На L2Reborn Legacy идёт первый рождественский ивент'
 description: 'На Reborn Legacy до 30 декабря идёт рождественский ивент. Как собрать ёлку и на что обменять её у помощника Санты.'
 category: 'Новости'
-image: '/images/blog/l2reborn-legacy-rozhdestvenskiy-ivent.jpg'
+image: '/images/blog/l2reborn-legacy-rozhdestvenskiy-ivent-v2.jpg'
 date: 2026-12-21
 slug: 'l2reborn-legacy-rozhdestvenskiy-ivent'
 ---
