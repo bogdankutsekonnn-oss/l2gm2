@@ -1593,6 +1593,23 @@
     "expiresAt": null
   },
   {
+    "id": 722,
+    "name": "LUNAMZ",
+    "url": "https://lunamz.ru/",
+    "chronicle": "Interlude",
+    "rate": 100,
+    "startDate": "2026-12-15",
+    "cardType": "basic",
+    "icons": [
+      "obt"
+    ],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-21",
+    "expiresAt": null
+  },
+  {
     "id": 682,
     "name": "L2HEAVY.COM",
     "url": "https://l2heavy.com",
