@@ -2,7 +2,7 @@
 title: 'BOH PTS x7 (ВОН ПТС): гайд по старту — споты и классы Lineage 2'
 description: 'Гайд по старту на BOH PTS (ВОН ПТС) x7 в Lineage 2: где фармить сольником, реагенты в Blazing Swamp, какие классы брать для соло-крабинга и как заработать адену пассивно.'
 category: 'Гайды'
-image: '/images/blog/boh_farm.jpg'
+image: '/images/blog/gajd-na-start-boh-pts-x7-v2.jpg'
 date: 2026-06-03
 slug: 'gajd-na-start-boh-pts-x7'
 faq:

@@ -5,7 +5,7 @@ date: 2026-05-21
 slug: 'elmorelab-startuet-erica-x3-interlude'
 category: 'Новости'
 server: 'elmorelab'
-image: '/images/news/ericax3.jpg'
+image: '/images/blog/elmorelab-startuet-erica-x3-interlude-v2.jpg'
 ---
 
 ⚠️ **СТАРТУЕМ** ⚠️ Команда ElmoreLab открывает новый сервер Erica x3 — проект на хронике [Interlude](/chronicle/interlude/) с упором на долгую и размеренную игру.

@@ -5,7 +5,7 @@ date: 2026-05-20
 slug: 'pochemu-umer-scryde-x-razbor-essence'
 category: 'Новости'
 server: 'scryde'
-image: '/images/news/scryde-x.jpg'
+image: '/images/blog/pochemu-umer-scryde-x-razbor-essence-v2.jpg'
 ---
 
 На YouTube вышел новый ролик от Vanya Balaklava, посвящённый пути сервера Scryde X (Скрайд). В видео автор разбирает, как один из заметных проектов [Lineage 2](/) прошёл свой жизненный цикл, какие решения влияли на интерес игроков и какую роль во всём этом сыграли механики Essence.

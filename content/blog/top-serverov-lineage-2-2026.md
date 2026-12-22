@@ -2,7 +2,7 @@
 title: 'Топ серверов Lineage 2 в 2026 году — лучшие проекты по онлайну'
 description: 'Подробный рейтинг лучших серверов Lineage 2 в 2026 году. Разбираем топ проектов по хроникам Interlude, High Five, Essence и Classic — онлайн, рейты, донат и PvP.'
 category: 'Обзоры'
-image: '/images/blog/top-2026.png'
+image: '/images/blog/top-serverov-lineage-2-2026-v2.jpg'
 date: 2026-04-17
 slug: 'top-serverov-lineage-2-2026'
 ---

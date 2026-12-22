@@ -2,7 +2,7 @@
 title: 'Lineage 2: BASIC — NC анонсировала сервер «Глудин» в Корее'
 description: 'NC анонсировала Lineage 2: BASIC к 23-летию игры: новый корейский сервер «Глудин» стартует 28 октября 2026. Концепция Standard, Simple, Slow, новый класс и расписание анонсов.'
 category: 'Новости'
-image: '/images/blog/lineage-2-basic.jpg'
+image: '/images/blog/lineage-2-basic-anons-server-gludin-v2.jpg'
 date: 2026-10-12
 updated: 2026-10-13
 slug: 'lineage-2-basic-anons-server-gludin'

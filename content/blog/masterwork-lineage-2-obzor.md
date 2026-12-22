@@ -2,7 +2,7 @@
 title: 'MasterWork (Мастерворк) в Lineage 2 — обзор проекта и связь с Lu4'
 description: 'MasterWork в Lineage 2 — сезонный проект от E-Global с 2020 года. История 6 сезонов, философия нулевой толерантности и связь с Lu4 на Unreal Engine 5.'
 category: 'Обзоры'
-image: '/images/blog/masterwork-obzor.png'
+image: '/images/blog/masterwork-lineage-2-obzor-v2.jpg'
 date: 2026-06-04
 slug: 'masterwork-lineage-2-obzor'
 faq:

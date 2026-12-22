@@ -5,7 +5,7 @@ date: 2026-06-03
 slug: 'l2reborn-legacy-server-ot-c1-do-high-five'
 category: 'Новости'
 server: 'reborn'
-image: '/images/news/reborn-legacy.jpg'
+image: '/images/blog/l2reborn-legacy-server-ot-c1-do-high-five-v2.jpg'
 ---
 
 В комьюнити **L2Reborn** активно обсуждают новый проект — сервер **Legacy**. По текущей информации, он может стать одним из самых масштабных запусков в истории Reborn и фактически **последним большим сервером команды** во вселенной [Lineage 2](/).

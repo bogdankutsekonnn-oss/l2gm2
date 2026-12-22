@@ -2,7 +2,7 @@
 title: 'Топ-5 багов в Lineage 2: от макросов до проходов сквозь замок'
 description: 'Разбор пяти самых известных багов Lineage 2 (л2): автоохота через макросы C2, проход сквозь ворота замков, заточка на cost, баг Майт vs Кэнсел и С-кристаллы Prelude.'
 category: 'Статьи'
-image: '/images/blog/top-5-bagov.jpg'
+image: '/images/blog/top-5-bagov-v-lineage-2-v2.jpg'
 date: 2026-06-03
 slug: 'top-5-bagov-v-lineage-2'
 faq:

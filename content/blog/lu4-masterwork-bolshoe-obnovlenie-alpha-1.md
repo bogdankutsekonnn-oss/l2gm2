@@ -6,7 +6,7 @@ updated: 2026-06-04
 slug: 'lu4-masterwork-bolshoe-obnovlenie-alpha-1'
 category: 'Новости'
 server: 'lu4'
-image: '/images/news/lu4_update.jpg'
+image: '/images/blog/lu4-masterwork-bolshoe-obnovlenie-alpha-1-v2.jpg'
 ---
 
 Проект **Lu4 от MasterWork** (он же «Луч», команда E-Global) выпускает крупнейшее обновление за свою историю — **Первую Альфу на Unreal Engine 5**. Дата заявлена официально: **12 июня 2026 года**. Сначала апдейт устанавливают на действующий сервер (Гамма), а уже после этого можно ждать анонсы новых серверов.

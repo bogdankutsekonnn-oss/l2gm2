@@ -2,7 +2,7 @@
 title: 'Lu4 (Lineage 2): как заработать первую адену на старте'
 description: 'Гайд по старту на Луче (Lu4): где фармить первую адену, споты для спойлера-гнома и основного персонажа, цены на ресурсы и какие квесты делать.'
 category: 'Гайды'
-image: '/images/blog/lu4_kogo_vibrat.jpg'
+image: '/images/blog/lu4-kak-zarabotat-pervuyu-adenu-v2.jpg'
 date: 2026-05-21
 slug: 'lu4-kak-zarabotat-pervuyu-adenu'
 faq:
