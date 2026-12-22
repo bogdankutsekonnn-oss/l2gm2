@@ -1,10 +1,18 @@
 ---
-title: 'Фогейм назвал даты обновлений Lineage 2: Orc Barracks для Legacy и Nox для Main'
-description: 'Orc Barracks выйдет в Lineage 2 Legacy 27 января 2027 года, а Nox для Main — 3 февраля. Что изменится в каждой версии.'
+title: "Lineage 2: даты Orc Barracks для Legacy и Nox для Main в РФ"
+description: "Фогейм выпустит Orc Barracks для Lineage 2 Legacy 27 января и Nox для Main 3 февраля 2027 года. Новые зоны, класс Нокс, прокачка и календарь обновлений."
 category: 'Новости'
 image: '/images/blog/lineage-2-orc-barracks-nox-daty-v2.jpg'
 date: 2026-12-21
 slug: 'lineage-2-orc-barracks-nox-daty'
+updated: 2026-12-22
+faq:
+  - q: "Когда выйдет Orc Barracks в России?"
+    a: "27 января 2027 года на официальных серверах Lineage 2 Legacy."
+  - q: "Когда появится класс Нокс в Lineage 2 Main?"
+    a: "Обновление Nox анонсировано на 3 февраля 2027 года."
+  - q: "Относится ли Nox к российскому Lite?"
+    a: "Нет. Nox — патч Main, а запуск Lite анонсирован отдельно на 17 февраля."
 ---
 
 После анонса Lite Фогейм раскрыл даты ещё двух зимних обновлений. Первой обновится **Lineage 2 Legacy**: патч **Orc Barracks** выйдет **27 января 2027 года**. Через неделю, **3 февраля**, обновление **Nox** получит **Lineage 2 Main**.
@@ -17,6 +25,14 @@ slug: 'lineage-2-orc-barracks-nox-daty'
 
 В Main главное нововведение — **Нокс**, новый класс убийцы. В том же патче Фогейм обещает изменения для ряда существующих классов, обновлённые зоны охоты и полевого босса Каллакса.
 
-Это два разных патча для разных версий игры. Третья дата в календаре Фогейма — **17 февраля**, когда откроются серверы [Lineage 2 Lite](/blog/lineage-2-lite-v-rossii/) и обновится Essence.
+## Календарь обновлений официальной Л2
+
+| Версия | Дата | Главное |
+| --- | --- | --- |
+| Legacy | 27 января | Orc Barracks, новые условия прокачки |
+| Main | 3 февраля | Нокс и изменения охотничьих зон |
+| Lite / Essence | 17 февраля | Открытие Lite и обновление Bartz для Essence |
+
+Это разные версии игры, и списки изменений не взаимозаменяемы. Если интересует именно Essence, сначала ознакомьтесь с [отличиями Essence от классической Lineage 2](/blog/essence-lineage-2-otlichiya-ot-klassiki/). Третья дата в календаре Фогейма — **17 февраля**, когда откроются серверы [Lineage 2 Lite](/blog/lineage-2-lite-v-rossii/) и обновится Essence.
 
 [Анонс Фогейма](https://max.ru/lineage2official/AaKDQW5wLso)
