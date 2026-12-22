@@ -2,7 +2,7 @@
 title: 'New Lineage 2 Servers in July 2026 — Launch Announcements'
 description: 'The current list of new L2 servers for July 2026: Interlude, High Five, Essence, and Classic with launch dates, rates, and commentary. Updated weekly.'
 category: 'News'
-image: '/images/blog/july-2026.png'
+image: '/images/blog/july-2026-v2.jpg'
 date: 2026-07-05
 slug: 'new-lineage-2-servers-july-2026'
 translationKey: 'novye-servera-lineage-2-iyul-2026'

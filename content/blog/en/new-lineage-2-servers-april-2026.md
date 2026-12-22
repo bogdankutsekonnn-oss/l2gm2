@@ -2,7 +2,7 @@
 title: 'New Lineage 2 Servers in April–May 2026 — Launch Announcements'
 description: 'Current list of new Lineage 2 servers for April and May 2026. Interlude, High Five, Essence with launch dates, rates, and features. Updated weekly.'
 category: 'News'
-image: '/images/blog/april-2026.png'
+image: '/images/blog/april-2026-v2.jpg'
 date: 2026-04-17
 slug: 'new-lineage-2-servers-april-2026'
 translationKey: 'novye-servera-lineage-2-aprel-2026'

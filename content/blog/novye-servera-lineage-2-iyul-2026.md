@@ -2,7 +2,7 @@
 title: 'Новые сервера Lineage 2 в июле 2026 — анонсы открытий'
 description: 'Актуальный список новых серверов Л2 на июль 2026: Interlude, High Five, Essence и Classic с датами открытия, рейтами и комментариями. Обновляется еженедельно.'
 category: 'Новости'
-image: '/images/blog/july-2026.png'
+image: '/images/blog/july-2026-v2.jpg'
 date: 2026-07-05
 slug: 'novye-servera-lineage-2-iyul-2026'
 faq:

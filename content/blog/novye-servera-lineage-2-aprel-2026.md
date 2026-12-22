@@ -2,7 +2,7 @@
 title: 'Новые сервера Lineage 2 в апреле-мае 2026 — анонсы открытий'
 description: 'Актуальный список новых серверов Lineage 2 на апрель и май 2026. Interlude, High Five, Essence с датами открытия, рейтами и особенностями. Обновляется еженедельно.'
 category: 'Новости'
-image: '/images/blog/april-2026.png'
+image: '/images/blog/april-2026-v2.jpg'
 date: 2026-04-17
 slug: 'novye-servera-lineage-2-aprel-2026'
 ---
