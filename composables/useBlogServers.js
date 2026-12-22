@@ -35,6 +35,7 @@ export const BLOG_SERVERS = [
     keywords:
       'lu4 lineage 2, lu4 новости, lu4 гайды, masterwork lineage 2, lu4 таланты, lu4 grey',
     slugs: [
+      'lu4-plechi-a-grade-28-dekabrya',
       'lu4-grey-obedinenie-black-white',
       'lu4-talanty-ochki-sab-klassy',
       'lu4-masterwork-bolshoe-obnovlenie-alpha-1',
@@ -53,6 +54,7 @@ export const BLOG_SERVERS = [
       'Статьи и новости про BOH PTS: гайд по старту на x7, фарм адены, выбор класса и разбор механики рыбалки.',
     keywords: 'boh pts, boh pts x7, boh pts гайд, вон птс lineage 2',
     slugs: [
+      'boh-pts-obedinenie-oldschool-phenomenon',
       'rybalka-na-boh-pts-x7',
       'gajd-na-start-boh-pts-x7',
     ],
@@ -97,6 +99,7 @@ export const BLOG_SERVERS = [
       'Материалы про ElmoreLab: открытие серверов Interlude, новости администрации и главные события проекта.',
     keywords: 'elmorelab, elmorelab новости, elmorelab erica, elmorelab lineage 2',
     slugs: [
+      'elmorelab-bartz-x3-gracia-part-1',
       'elmorelab-prodan-gukachu',
       'elmorelab-startuet-erica-x3-interlude',
     ],
