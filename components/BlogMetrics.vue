@@ -3,7 +3,7 @@
     <span
       class="blog-metrics__views"
       role="img"
-      :aria-label="`Просмотры: ${formattedViews}`"
+      :aria-label="$t('blog.viewsAria', { n: formattedViews })"
     >
       <svg
         aria-hidden="true"
@@ -26,7 +26,7 @@
       v-if="full"
       class="blog-metrics__reactions blog-metrics__reactions--full"
       role="group"
-      aria-label="Реакции"
+      :aria-label="$t('blog.reactionsAria')"
     >
       <button
         v-for="(emoji, idx) in emojis"
@@ -34,7 +34,7 @@
         type="button"
         class="blog-metrics__btn"
         :aria-pressed="currentChoice === idx ? 'true' : 'false'"
-        :aria-label="`${labels[idx]}, ${stats.reactions[idx]}`"
+        :aria-label="`${localizedLabels[idx]}, ${stats.reactions[idx]}`"
         @click.stop="onSelect(idx)"
       >
         <span class="blog-metrics__emoji">{{ emoji }}</span>
@@ -46,7 +46,7 @@
       v-else
       class="blog-metrics__reactions"
       role="group"
-      aria-label="Реакции"
+      :aria-label="$t('blog.reactionsAria')"
     >
       <button
         ref="triggerRef"
@@ -54,7 +54,7 @@
         class="blog-metrics__btn"
         :class="{ 'is-reacted': currentChoice !== null }"
         :aria-expanded="pickerOpen ? 'true' : 'false'"
-        :aria-label="`Выбрать реакцию, всего ${totalReactions}`"
+        :aria-label="$t('blog.pickReactionAria', { n: totalReactions })"
         @click.stop="togglePicker"
       >
         <span class="blog-metrics__emoji">{{ topEmojis }}</span>
@@ -69,7 +69,7 @@
         class="blog-reaction-picker"
         :style="pickerStyle"
         role="group"
-        aria-label="Выбор реакции"
+        :aria-label="$t('blog.reactionPickerAria')"
         @click.stop
       >
         <button
@@ -78,7 +78,7 @@
           type="button"
           class="blog-metrics__btn blog-reaction-picker__btn"
           :aria-pressed="currentChoice === idx ? 'true' : 'false'"
-          :aria-label="`${labels[idx]}, ${stats.reactions[idx]}`"
+          :aria-label="`${localizedLabels[idx]}, ${stats.reactions[idx]}`"
           @click="onSelect(idx)"
         >
           <span class="blog-metrics__emoji">{{ emoji }}</span>
@@ -96,13 +96,18 @@ const props = defineProps({
   hero: { type: Boolean, default: false },
 })
 
+const { isEn, langTag } = useSiteLocale()
 const { getStats, getChoice, prefetchKeys, toggleReaction, emojis, labels } = useBlogMetrics()
+
+const localizedLabels = computed(() =>
+  isEn.value ? ['Like', 'Fire', 'Love', 'Wow'] : labels
+)
 
 const stats = computed(() => getStats(props.postKey))
 const currentChoice = computed(() => getChoice(props.postKey))
 
 const formattedViews = computed(() =>
-  (stats.value.views || 0).toLocaleString('ru-RU')
+  (stats.value.views || 0).toLocaleString(langTag.value)
 )
 
 const totalReactions = computed(() =>

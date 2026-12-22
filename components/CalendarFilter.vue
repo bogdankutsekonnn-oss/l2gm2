@@ -18,7 +18,7 @@
         :is="day.hasServers ? resolveComponent('NuxtLink') : 'span'"
         v-for="(day, index) in calendarDays"
         :key="index"
-        :to="day.hasServers ? `/date/${day.fullDate}/` : undefined"
+        :to="day.hasServers ? lp(`/date/${day.fullDate}/`) : undefined"
         :class="[
           'day-cell',
           {
@@ -47,6 +47,7 @@ const props = defineProps({
 })
 
 const route = useRoute()
+const { lp, isEn } = useSiteLocale()
 
 // Получить текущую дату в московском времени (UTC+3)
 const getMoscowNow = () => {
@@ -61,17 +62,20 @@ const moscowNow = getMoscowNow()
 const currentMonth = ref(moscowNow.getMonth())
 const currentYear = ref(moscowNow.getFullYear())
 
-// Названия месяцев
-const monthNames = [
-  'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
-  'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
-]
+// Названия месяцев и дней недели по локали
+const monthNames = computed(() =>
+  isEn.value
+    ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+)
 
-// Дни недели
-const weekDays = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс']
+const weekDays = computed(() =>
+  isEn.value
+    ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+    : ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс']
+)
 
-// Название текущего месяца
-const monthName = computed(() => monthNames[currentMonth.value])
+const monthName = computed(() => monthNames.value[currentMonth.value])
 
 // Даты с серверами (Set для быстрого поиска)
 const serverDates = computed(() => {

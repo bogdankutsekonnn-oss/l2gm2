@@ -2,9 +2,17 @@
   <div class="error-page" data-error-page="true">
     <div class="error-container">
       <span class="error-code">{{ error?.statusCode || 404 }}</span>
-      <h1 class="error-title">Страница не найдена</h1>
-      <p class="error-text">Возможно, страница была удалена или вы перешли по неверной ссылке</p>
-      <NuxtLink to="/" class="error-btn">На главную</NuxtLink>
+      <h1 class="error-title">{{ isEn ? 'Page Not Found' : 'Страница не найдена' }}</h1>
+      <p class="error-text">
+        {{
+          isEn
+            ? 'The page may have been removed or the link you followed is broken.'
+            : 'Возможно, страница была удалена или вы перешли по неверной ссылке'
+        }}
+      </p>
+      <NuxtLink :to="isEn ? '/en/' : '/'" class="error-btn">
+        {{ isEn ? 'Back to Home' : 'На главную' }}
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -14,18 +22,17 @@ const props = defineProps({
   error: Object,
 })
 
+const route = useRoute()
+const isEn = computed(() => route.path === '/en' || route.path.startsWith('/en/'))
+
 // Страница ошибки не должна попадать в индекс ни при каких обстоятельствах.
-// Даже если она случайно запечётся в статику под адресом реальной страницы
-// (как в августе 2026, когда 13 адресов уехали на прод с кодом 200 и этим
-// заголовком), noindex не даст поисковику взять её в выдачу.
-// useRobotsRule перебивает и мету, которую @nuxtjs/robots вставляет через
-// nitro-хук, и глобальную мету robots из nuxt.config — одного useHead мало.
 useRobotsRule('noindex, nofollow')
 
-useHead({
-  title: 'Страница не найдена | L2GM',
+useHead(() => ({
+  htmlAttrs: { lang: isEn.value ? 'en' : 'ru' },
+  title: isEn.value ? 'Page Not Found | L2GM' : 'Страница не найдена | L2GM',
   meta: [{ name: 'robots', content: 'noindex, nofollow' }],
-})
+}))
 </script>
 
 <style scoped>

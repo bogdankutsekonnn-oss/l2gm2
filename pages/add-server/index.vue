@@ -3,12 +3,12 @@
     <div class="page-wrapper">
       <Breadcrumbs />
       <div class="page-header">
-        <h1>Добавить сервер Lineage 2</h1>
+        <h1>{{ $t('addServer.h1') }}</h1>
       </div>
 
       <!-- Кнопка фильтров (только мобильный) -->
       <button class="filters-mobile-btn" @click="filtersOpen = true">
-        <span>Фильтры</span>
+        <span>{{ $t('common.filters') }}</span>
         <svg
           width="24"
           height="24"
@@ -29,8 +29,18 @@
           <div class="form-top-blocks">
             <!-- Правила публикации -->
             <div class="info-block">
-              <h3 class="info-block__title">Правила публикации</h3>
-              <ul class="info-block__list">
+              <h3 class="info-block__title">{{ $t('addServer.rulesTitle') }}</h3>
+              <ul v-if="isEn" class="info-block__list">
+                <li>All new server submissions go through manual moderation.</li>
+                <li>Before submitting, place our L2GM button on your server's homepage.</li>
+                <li>Keep the button intact for the entire listing period.</li>
+                <li>
+                  Listings are governed by our
+                  <NuxtLink :to="lp('/rules/')" class="info-block__link">Listing Rules</NuxtLink>.
+                </li>
+                <li>Administration reserves the right to decline or remove any listing.</li>
+              </ul>
+              <ul v-else class="info-block__list">
                 <li>Все новые заявки проходят ручную модерацию.</li>
                 <li>
                   Перед добавлением сервера разместите нашу кнопку на главной
@@ -42,7 +52,7 @@
                 </li>
                 <li>
                   Размещение регулируется
-                  <NuxtLink to="/rules/" class="info-block__link"
+                  <NuxtLink :to="lp('/rules/')" class="info-block__link"
                     >Правилами размещения</NuxtLink
                   >.
                 </li>
@@ -55,25 +65,24 @@
 
             <!-- Кнопка для сайта -->
             <div class="info-block">
-              <h3 class="info-block__title">Кнопка для сайта сервера</h3>
+              <h3 class="info-block__title">{{ $t('addServer.buttonTitle') }}</h3>
               <p class="info-block__desc">
-                Скопируйте HTML-код и вставьте перед закрывающим тегом
-                &lt;/body&gt; или в нужный блок шаблона.
+                {{ $t('addServer.buttonDesc') }}
               </p>
               <div class="site-button-preview">
                 <a
-                  href="https://l2gm.com/"
+                  :href="isEn ? 'https://l2gm.com/en/' : 'https://l2gm.com/'"
                   target="_blank"
                   class="site-button-link"
                 >
                   <img
                     src="/button.png"
-                    alt="L2GM — Новые сервера Lineage 2"
+                    :alt="$t('nav.homeAlt')"
                     class="site-button-img"
                   />
                 </a>
                 <span class="site-button-preview__hint"
-                  >Так будет выглядеть кнопка на вашем сайте</span
+                  >{{ $t('addServer.buttonPreviewHint') }}</span
                 >
               </div>
               <div class="site-button-code" @click="selectCode">
@@ -119,7 +128,7 @@
                     stroke-linejoin="round"
                   />
                 </svg>
-                {{ copied ? 'Скопировано!' : 'Копировать код' }}
+                {{ copied ? $t('addServer.copied') : $t('addServer.copyCode') }}
               </button>
             </div>
           </div>
@@ -129,14 +138,14 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">1</span>
-                <label class="form-row__label">Название сервера</label>
+                <label class="form-row__label">{{ $t('addServer.serverName') }}</label>
               </div>
               <div class="form-row__input">
                 <input
                   v-model="form.serverName"
                   type="text"
                   class="input"
-                  placeholder="Например: MyServer"
+                  :placeholder="$t('addServer.serverNamePlaceholder')"
                   required
                 />
               </div>
@@ -145,19 +154,18 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">2</span>
-                <label class="form-row__label">Сайт сервера</label>
+                <label class="form-row__label">{{ $t('addServer.serverUrl') }}</label>
               </div>
               <div class="form-row__input">
                 <input
                   v-model="form.serverUrl"
                   type="url"
                   class="input"
-                  placeholder="Например: https://my.server.com/"
+                  :placeholder="$t('addServer.serverUrlPlaceholder')"
                   required
                 />
                 <p class="form-row__hint">
-                  Укажите адрес главной страницы. Ссылки на файлы и страницы
-                  загрузки не принимаются.
+                  {{ $t('addServer.serverUrlHint') }}
                 </p>
                 <p v-if="urlError" class="form-row__error">{{ urlError }}</p>
               </div>
@@ -166,7 +174,7 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">3</span>
-                <label class="form-row__label">Дата открытия</label>
+                <label class="form-row__label">{{ $t('addServer.openDate') }}</label>
               </div>
               <div class="form-row__input">
                 <input v-model="form.serverDate" type="date" class="input" required />
@@ -176,11 +184,11 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">4</span>
-                <label class="form-row__label">Хроники</label>
+                <label class="form-row__label">{{ $t('addServer.chronicles') }}</label>
               </div>
               <div class="form-row__input">
                 <select v-model="form.serverChronicle" class="select" required>
-                  <option value="" disabled>Выбрать хроники</option>
+                  <option value="" disabled>{{ $t('addServer.selectChronicle') }}</option>
                   <option
                     v-for="chronicle in chronicles"
                     :key="chronicle.id"
@@ -195,14 +203,14 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">5</span>
-                <label class="form-row__label">Рейты</label>
+                <label class="form-row__label">{{ $t('addServer.rates') }}</label>
               </div>
               <div class="form-row__input">
                 <input
                   v-model="form.serverRate"
                   type="text"
                   class="input"
-                  placeholder="Числом или RVR / GVE"
+                  :placeholder="$t('addServer.ratesPlaceholder')"
                   required
                 />
               </div>
@@ -211,7 +219,7 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">6</span>
-                <label class="form-row__label">Тип сервера</label>
+                <label class="form-row__label">{{ $t('addServer.serverType') }}</label>
               </div>
               <div class="form-row__chips">
                 <button
@@ -232,7 +240,7 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">7</span>
-                <label class="form-row__label">Дополнительно</label>
+                <label class="form-row__label">{{ $t('addServer.extras') }}</label>
               </div>
               <div class="form-row__chips">
                 <button
@@ -254,7 +262,7 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">8</span>
-                <label class="form-row__label">Email</label>
+                <label class="form-row__label">{{ $t('addServer.email') }}</label>
               </div>
               <div class="form-row__input">
                 <input
@@ -270,14 +278,14 @@
             <div class="form-row">
               <div class="form-row__header">
                 <span class="form-row__num">9</span>
-                <label class="form-row__label">Контакты</label>
+                <label class="form-row__label">{{ $t('addServer.contacts') }}</label>
               </div>
               <div class="form-row__input">
                 <input
                   v-model="form.contacts"
                   type="text"
                   class="input"
-                  placeholder="Telegram / VK / Whats'app"
+                  :placeholder="$t('addServer.contactsPlaceholder')"
                   required
                 />
               </div>
@@ -285,7 +293,7 @@
 
             <!-- Превью карточки -->
             <div class="card-preview">
-              <div class="card-preview__label">Превью карточки</div>
+              <div class="card-preview__label">{{ $t('addServer.cardPreview') }}</div>
               <div class="card-preview__wrap">
                 <ServerCard :server="previewServer" />
               </div>
@@ -294,9 +302,14 @@
             <div class="form-consents">
               <label class="form-consent">
                 <input v-model="form.rulesAccepted" type="checkbox" required />
-                <span>
+                <span v-if="isEn">
+                  I accept the
+                  <NuxtLink :to="lp('/rules/')" target="_blank" class="info-block__link">Listing Rules</NuxtLink>
+                  and confirm that I am authorized to represent this project and that its website does not infringe third-party rights.
+                </span>
+                <span v-else>
                   Я принимаю
-                  <NuxtLink to="/rules/" target="_blank" class="info-block__link"
+                  <NuxtLink :to="lp('/rules/')" target="_blank" class="info-block__link"
                     >Правила размещения</NuxtLink
                   >
                   и подтверждаю, что вправе действовать от имени проекта, а
@@ -306,9 +319,9 @@
               <label class="form-consent">
                 <input v-model="form.consent" type="checkbox" required />
                 <span>
-                  Я даю
-                  <NuxtLink to="/consent/" target="_blank" class="info-block__link"
-                    >согласие на обработку персональных данных</NuxtLink
+                  {{ $t('about.consentBefore') }}
+                  <NuxtLink :to="lp('/consent/')" target="_blank" class="info-block__link"
+                    >{{ $t('about.consentLink') }}</NuxtLink
                   >.
                 </span>
               </label>
@@ -323,13 +336,13 @@
               class="btn-primary btn-submit"
               :disabled="isSubmitting || !form.rulesAccepted || !form.consent"
             >
-              {{ isSubmitting ? 'Отправка...' : 'Добавить сервер' }}
+              {{ isSubmitting ? $t('addServer.submitting') : $t('addServer.submit') }}
             </button>
           </form>
 
           <!-- FAQ -->
           <div class="faq-section">
-            <h2 class="faq-section__title">Часто задаваемые вопросы</h2>
+            <h2 class="faq-section__title">{{ $t('common.faqTitle') }}</h2>
             <div class="faq-list">
               <div
                 v-for="(item, index) in faqItems"
@@ -388,7 +401,7 @@
             >
               <div class="filters-drawer">
                 <div class="filters-drawer__header">
-                  <span>Фильтры</span>
+                  <span>{{ $t('common.filters') }}</span>
                   <button
                     class="filters-drawer__close"
                     @click="filtersOpen = false"
@@ -419,7 +432,7 @@
       </div>
 
       <!-- SEO -->
-      <SeoSection title="Добавить сервер Lineage 2 на L2GM" :text="seoText" />
+      <SeoSection :title="$t('addServer.seoTitle')" :text="seoText" />
     </div>
   </div>
 </template>
@@ -427,6 +440,7 @@
 <script setup>
 import { calculateExpiresAt } from '~/utils/dateUtils'
 
+const { isEn, lp, t } = useSiteLocale()
 const { getChronicles } = useFilters()
 
 const chronicles = getChronicles()
@@ -435,11 +449,15 @@ const copied = ref(false)
 
 const codeBlock = ref(null)
 
-const siteButtonCode = `<a href="https://l2gm.com/" target="_blank" rel="noopener" title="L2GM — Новые сервера Lineage 2" style="display:inline-block"><img src="https://l2gm.com/button.png" alt="L2GM — Новые сервера Lineage 2" width="174" height="31" style="border:0" /></a>`
+const siteButtonCode = computed(() =>
+  isEn.value
+    ? `<a href="https://l2gm.com/en/" target="_blank" rel="noopener" title="L2GM — New Lineage 2 Private Servers" style="display:inline-block"><img src="https://l2gm.com/button.png" alt="L2GM — New Lineage 2 Private Servers" width="174" height="31" style="border:0" /></a>`
+    : `<a href="https://l2gm.com/" target="_blank" rel="noopener" title="L2GM — Новые сервера Lineage 2" style="display:inline-block"><img src="https://l2gm.com/button.png" alt="L2GM — Новые сервера Lineage 2" width="174" height="31" style="border:0" /></a>`
+)
 
 const copyButtonCode = async () => {
   try {
-    await navigator.clipboard.writeText(siteButtonCode)
+    await navigator.clipboard.writeText(siteButtonCode.value)
     copied.value = true
     setTimeout(() => {
       copied.value = false
@@ -459,29 +477,21 @@ const selectCode = () => {
   }
 }
 
-const serverTypes = [
+const serverTypes = computed(() => [
   { id: 'pvp', name: 'PVP' },
   { id: 'rvr', name: 'RVR' },
   { id: 'gve', name: 'GVE' },
-  { id: 'low-rate', name: 'Лоу рейты' },
-  { id: 'mid-rate', name: 'Мид рейты' },
-  { id: 'multicraft', name: 'Мультикрафт' },
-  { id: 'multiprof', name: 'Мультипрофа' },
-]
+  { id: 'low-rate', name: isEn.value ? 'Low Rate' : 'Лоу рейты' },
+  { id: 'mid-rate', name: isEn.value ? 'Mid Rate' : 'Мид рейты' },
+  { id: 'multicraft', name: isEn.value ? 'Multicraft' : 'Мультикрафт' },
+  { id: 'multiprof', name: isEn.value ? 'Multiprof' : 'Мультипрофа' },
+])
 
-const extras = [
-  { id: 'obt', name: 'ОБТ', icon: '/images/badges/obt.webp' },
-  {
-    id: 'bonus-start',
-    name: 'Бонус-старт',
-    icon: '/images/badges/bonus-start.webp',
-  },
-  {
-    id: 'hot-start',
-    name: 'Горячий старт',
-    icon: '/images/badges/hot-start.webp',
-  },
-]
+const extras = computed(() => [
+  { id: 'obt', name: t('badges.obt'), icon: '/images/badges/obt.webp' },
+  { id: 'bonus-start', name: t('badges.bonus-start'), icon: '/images/badges/bonus-start.webp' },
+  { id: 'hot-start', name: t('badges.hot-start'), icon: '/images/badges/hot-start.webp' },
+])
 
 const form = reactive({
   serverUrl: '',
@@ -517,14 +527,14 @@ const validateServerUrl = (value) => {
   try {
     parsed = new URL(value)
   } catch {
-    return 'Укажите корректный адрес сайта.'
+    return t('addServer.errInvalidUrl')
   }
   if (!/^https?:$/.test(parsed.protocol)) {
-    return 'Адрес должен начинаться с http:// или https://.'
+    return t('addServer.errProtocol')
   }
   const segments = parsed.pathname.split('/').filter(Boolean)
   if (BLOCKED_URL_EXT.test(parsed.pathname) || segments.some((s) => BLOCKED_URL_SEGMENT.test(s))) {
-    return 'Укажите адрес главной страницы сайта, а не ссылку на файл или страницу загрузки.'
+    return t('addServer.errDownloadUrl')
   }
   return ''
 }
@@ -613,17 +623,17 @@ const handleSubmit = async () => {
       const data = await res.json().catch(() => null)
       submitError.value = typeof data?.error === 'string'
         ? data.error
-        : 'Не удалось отправить заявку. Попробуйте позже.'
+        : t('addServer.errSubmit')
       isSubmitting.value = false
       return
     }
   } catch {
-    submitError.value = 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.'
+    submitError.value = t('addServer.errNetwork')
     isSubmitting.value = false
     return
   }
 
-  navigateTo('/thanks')
+  navigateTo(lp('/thanks/'))
 }
 
 // FAQ
@@ -633,60 +643,96 @@ const toggleFaq = (index) => {
   openFaq.value = openFaq.value === index ? null : index
 }
 
-const faqItems = [
-  {
-    question: 'Какие форматы размещения доступны?',
-    answer:
-      'Через эту форму подаётся заявка на обычное размещение в общем списке — для него нужно разместить нашу кнопку на сайте вашего сервера. Остальные форматы (S-Grade, A-Grade, B-Grade, баннеры) описаны на странице «Размещение».',
-  },
-  {
-    question: 'Как быстро сервер появится в списке после добавления?',
-    answer:
-      'Все заявки проходят ручную модерацию. Обычно проверка занимает от нескольких часов до одного рабочего дня. После одобрения сервер сразу появится в каталоге. Убедитесь, что все поля заполнены корректно и кнопка размещена на вашем сайте — это ускорит процесс.',
-  },
-  {
-    question: 'Что будет, если я удалю кнопку с сайта сервера?',
-    answer:
-      'Наличие кнопки обязательно на весь срок размещения, если с администрацией не согласовано иное. Если кнопка будет удалена или её код изменён, сервер может быть снят с публикации без предупреждения.',
-  },
-  {
-    question: 'Можно ли изменить данные сервера после добавления?',
-    answer:
-      'Да, вы можете обратиться в администрацию через контакты, указанные на сайте, и запросить изменение информации о сервере — например, обновить дату открытия, хроники или рейты. Изменения будут внесены после проверки.',
-  },
-  {
-    question: 'Что означают статусы S-Grade, A-Grade и B-Grade?',
-    answer:
-      'Это форматы размещения анонса. Они влияют на положение и оформление карточки в списке и не являются оценкой или рекомендацией проекта.',
-  },
-  {
-    question: 'По какой причине могут отклонить заявку?',
-    answer:
-      'Заявка может быть отклонена, если указаны некорректные данные, сайт сервера недоступен, кнопка не размещена, вместо адреса сайта указана ссылка на файл или сервер нарушает Правила размещения. Администрация оставляет за собой право отклонить заявку без объяснения причин.',
-  },
-]
+const faqItems = computed(() =>
+  isEn.value
+    ? [
+        {
+          question: 'Which placement tiers are available?',
+          answer:
+            'This form submits a standard listing in the general schedule (requires placing the L2GM button on your site). Featured tiers (S-Grade, A-Grade, B-Grade, banners) are detailed on the Advertising page.',
+        },
+        {
+          question: 'How soon will my server appear after submission?',
+          answer:
+            'All applications are moderated manually, typically within a few hours and up to one business day. Placing the L2GM button beforehand speeds up approval.',
+        },
+        {
+          question: 'What happens if I remove the L2GM button from my website?',
+          answer:
+            'The button must remain on your website for the full listing duration unless agreed otherwise. Removing or altering it may result in removal of the listing.',
+        },
+        {
+          question: 'Can I update my server launch date or details later?',
+          answer:
+            'Yes—contact us on Telegram or email and we will update your opening date, chronicle, or rates after verification.',
+        },
+        {
+          question: 'What do S-Grade, A-Grade, and B-Grade mean?',
+          answer:
+            'These are placement tiers that control card position and styling in the directory. They are not editorial ratings or endorsements.',
+        },
+        {
+          question: 'Why might a submission be rejected?',
+          answer:
+            'Submissions may be declined if the website is unreachable, the button is missing, a direct download URL is provided instead of a homepage, or the project violates our Listing Rules.',
+        },
+      ]
+    : [
+        {
+          question: 'Какие форматы размещения доступны?',
+          answer:
+            'Через эту форму подаётся заявка на обычное размещение в общем списке — для него нужно разместить нашу кнопку на сайте вашего сервера. Остальные форматы (S-Grade, A-Grade, B-Grade, баннеры) описаны на странице «Размещение».',
+        },
+        {
+          question: 'Как быстро сервер появится в списке после добавления?',
+          answer:
+            'Все заявки проходят ручную модерацию. Обычно проверка занимает от нескольких часов до одного рабочего дня. После одобрения сервер сразу появится в каталоге. Убедитесь, что все поля заполнены корректно и кнопка размещена на вашем сайте — это ускорит процесс.',
+        },
+        {
+          question: 'Что будет, если я удалю кнопку с сайта сервера?',
+          answer:
+            'Наличие кнопки обязательно на весь срок размещения, если с администрацией не согласовано иное. Если кнопка будет удалена или её код изменён, сервер может быть снят с публикации без предупреждения.',
+        },
+        {
+          question: 'Можно ли изменить данные сервера после добавления?',
+          answer:
+            'Да, вы можете обратиться в администрацию через контакты, указанные на сайте, и запросить изменение информации о сервере — например, обновить дату открытия, хроники или рейты. Изменения будут внесены после проверки.',
+        },
+        {
+          question: 'Что означают статусы S-Grade, A-Grade и B-Grade?',
+          answer:
+            'Это форматы размещения анонса. Они влияют на положение и оформление карточки в списке и не являются оценкой или рекомендацией проекта.',
+        },
+        {
+          question: 'По какой причине могут отклонить заявку?',
+          answer:
+            'Заявка может быть отклонена, если указаны некорректные данные, сайт сервера недоступен, кнопка не размещена, вместо адреса сайта указана ссылка на файл или сервер нарушает Правила размещения. Администрация оставляет за собой право отклонить заявку без объяснения причин.',
+        },
+      ]
+)
 
-// SEO
-const seoText = `Разместить сервер Lineage 2 на L2GM — это простой и эффективный способ привлечь новых игроков. Наш каталог ежедневно посещают тысячи пользователей, которые ищут свежие сервера для игры. Добавление занимает всего пару минут: заполните форму, укажите основные параметры и отправьте заявку на модерацию.
-
-L2GM поддерживает все популярные хроники — от Interlude и High Five до Essence и Classic. Независимо от типа вашего сервера, будь то PvP, крафт или RvR, вы найдёте свою аудиторию среди наших посетителей. Удобные фильтры помогают игрокам быстро находить сервера по хроникам, рейтам и дате открытия.
-
-Перед отправкой заявки установите кнопку L2GM на сайт сервера. Заявки проходят ручную модерацию, условия описаны в Правилах размещения.`
+const seoText = computed(() =>
+  isEn.value
+    ? `Submitting your Lineage 2 private server to L2GM is a fast way to reach active L2 players before launch day. Fill out the form with your chronicle, rates, and launch date, place our button on your website, and your server will be reviewed by our moderators.\n\nL2GM supports all major chronicles from C1 and Interlude to High Five, Classic, and Essence—across Low Rate, Mid Rate, PvP, GvE, Multicraft, and Multiprof formats.`
+    : `Разместить сервер Lineage 2 на L2GM — это простой и эффективный способ привлечь новых игроков. Наш каталог ежедневно посещают тысячи пользователей, которые ищут свежие сервера для игры. Добавление занимает всего пару минут: заполните форму, укажите основные параметры и отправьте заявку на модерацию.\n\nL2GM поддерживает все популярные хроники — от Interlude и High Five до Essence и Classic. Независимо от типа вашего сервера, будь то PvP, крафт или RvR, вы найдёте свою аудиторию среди наших посетителей. Удобные фильтры помогают игрокам быстро находить сервера по хроникам, рейтам и дате открытия.\n\nПеред отправкой заявки установите кнопку L2GM на сайт сервера. Заявки проходят ручную модерацию, условия описаны в Правилах размещения.`
+)
 
 const { getCanonicalUrl, generateBreadcrumbJsonLd } = useSeo()
-const addServerCanonical = getCanonicalUrl('/add-server/')
+const addServerCanonical = computed(() => getCanonicalUrl(lp('/add-server/')))
 
-const addServerBreadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: 'Добавить сервер', url: '/add-server/' },
-])
+const addServerBreadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: t('nav.addServer'), url: lp('/add-server/') },
+  ])
+)
 
-const webPageJsonLd = {
+const webPageJsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Добавить сервер Lineage 2',
-  description: 'Добавьте свой сервер Lineage 2 на наш сайт. Размещение серверов всех хроник и рейтов.',
-  url: addServerCanonical,
+  name: t('addServer.h1'),
+  description: t('addServer.description'),
+  url: addServerCanonical.value,
   isPartOf: {
     '@type': 'WebSite',
     name: 'L2GM',
@@ -694,26 +740,22 @@ const webPageJsonLd = {
   },
   potentialAction: {
     '@type': 'CreateAction',
-    name: 'Добавить сервер',
-    target: addServerCanonical,
+    name: t('nav.addServer'),
+    target: addServerCanonical.value,
   },
-}
+}))
 
-useHead({
-  title: 'Добавить сервер Lineage 2 - L2GM',
+useHead(() => ({
+  title: t('addServer.title'),
   meta: [
-    {
-      name: 'description',
-      content:
-        'Добавьте свой сервер Lineage 2 на наш сайт. Размещение серверов всех хроник и рейтов.',
-    },
+    { name: 'description', content: t('addServer.description') },
   ],
-  link: [{ rel: 'canonical', href: addServerCanonical }],
+  link: [{ rel: 'canonical', href: addServerCanonical.value }],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(addServerBreadcrumbJsonLd) },
-    { type: 'application/ld+json', innerHTML: JSON.stringify(webPageJsonLd) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(addServerBreadcrumbJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(webPageJsonLd.value) },
   ],
-})
+}))
 </script>
 
 <style scoped>

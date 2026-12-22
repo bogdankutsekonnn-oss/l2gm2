@@ -1,7 +1,7 @@
 <template>
   <section class="comments" aria-labelledby="comments-title">
     <h2 id="comments-title" class="comments__title">
-      Комментарии<span v-if="comments.length" class="comments__count">{{ comments.length }}</span>
+      {{ $t('comments.title') }}<span v-if="comments.length" class="comments__count">{{ comments.length }}</span>
     </h2>
 
     <!-- Список комментариев -->
@@ -37,21 +37,20 @@
       </article>
     </div>
     <p v-else-if="!loading" class="comments__empty">
-      Пока нет комментариев. Будьте первым!
+      {{ $t('comments.empty') }}
     </p>
 
     <!-- Форма / авторизация -->
     <div class="comments__compose">
       <!-- Не вошёл -->
       <div v-if="!user" class="comments__auth">
-        <p class="comments__hint">Войдите через Telegram, чтобы оставить комментарий:</p>
+        <p class="comments__hint">{{ $t('comments.authHint') }}</p>
         <div ref="widgetContainer" class="comments__tg-widget"></div>
         <p class="comments__note">
-          Это безопасно: код подтверждения придёт прямо в ваш Telegram. Номер
-          телефона нужен только для входа — мы его не видим и не храним.
+          {{ $t('comments.authNote') }}
         </p>
         <p v-if="!botName" class="comments__warn">
-          Виджет не настроен: укажите имя бота в настройках.
+          {{ $t('comments.widgetMissing') }}
         </p>
       </div>
 
@@ -71,20 +70,20 @@
             {{ (user.first_name || '?').charAt(0) }}
           </div>
           <span class="comments__me">{{ user.first_name }} {{ user.last_name }}</span>
-          <button type="button" class="comments__logout" @click="logout">Выйти</button>
+          <button type="button" class="comments__logout" @click="logout">{{ $t('comments.logout') }}</button>
         </div>
         <textarea
           v-model="draft"
           class="comments__textarea"
           rows="3"
           maxlength="2000"
-          placeholder="Ваш комментарий…"
+          :placeholder="$t('comments.placeholder')"
           :disabled="sending"
         ></textarea>
         <div class="comments__form-foot">
           <span class="comments__counter">{{ draft.length }}/2000</span>
           <button type="submit" class="btn-primary" :disabled="sending || !draft.trim()">
-            {{ sending ? 'Отправка…' : 'Отправить' }}
+            {{ sending ? $t('comments.sending') : $t('comments.send') }}
           </button>
         </div>
         <p v-if="sendError" class="comments__warn">{{ sendError }}</p>
@@ -98,6 +97,7 @@ const props = defineProps({
   newsSlug: { type: String, required: true },
 })
 
+const { isEn, t } = useSiteLocale()
 const config = useRuntimeConfig()
 const apiBase = config.public.commentsApi || '/comments-api'
 const botName = config.public.tgBotName || ''
@@ -116,7 +116,7 @@ const widgetContainer = ref(null)
 const STORAGE_KEY = 'l2gm_tg_comments'
 
 function displayName(c) {
-  return `${c.first_name || ''} ${c.last_name || ''}`.trim() || 'Гость'
+  return `${c.first_name || ''} ${c.last_name || ''}`.trim() || t('comments.guest')
 }
 function initial(c) {
   return (c.first_name || '?').charAt(0).toUpperCase()
@@ -125,7 +125,9 @@ function formatDate(s) {
   const d = new Date((s || '').replace(' ', 'T'))
   if (isNaN(d)) return ''
   const day = String(d.getDate()).padStart(2, '0')
-  const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
+  const months = isEn.value
+    ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    : ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
   const hh = String(d.getHours()).padStart(2, '0')
   const mm = String(d.getMinutes()).padStart(2, '0')
   return `${day} ${months[d.getMonth()]} ${d.getFullYear()}, ${hh}:${mm}`
@@ -204,15 +206,15 @@ async function submit() {
       comments.value.push(data.comment)
       draft.value = ''
     } else if (data.error === 'too_fast') {
-      sendError.value = 'Слишком часто. Подождите немного.'
+      sendError.value = t('comments.errTooFast')
     } else if (data.error === 'unauthorized') {
       logout()
-      sendError.value = 'Сессия истекла, войдите заново.'
+      sendError.value = t('comments.errUnauthorized')
     } else {
-      sendError.value = 'Не удалось отправить комментарий.'
+      sendError.value = t('comments.errFailed')
     }
   } catch (e) {
-    sendError.value = 'Ошибка сети. Попробуйте позже.'
+    sendError.value = t('comments.errNetwork')
   } finally {
     sending.value = false
   }

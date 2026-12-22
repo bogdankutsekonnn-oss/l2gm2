@@ -398,6 +398,7 @@ const props = defineProps({
 
 const { getCategorySlug } = useBlogCategories()
 const { recordView, prefetchKeys } = useBlogMetrics()
+const { isEn } = useSiteLocale()
 
 const { data: article } = await useAsyncData(`blog-${props.slug}`, () =>
   queryCollection('blog').where('slug', '=', props.slug).first()
@@ -763,7 +764,12 @@ useHead({
   meta: [
     { name: 'description', content: article.value.description },
     { name: 'keywords', content: articleKeywords.value },
-    { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
+    {
+      name: 'robots',
+      content: isEn.value
+        ? 'noindex, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    },
     { name: 'author', content: 'L2GM' },
     { property: 'og:title', content: article.value.title },
     { property: 'og:description', content: article.value.description },

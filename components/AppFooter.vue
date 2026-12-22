@@ -4,72 +4,66 @@
       <div class="footer-content">
         <!-- Левая часть: логотип и копирайт -->
         <div class="footer-brand">
-          <NuxtLink to="/" class="footer-logo">
-            <img src="/logo.svg" alt="L2GM — Сервера Lineage 2" width="120" height="24" />
+          <NuxtLink :to="lp('/')" class="footer-logo">
+            <img src="/logo.svg" :alt="$t('nav.homeAlt')" width="120" height="24" />
           </NuxtLink>
           <div class="footer-copyright">© {{ currentYear }}. L2GM.COM</div>
         </div>
 
         <!-- Правая часть: колонки + соцсети -->
         <div class="footer-right">
-          <!-- Колонки с ссылками -->
           <div class="footer-columns">
-            <!-- Владельцам серверов -->
             <div class="footer-column">
-              <div class="footer-column-title">ВЛАДЕЛЬЦАМ СЕРВЕРОВ</div>
+              <div class="footer-column-title">{{ $t('footer.ownersTitle') }}</div>
               <nav class="footer-column-links">
-                <NuxtLink to="/placement/">Размещение</NuxtLink>
-                <NuxtLink to="/add-server/">Добавить сервер</NuxtLink>
-                <NuxtLink to="/rules/">Правила размещения</NuxtLink>
+                <NuxtLink :to="lp('/placement/')">{{ $t('footer.placement') }}</NuxtLink>
+                <NuxtLink :to="lp('/add-server/')">{{ $t('footer.addServer') }}</NuxtLink>
+                <NuxtLink :to="lp('/rules/')">{{ $t('footer.rules') }}</NuxtLink>
               </nav>
             </div>
 
-            <!-- Информация -->
             <div class="footer-column">
-              <div class="footer-column-title">ИНФОРМАЦИЯ</div>
+              <div class="footer-column-title">{{ $t('footer.infoTitle') }}</div>
               <nav class="footer-column-links">
-                <NuxtLink to="/">Сервера Л2</NuxtLink>
-                <NuxtLink to="/blog/">Блог</NuxtLink>
-                <NuxtLink to="/about/">О нас</NuxtLink>
-                <NuxtLink to="/cookies/">Файлы Cookie</NuxtLink>
-                <NuxtLink to="/privacy/">Политика конфиденциальности</NuxtLink>
-                <NuxtLink to="/terms/">Пользовательское соглашение</NuxtLink>
-                <NuxtLink to="/rightholders/">Правообладателям</NuxtLink>
+                <NuxtLink :to="lp('/')">{{ $t('footer.servers') }}</NuxtLink>
+                <NuxtLink :to="lp('/blog/')">{{ $t('footer.blog') }}</NuxtLink>
+                <NuxtLink :to="lp('/about/')">{{ $t('footer.about') }}</NuxtLink>
+                <NuxtLink :to="lp('/cookies/')">{{ $t('footer.cookies') }}</NuxtLink>
+                <NuxtLink :to="lp('/privacy/')">{{ $t('footer.privacy') }}</NuxtLink>
+                <NuxtLink :to="lp('/terms/')">{{ $t('footer.terms') }}</NuxtLink>
+                <NuxtLink :to="lp('/rightholders/')">{{ $t('footer.rightholders') }}</NuxtLink>
                 <button type="button" class="footer-link-button" @click="openSettings">
-                  Настройки cookie
+                  {{ $t('footer.cookieSettings') }}
                 </button>
               </nav>
             </div>
 
-            <!-- Хроники -->
             <div class="footer-column">
-              <div class="footer-column-title">ХРОНИКИ</div>
+              <div class="footer-column-title">{{ $t('footer.chroniclesTitle') }}</div>
               <nav class="footer-column-links">
-                <NuxtLink to="/chronicle/interlude/">Interlude</NuxtLink>
-                <NuxtLink to="/chronicle/high-five/">High Five</NuxtLink>
-                <NuxtLink to="/chronicle/essence/">Essence</NuxtLink>
-                <NuxtLink to="/chronicle/classic/">Classic</NuxtLink>
-                <NuxtLink to="/chronicle/c4/">C4</NuxtLink>
+                <NuxtLink :to="lp('/chronicle/interlude/')">Interlude</NuxtLink>
+                <NuxtLink :to="lp('/chronicle/high-five/')">High Five</NuxtLink>
+                <NuxtLink :to="lp('/chronicle/essence/')">Essence</NuxtLink>
+                <NuxtLink :to="lp('/chronicle/classic/')">Classic</NuxtLink>
+                <NuxtLink :to="lp('/chronicle/c4/')">C4</NuxtLink>
               </nav>
             </div>
 
-            <!-- Серверы -->
             <div class="footer-column">
-              <div class="footer-column-title">СЕРВЕРА</div>
+              <div class="footer-column-title">{{ $t('footer.serversTitle') }}</div>
               <nav class="footer-column-links">
-                <NuxtLink to="/pvp/">PvP сервера</NuxtLink>
-                <NuxtLink to="/gve/">GVE сервера</NuxtLink>
-                <NuxtLink to="/multicraft/">Мультикрафт</NuxtLink>
-                <NuxtLink to="/foreign/">Зарубежные</NuxtLink>
-                <NuxtLink to="/low-rate/">Low рейты</NuxtLink>
-                <NuxtLink to="/mid-rate/">Mid рейты</NuxtLink>
+                <NuxtLink :to="lp('/pvp/')">{{ $t('footer.pvpServers') }}</NuxtLink>
+                <NuxtLink :to="lp('/gve/')">{{ $t('footer.gveServers') }}</NuxtLink>
+                <NuxtLink :to="lp('/multicraft/')">{{ $t('footer.multicraft') }}</NuxtLink>
+                <NuxtLink :to="lp('/foreign/')">{{ $t('footer.foreign') }}</NuxtLink>
+                <NuxtLink :to="lp('/low-rate/')">{{ $t('footer.lowRate') }}</NuxtLink>
+                <NuxtLink :to="lp('/mid-rate/')">{{ $t('footer.midRate') }}</NuxtLink>
               </nav>
             </div>
           </div>
 
-          <!-- Социальные иконки -->
           <div class="footer-social">
-            <a href="https://t.me/L2gmcom" target="_blank" class="social-link" aria-label="Написать в Telegram">
+            <a href="https://t.me/L2gmcom" target="_blank" class="social-link" :aria-label="$t('footer.telegramAria')">
               <img src="/images/social/telegram.svg" alt="Telegram" width="40" height="40" />
             </a>
             <a href="mailto:info@l2gm.com" class="social-link" aria-label="Email">
@@ -80,11 +74,8 @@
       </div>
 
       <p class="footer-disclaimer">
-        L2GM — информационный каталог анонсов. Сайт не размещает и не распространяет
-        игровые клиенты и файлы, не является официальным ресурсом Lineage II и не связан
-        с NCSOFT Corporation и её лицензиатами. Lineage и Lineage II — товарные знаки
-        NCSOFT Corporation.
-        <NuxtLink to="/rightholders/">Правообладателям</NuxtLink>
+        {{ $t('footer.disclaimer') }}
+        <NuxtLink :to="lp('/rightholders/')">{{ $t('footer.rightholders') }}</NuxtLink>
       </p>
     </div>
   </footer>
@@ -93,6 +84,7 @@
 <script setup>
 const currentYear = new Date().getFullYear()
 const { openSettings } = useCookieConsent()
+const { lp } = useSiteLocale()
 </script>
 
 <style scoped>
@@ -190,7 +182,6 @@ const { openSettings } = useCookieConsent()
   color: var(--text-primary);
 }
 
-/* «Настройки cookie» — кнопка, оформленная как соседние ссылки */
 .footer-link-button {
   padding: 0;
   border: 0;

@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="crumbs.length" class="breadcrumbs" aria-label="Хлебные крошки">
+  <nav v-if="crumbs.length" class="breadcrumbs" :aria-label="$t('common.breadcrumbsAria')">
     <ol
       class="breadcrumbs-list"
       itemscope
@@ -49,6 +49,7 @@
 
 <script setup>
 const route = useRoute()
+const { lp, stripLocale, isEn, t } = useSiteLocale()
 const { getChronicles, getRates } = useFilters()
 const { getTagData } = useSeoTag()
 const { getCategoryBySlug, isCategorySlug } = useBlogCategories()
@@ -58,9 +59,13 @@ const { getServerBySlug } = useBlogServers()
 const formatDateForBreadcrumb = (dateString) => {
   if (!dateString) return ''
 
-  const months = [
+  const monthsRu = [
     'Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня',
-    'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'
+    'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря',
+  ]
+  const monthsEn = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
   ]
 
   const today = new Date()
@@ -73,62 +78,46 @@ const formatDateForBreadcrumb = (dateString) => {
   const diffTime = targetDate - today
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
 
-  if (diffDays === 0) {
-    return 'Сегодня'
-  } else if (diffDays === 1) {
-    return 'Завтра'
-  } else if (diffDays === -1) {
-    return 'Вчера'
-  } else {
-    const dayNum = parseInt(day, 10)
-    const monthName = months[month - 1]
-    return `${dayNum} ${monthName}`
-  }
+  if (diffDays === 0) return isEn.value ? 'Today' : 'Сегодня'
+  if (diffDays === 1) return isEn.value ? 'Tomorrow' : 'Завтра'
+  if (diffDays === -1) return isEn.value ? 'Yesterday' : 'Вчера'
+
+  const dayNum = parseInt(day, 10)
+  return isEn.value ? `${monthsEn[month - 1]} ${dayNum}` : `${dayNum} ${monthsRu[month - 1]}`
 }
 
-const staticPages = {
-  '/about/': 'О нас',
-  '/placement/': 'Размещение',
-  '/rating/': 'Рейтинг',
-  '/add-server/': 'Добавить сервер',
-  '/faq/': 'Частые вопросы',
-  '/thanks/': 'Спасибо',
-  '/blog/': 'Блог',
-  '/terms/': 'Пользовательское соглашение',
-  '/privacy/': 'Политика конфиденциальности',
-  '/cookies/': 'Файлы cookie',
-  '/rightholders/': 'Правообладателям',
-  '/rules/': 'Правила размещения',
-  '/consent/': 'Согласие на обработку персональных данных',
+const staticPageKeys = {
+  '/about/': 'about',
+  '/placement/': 'placement',
+  '/rating/': 'rating',
+  '/add-server/': 'add-server',
+  '/faq/': 'faq',
+  '/thanks/': 'thanks',
+  '/blog/': 'blog',
+  '/terms/': 'terms',
+  '/privacy/': 'privacy',
+  '/cookies/': 'cookies',
+  '/rightholders/': 'rightholders',
+  '/rules/': 'rules',
+  '/consent/': 'consent',
 }
-
-// Важно: queryCollection('blog') тащит ~200KB sqlite3-worker на каждую
-// страницу. Вынесли получение заголовка в LazyBreadcrumbsBlogTitle —
-// компонент грузится отдельным chunk только на /blog/<slug>/.
 
 const crumbs = computed(() => {
-  const currentPath = route.path
-  const normalizedPath = currentPath.endsWith('/') ? currentPath : currentPath + '/'
+  const cleanPath = stripLocale(route.path)
+  const normalizedPath = cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'
 
-  // Единый корневой элемент с иконкой и осмысленным текстом —
-  // "Сервера Lineage 2" попадает в rich snippet Google/Яндекс.
-  // На главной это единственный элемент.
   const result = [
-    { path: '/', title: 'Сервера Lineage\u00a02', isHome: true },
+    { path: lp('/'), title: t('common.homeBreadcrumb'), isHome: true },
   ]
 
   const isBlogSection = normalizedPath.startsWith('/blog/')
 
-  // Секция блога:
-  //  /blog/                     → Блог
-  //  /blog/<categorySlug>/      → Блог → Категория
-  //  /blog/<articleSlug>/       → Блог → Категория → Статья
   if (isBlogSection) {
-    result.push({ path: '/blog/', title: 'Блог' })
+    result.push({ path: lp('/blog/'), title: t('staticPages.blog') })
 
     if (normalizedPath !== '/blog/') {
       if (normalizedPath === '/blog/wiki/') {
-        result.push({ path: '/blog/wiki/', title: 'L2 Wiki' })
+        result.push({ path: lp('/blog/wiki/'), title: 'L2 Wiki' })
         return result
       }
 
@@ -136,7 +125,7 @@ const crumbs = computed(() => {
       if (serverMatch) {
         const srv = getServerBySlug(serverMatch[1])
         result.push({
-          path: normalizedPath,
+          path: lp(normalizedPath),
           title: srv ? srv.name : serverMatch[1],
         })
         return result
@@ -147,19 +136,17 @@ const crumbs = computed(() => {
       if (isCategorySlug(slug)) {
         const cat = getCategoryBySlug(slug)
         result.push({
-          path: `/blog/${cat.slug}/`,
+          path: lp(`/blog/${cat.slug}/`),
           title: cat.name,
         })
       } else {
-        // Промежуточная крошка категории — подгружается лениво из article.category
         result.push({
           path: '',
           title: '',
           blogArticleCategoryFromSlug: slug,
         })
-        // Финальная крошка — title статьи (тоже лениво)
         result.push({
-          path: normalizedPath,
+          path: lp(normalizedPath),
           title: '',
           blogSlug: slug,
         })
@@ -168,11 +155,10 @@ const crumbs = computed(() => {
     return result
   }
 
-  // Статические страницы: About, Rating, FAQ и т.д.
-  if (staticPages[normalizedPath]) {
+  if (staticPageKeys[normalizedPath]) {
     result.push({
-      path: normalizedPath,
-      title: staticPages[normalizedPath],
+      path: lp(normalizedPath),
+      title: t(`staticPages.${staticPageKeys[normalizedPath]}`),
     })
     return result
   }
@@ -182,24 +168,22 @@ const crumbs = computed(() => {
   const dateSlug = route.params.date
   const tagSlug = route.params.tag
 
-  // Страница тега
   if (tagSlug) {
     const tagData = getTagData(tagSlug)
     if (tagData) {
       result.push({
-        path: `/${tagSlug}/`,
+        path: lp(`/${tagSlug}/`),
         title: tagData.name,
       })
       return result
     }
   }
 
-  // Страница даты
   if (dateSlug) {
     const dateTitle = formatDateForBreadcrumb(dateSlug)
     result.push({
-      path: `/date/${dateSlug}/`,
-      title: `Сервера Lineage\u00a02 | ${dateTitle}`,
+      path: lp(`/date/${dateSlug}/`),
+      title: `${t('datePage.breadcrumbPrefix')} ${dateTitle}`,
     })
     return result
   }
@@ -209,8 +193,8 @@ const crumbs = computed(() => {
     const chronicle = chronicles.find((c) => c.slug === chronicleSlug)
     const chronicleName = chronicle?.name || chronicleSlug
     result.push({
-      path: `/chronicle/${chronicleSlug}/`,
-      title: `Сервера Lineage\u00a02 ${chronicleName}`,
+      path: lp(`/chronicle/${chronicleSlug}/`),
+      title: isEn.value ? `Lineage\u00a02 ${chronicleName} Servers` : `Сервера Lineage\u00a02 ${chronicleName}`,
     })
   }
 
@@ -220,12 +204,12 @@ const crumbs = computed(() => {
 
     if (chronicleSlug) {
       result.push({
-        path: `/chronicle/${chronicleSlug}/rate/${rateSlug}/`,
+        path: lp(`/chronicle/${chronicleSlug}/rate/${rateSlug}/`),
         title: rate?.name || rateSlug,
       })
     } else {
       result.push({
-        path: `/rate/${rateSlug}/`,
+        path: lp(`/rate/${rateSlug}/`),
         title: rate?.name || rateSlug,
       })
     }

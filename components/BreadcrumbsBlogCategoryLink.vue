@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     v-if="categorySlug && categoryName"
-    :to="`/blog/${categorySlug}/`"
+    :to="lp(`/blog/${categorySlug}/`)"
     class="breadcrumbs-link"
     itemprop="item"
   >
@@ -10,22 +10,25 @@
 </template>
 
 <script setup>
-// Отдельный компонент: ленивая подгрузка крошки-категории на /blog/<article>.
-// queryCollection тащит ~200KB sqlite3-worker, поэтому держим в отдельном
-// async chunk и подключаем только на странице блог-статьи.
 const props = defineProps({
   slug: { type: String, required: true },
 })
 
-const { getCategorySlug } = useBlogCategories()
+const { locale, isEn, lp } = useSiteLocale()
+const { getCategorySlug, getCategoryBySlug } = useBlogCategories()
+
+const collectionName = computed(() => (isEn.value ? 'blogEn' : 'blog'))
 
 const { data: article } = await useAsyncData(
-  `breadcrumb-blog-${props.slug}`,
-  () => queryCollection('blog').where('slug', '=', props.slug).first(),
+  `breadcrumb-blog-${locale.value}-${props.slug}`,
+  () => queryCollection(collectionName.value).where('slug', '=', props.slug).first(),
 )
 
-const categoryName = computed(() => article.value?.category || '')
-const categorySlug = computed(() => getCategorySlug(categoryName.value))
+const categorySlug = computed(() => getCategorySlug(article.value?.category || ''))
+const categoryName = computed(() => {
+  const cat = categorySlug.value ? getCategoryBySlug(categorySlug.value) : null
+  return cat?.name || article.value?.category || ''
+})
 </script>
 
 <style scoped>

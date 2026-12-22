@@ -5,7 +5,7 @@
       <template v-for="(block, index) in alwaysVisibleBlocks" :key="`v-${index}`">
         <p>
           <template v-for="(seg, segIndex) in block.segments" :key="segIndex">
-            <NuxtLink v-if="seg.type === 'link'" :to="seg.href" class="seo-inline-link">{{ seg.text }}</NuxtLink>
+            <NuxtLink v-if="seg.type === 'link'" :to="lp(seg.href)" class="seo-inline-link">{{ seg.text }}</NuxtLink>
             <template v-else>{{ seg.text }}</template>
           </template>
         </p>
@@ -21,7 +21,7 @@
             <h3 v-if="block.type === 'h3'" class="seo-subheading">{{ block.text }}</h3>
             <p v-else>
               <template v-for="(seg, segIndex) in block.segments" :key="segIndex">
-                <NuxtLink v-if="seg.type === 'link'" :to="seg.href" class="seo-inline-link">{{ seg.text }}</NuxtLink>
+                <NuxtLink v-if="seg.type === 'link'" :to="lp(seg.href)" class="seo-inline-link">{{ seg.text }}</NuxtLink>
                 <template v-else>{{ seg.text }}</template>
               </template>
             </p>
@@ -37,20 +37,20 @@
         :aria-expanded="expanded"
         @click="expanded = !expanded"
       >
-        {{ expanded ? 'Свернуть' : 'Читать далее' }}
+        {{ expanded ? $t('common.collapse') : $t('common.readMore') }}
         <span class="seo-toggle-icon" :class="{ 'is-rotated': expanded }" aria-hidden="true">▾</span>
       </button>
     </div>
 
     <div v-if="links?.length" class="seo-links">
-      <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="seo-links__item">
+      <NuxtLink v-for="link in links" :key="link.to" :to="lp(link.to)" class="seo-links__item">
         {{ link.text }}
       </NuxtLink>
     </div>
     <div v-if="comboLinks?.length" class="seo-links-section">
       <h3 v-if="comboLinksTitle" class="seo-links-title">{{ comboLinksTitle }}</h3>
       <div class="seo-links">
-        <NuxtLink v-for="link in comboLinks" :key="link.to" :to="link.to" class="seo-links__item">
+        <NuxtLink v-for="link in comboLinks" :key="link.to" :to="lp(link.to)" class="seo-links__item">
           {{ link.text }}
         </NuxtLink>
       </div>
@@ -82,6 +82,7 @@ const props = defineProps({
   },
 })
 
+const { lp } = useSiteLocale()
 const expanded = ref(false)
 
 const LINK_RE = /\[([^\]]+)\]\(([^)]+)\)/g

@@ -1,46 +1,39 @@
 <template>
   <Transition name="cookie-slide">
-    <div v-if="bannerOpen" class="cookie-banner" role="dialog" aria-label="Настройки cookie">
+    <div v-if="bannerOpen" class="cookie-banner" role="dialog" :aria-label="$t('cookieBanner.ariaLabel')">
       <div class="cookie-banner__content">
-        <!-- Согласие уже дано, баннер открыт ссылкой «Настройки cookie» в подвале:
-             даём возможность его отозвать (право на отзыв согласия — 152-ФЗ). -->
         <template v-if="consent === 'all'">
           <p class="cookie-banner__text">
-            Вы согласились на использование Яндекс.Метрики для статистики посещений.
-            <NuxtLink to="/cookies/" class="cookie-banner__link">Подробнее</NuxtLink>
+            {{ $t('cookieBanner.acceptedText') }}
+            <NuxtLink :to="lp('/cookies/')" class="cookie-banner__link">{{ $t('cookieBanner.more') }}</NuxtLink>
           </p>
           <div class="cookie-banner__actions">
             <button
               class="cookie-banner__button cookie-banner__button--secondary"
               @click="choose('necessary')"
             >
-              Отозвать согласие
+              {{ $t('cookieBanner.revoke') }}
             </button>
             <button class="cookie-banner__button" @click="close">
-              Оставить
+              {{ $t('cookieBanner.keep') }}
             </button>
           </div>
         </template>
-        <!-- Первый визит: баннер остаётся на экране, пока не нажмут «Принять».
-             До нажатия Метрика не загружается. -->
         <template v-else>
           <p class="cookie-banner__text">
-            Мы используем файлы cookie, чтобы сайт работал, и — с вашего согласия —
-            Яндекс.Метрику для статистики посещений.
-            <NuxtLink to="/cookies/" class="cookie-banner__link">Подробнее</NuxtLink>
+            {{ $t('cookieBanner.defaultText') }}
+            <NuxtLink :to="lp('/cookies/')" class="cookie-banner__link">{{ $t('cookieBanner.more') }}</NuxtLink>
           </p>
           <div class="cookie-banner__actions">
-            <!-- «Закрыть» есть только у тех, кто уже отзывал согласие и сам
-                 открыл баннер из подвала: им баннер не навязывается. -->
             <button
               v-if="consent === 'necessary'"
               class="cookie-banner__button cookie-banner__button--secondary"
               @click="close"
             >
-              Закрыть
+              {{ $t('cookieBanner.close') }}
             </button>
             <button class="cookie-banner__button" @click="choose('all')">
-              Принять
+              {{ $t('cookieBanner.accept') }}
             </button>
           </div>
         </template>
@@ -50,9 +43,8 @@
 </template>
 
 <script setup>
-// Состояние общее с plugins/analytics.client.js и ссылкой «Настройки cookie»
-// в подвале — см. composables/useCookieConsent.js.
 const { consent, bannerOpen, load, choose, close } = useCookieConsent()
+const { lp } = useSiteLocale()
 
 onMounted(load)
 </script>

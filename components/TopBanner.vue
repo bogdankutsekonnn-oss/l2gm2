@@ -3,14 +3,14 @@
     <img
       v-if="bannerImage"
       :src="bannerImage"
-      alt="Menaris — Interlude x1, старт 18 декабря 2026"
+      :alt="$t('common.adBannerAlt')"
       class="banner-image"
       loading="eager"
       fetchpriority="high"
       @error="handleImageError"
     />
     <div v-else class="banner-placeholder">
-      <span>Рекламный баннер</span>
+      <span>{{ $t('common.adBanner') }}</span>
       <span class="banner-size">1920x600px</span>
     </div>
     <div class="banner-gradient"></div>

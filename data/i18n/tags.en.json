@@ -1,0 +1,230 @@
+{
+  "today": {
+    "name": "Today",
+    "h1": "Lineage 2 Private Servers Opening Today",
+    "subtitle": "L2 servers launching today. Updated daily—most grand openings happen in the evening (17:00–20:00 UTC).",
+    "title": "Lineage 2 Servers Opening Today | L2GM",
+    "description": "Lineage 2 private servers opening today. Join a fresh L2 server on day one with a clean economy and peak online!",
+    "keywords": "lineage 2 servers opening today, new l2 servers today, l2 private server launch today",
+    "seoTitle": "Lineage 2 Servers Opening Today",
+    "seoText": "This page lists all Lineage 2 private servers scheduled to open today. Starting on launch day puts every player on equal footing: a fresh economy, uncontested early leveling spots, and active clans recruiting for the very first sieges.\n\nIf none of today's launches match your preferred chronicle or rate, check [servers opening tomorrow](/tomorrow/) or filter by [Interlude](/chronicle/interlude/), [High Five](/chronicle/high-five/), or [Essence](/chronicle/essence/).",
+    "faqTitle": "FAQ: Servers Opening Today",
+    "faq": [
+      {
+        "question": "What time do Lineage 2 private servers usually open?",
+        "answer": "Most European and international L2 servers launch between 17:00 and 20:00 UTC (evening prime time). Check the server's official website via the card link for exact launch countdowns."
+      },
+      {
+        "question": "Why is it best to start on opening day?",
+        "answer": "Everyone starts at level 1 with zero economy inflation, making it much easier to find parties, join active clans, and compete for early raid bosses."
+      }
+    ],
+    "emptyMessage": "No server launches scheduled for today"
+  },
+  "tomorrow": {
+    "name": "Tomorrow",
+    "h1": "Lineage 2 Private Servers Opening Tomorrow",
+    "subtitle": "Upcoming L2 server launches scheduled for tomorrow. Download the client and prepare your party in advance.",
+    "title": "Lineage 2 Servers Opening Tomorrow | L2GM",
+    "description": "Lineage 2 private servers launching tomorrow. Plan your start, download the patch early, and join on opening hour!",
+    "keywords": "lineage 2 servers opening tomorrow, upcoming l2 servers, new l2 launch tomorrow",
+    "seoTitle": "Lineage 2 Servers Opening Tomorrow",
+    "seoText": "Browse every Lineage 2 private server launching tomorrow. Preparing a day ahead lets you download the game client, register your account, test ping during OBT, and coordinate with your clan before the gates open.",
+    "faqTitle": "FAQ: Servers Opening Tomorrow",
+    "faq": [
+      {
+        "question": "How should I prepare for a server launching tomorrow?",
+        "answer": "Download the client and patch ahead of time, register your game account, review the server's feature list and donation shop, and decide on your starting class."
+      }
+    ],
+    "emptyMessage": "No server launches scheduled for tomorrow"
+  },
+  "this-week": {
+    "name": "This Week",
+    "h1": "Lineage 2 Servers Opening This Week",
+    "subtitle": "All Lineage 2 private server launches over the next 7 days across every chronicle and rate.",
+    "title": "New Lineage 2 Servers This Week — 7-Day Launch Schedule | L2GM",
+    "description": "Lineage 2 private servers launching this week. Compare upcoming Interlude, High Five, Classic, and Essence openings on L2GM.",
+    "keywords": "new lineage 2 servers this week, l2 servers opening soon, upcoming l2 private servers",
+    "seoTitle": "Upcoming Lineage 2 Servers This Week",
+    "seoText": "Most major Lineage 2 private servers schedule their grand openings for Friday or Saturday evenings. Use this 7-day calendar to compare chronicles, rates, and server types in advance so you can pick the best launch of the week.",
+    "faqTitle": "FAQ: Weekly L2 Launches",
+    "faq": [
+      {
+        "question": "Which days of the week have the biggest L2 server openings?",
+        "answer": "Friday and Saturday evenings consistently host the largest Lineage 2 server launches so players have the entire weekend for the initial rush."
+      }
+    ],
+    "emptyMessage": "No server launches scheduled for this week"
+  },
+  "new": {
+    "name": "New Servers",
+    "h1": "New Lineage 2 Private Servers 2026",
+    "subtitle": "Fresh and upcoming Lineage 2 servers across Interlude, High Five, Essence, Classic, and C4.",
+    "title": "New Lineage 2 Private Servers 2026 — Fresh L2 Launches | L2GM",
+    "description": "Complete list of new Lineage 2 private servers launching in 2026. Daily updated calendar with rates, chronicles, and launch dates on L2GM.",
+    "keywords": "new lineage 2 servers, new l2 private servers 2026, fresh l2 servers, upcoming lineage 2 launches",
+    "seoTitle": "New Lineage 2 Private Servers",
+    "seoText": "Looking for a fresh start in Lineage 2? This page aggregates upcoming and brand-new L2 private servers across all major chronicles and rates. New announcements are added daily, typically 2 to 4 weeks before grand opening.",
+    "faqTitle": "FAQ: New Lineage 2 Servers",
+    "faq": [
+      {
+        "question": "How often is the new L2 server list updated?",
+        "answer": "L2GM updates the launch calendar daily with both newly submitted server applications and verified upcoming openings."
+      }
+    ],
+    "emptyMessage": "No new servers found right now"
+  },
+  "top": {
+    "name": "Top Servers",
+    "h1": "Top Lineage 2 Private Servers 2026",
+    "subtitle": "Featured S-Grade and A-Grade Lineage 2 servers with pinned placement across all chronicles from Interlude to Essence.",
+    "title": "Top Lineage 2 Private Servers 2026 — Featured L2 List | L2GM",
+    "description": "Top featured Lineage 2 private servers on L2GM: S-Grade and A-Grade announcements across Interlude, High Five, Essence, and Classic.",
+    "keywords": "top lineage 2 servers, best l2 private servers 2026, l2 top list, featured lineage 2 servers",
+    "seoTitle": "Top Lineage 2 Private Servers",
+    "seoText": "The Top Servers page highlights featured S-Grade and A-Grade Lineage 2 announcements pinned at the top of the L2GM directory. Placement tiers control visibility and card styling and are not editorial ratings—always review a project's website, community channels, and donation rules before starting.\n\n## Most Popular Chronicles\n\n[Interlude](/chronicle/interlude/) leads in launch volume and classic PvP balance, [High Five](/chronicle/high-five/) delivers the richest classic PvE/PvP endgame, and [Essence](/chronicle/essence/) attracts solo and busy players with modern auto-hunting.",
+    "faqTitle": "FAQ: Top L2 Servers",
+    "faq": [
+      {
+        "question": "What do S-Grade and A-Grade mean on L2GM?",
+        "answer": "S-Grade and A-Grade are featured advertising placement tiers that pin a server at the top of the list with highlighted styling. They do not represent an editorial score or guarantee."
+      },
+      {
+        "question": "How can I verify if a Lineage 2 server is worth playing?",
+        "answer": "Check the team's past seasons, Discord/Telegram activity, OBT stability, and donation shop limits—avoid servers selling direct endgame power on low or mid rates."
+      }
+    ],
+    "emptyMessage": "No featured servers right now"
+  },
+  "pvp": {
+    "name": "PvP Servers",
+    "h1": "Lineage 2 PvP Private Servers (x100+)",
+    "subtitle": "High-rate x100+ servers: fast leveling, NPC shops, arenas, TvT events, sieges, and instant endgame PvP.",
+    "title": "Lineage 2 PvP Private Servers x100+ — High Rate L2 | L2GM",
+    "description": "Lineage 2 PvP private servers with x100, x1200, and higher rates. Instant action, Olympiad, and mass PvP sieges on L2GM.",
+    "keywords": "lineage 2 pvp servers, l2 pvp server, l2 high rate x1200, lineage 2 high rate servers",
+    "seoTitle": "Lineage 2 PvP Servers (x100+)",
+    "seoText": "Lineage 2 PvP servers (x100 and higher) cut out the long grind so you can reach max level in minutes or hours and jump straight into arenas, TvT/CTF events, Olympiad, and castle sieges.\n\nInterlude and High Five dominate the PvP scene, with typical seasons running 1–3 months of intense clan warfare—making launch day the best time to join.",
+    "faqTitle": "FAQ: Lineage 2 PvP Servers",
+    "faq": [
+      {
+        "question": "What is the best chronicle for an L2 PvP server?",
+        "answer": "Interlude is the top choice for straightforward mass PvP balance, while High Five adds deeper tactical builds with certifications and Kamael classes."
+      },
+      {
+        "question": "How long do high-rate PvP servers usually last?",
+        "answer": "Most high-rate PvP seasons peak for 3 to 10 weeks before clans move on to the next fresh launch."
+      }
+    ],
+    "emptyMessage": "No PvP servers found right now"
+  },
+  "gve": {
+    "name": "GvE Servers",
+    "h1": "Lineage 2 GvE Private Servers (Good vs Evil)",
+    "subtitle": "Faction-based Good vs Evil Lineage 2 servers with non-stop PvP, fortresses, and arena battles.",
+    "title": "Lineage 2 GvE Private Servers — Good vs Evil L2 | L2GM",
+    "description": "Lineage 2 GvE (Good vs Evil) private servers with faction warfare, instant PvP rewards, and seasonal launches on L2GM.",
+    "keywords": "lineage 2 gve servers, l2 gve, good vs evil lineage 2, faction l2 server",
+    "seoTitle": "Lineage 2 GvE (Good vs Evil) Servers",
+    "seoText": "GvE (Good vs Evil) servers transform Lineage 2 into a faction-based PvP battlefield. Players join one of two rival factions, earn adena directly from PvP kills and fortress captures, and upgrade gear without traditional mob grinding.",
+    "faqTitle": "FAQ: Lineage 2 GvE Servers",
+    "faq": [
+      {
+        "question": "What is a GvE server in Lineage 2?",
+        "answer": "GvE (Good vs Evil) is a custom faction-warfare mode where all players belong to one of two opposing sides and earn progression primarily through PvP and territory control."
+      }
+    ],
+    "emptyMessage": "No GvE servers found right now"
+  },
+  "foreign": {
+    "name": "International",
+    "h1": "International Lineage 2 Private Servers",
+    "subtitle": "English-friendly European, North American, and South American Lineage 2 private servers with global communities.",
+    "title": "International Lineage 2 Private Servers — EU, NA & Global L2 | L2GM",
+    "description": "International Lineage 2 private servers for European, NA, and global players. English-speaking communities, EU/SA proxies, and daily updated launch dates.",
+    "keywords": "international lineage 2 servers, eu l2 private servers, english lineage 2 servers, global l2 servers",
+    "seoTitle": "International Lineage 2 Servers",
+    "seoText": "Looking for an English-speaking or multi-regional Lineage 2 server? This section collects international L2 private servers hosting diverse European, South American, and global communities with dedicated low-ping proxies.",
+    "faqTitle": "FAQ: International L2 Servers",
+    "faq": [
+      {
+        "question": "Do international L2 servers have low ping outside Europe?",
+        "answer": "Most major international Lineage 2 servers provide regional proxy gateways in Europe, North America, and Brazil/South America for smooth gameplay."
+      }
+    ],
+    "emptyMessage": "No international servers found right now"
+  },
+  "low-rate": {
+    "name": "Low Rate",
+    "h1": "Lineage 2 Low-Rate Private Servers (x1–x10)",
+    "subtitle": "Classic hardcore progression from x1 to x10 with stable economies and long-term clan politics.",
+    "title": "Lineage 2 Low-Rate Private Servers (x1–x10) | L2GM",
+    "description": "Lineage 2 low-rate private servers (x1, x3, x5, x7, x10). Hardcore leveling, real crafting economy, and long-lived worlds on L2GM.",
+    "keywords": "lineage 2 low rate servers, l2 x1 server, l2 x3 server, hardcore lineage 2 private servers",
+    "seoTitle": "Lineage 2 Low-Rate Servers (x1–x10)",
+    "seoText": "Low-rate Lineage 2 servers (x1 to x10) deliver the authentic, long-term MMORPG experience. Crafting matters, every grade upgrade feels earned, adena stays valuable, and strong low-rate projects thrive for years rather than weeks.",
+    "faqTitle": "FAQ: Low-Rate L2 Servers",
+    "faq": [
+      {
+        "question": "How long do low-rate Lineage 2 servers stay active?",
+        "answer": "Well-managed x1–x5 low-rate servers commonly stay populated for 1 to 5+ years thanks to slow progression and self-sustaining economies."
+      }
+    ],
+    "emptyMessage": "No low-rate servers found right now"
+  },
+  "mid-rate": {
+    "name": "Mid Rate",
+    "h1": "Lineage 2 Mid-Rate Private Servers (x15–x100)",
+    "subtitle": "Balanced x15–x100 Craft-PvP servers: comfortable leveling pace with meaningful gear progression and active sieges.",
+    "title": "Lineage 2 Mid-Rate Private Servers (x15–x100) | L2GM",
+    "description": "Lineage 2 mid-rate private servers (x15, x20, x50, x100). The sweet spot between classic crafting and fast PvP action on L2GM.",
+    "keywords": "lineage 2 mid rate servers, l2 x50 server, l2 craft pvp server, mid rate lineage 2",
+    "seoTitle": "Lineage 2 Mid-Rate Servers (x15–x100)",
+    "seoText": "Mid-rate servers (x15–x100) are the most versatile Lineage 2 format. You skip the month-long early grind while still keeping real crafting, spoil, boss contests, and multi-month clan wars.",
+    "faqTitle": "FAQ: Mid-Rate L2 Servers",
+    "faq": [
+      {
+        "question": "Why are x50 mid-rate servers so popular?",
+        "answer": "x50 lets players with jobs or limited daily time reach endgame within a week or two while keeping crafting, economy, and clan sieges meaningful."
+      }
+    ],
+    "emptyMessage": "No mid-rate servers found right now"
+  },
+  "multicraft": {
+    "name": "Multicraft",
+    "h1": "Lineage 2 Multicraft Private Servers",
+    "subtitle": "Lineage 2 Craft-PvP and Multicraft servers combining accelerated resource farming with active endgame PvP.",
+    "title": "Lineage 2 Multicraft Private Servers — L2 Craft-PvP | L2GM",
+    "description": "Lineage 2 Multicraft private servers with boosted spoil/drop rates, fast gear crafting, and competitive PvP on L2GM.",
+    "keywords": "lineage 2 multicraft servers, l2 craft pvp, multicraft x100, lineage 2 craft server",
+    "seoTitle": "Lineage 2 Multicraft Servers",
+    "seoText": "Multicraft servers blend accelerated resource farming and high-multiplier crafting with active PvP zones. Players still gather materials and craft top-grade gear, but reach competitive PvP readiness in days instead of months.",
+    "faqTitle": "FAQ: Multicraft L2 Servers",
+    "faq": [
+      {
+        "question": "What is a Multicraft server in Lineage 2?",
+        "answer": "Multicraft is a popular Craft-PvP format (usually x50–x100) with boosted drop/spoil multipliers so crafting S-Grade gear is fast while keeping PvP hotspots packed."
+      }
+    ],
+    "emptyMessage": "No Multicraft servers found right now"
+  },
+  "multiprof": {
+    "name": "Multiprof",
+    "h1": "Lineage 2 Multiprof Private Servers",
+    "subtitle": "Custom Multiprof Lineage 2 servers where one character can learn skills from multiple classes.",
+    "title": "Lineage 2 Multiprof Private Servers — Multi-Class L2 | L2GM",
+    "description": "Lineage 2 Multiprof private servers where you build a hybrid hero combining skills from any class. Updated daily on L2GM.",
+    "keywords": "lineage 2 multiprof servers, l2 multiprof, multi class lineage 2 private server",
+    "seoTitle": "Lineage 2 Multiprof Servers",
+    "seoText": "Multiprof servers let a single character learn active and passive skills from different classes—turning Lineage 2 into a deep theorycrafting sandbox ideal for solo grinders and custom PvE/PvP fans.",
+    "faqTitle": "FAQ: Multiprof L2 Servers",
+    "faq": [
+      {
+        "question": "How does Multiprof work in Lineage 2?",
+        "answer": "Instead of being locked to one class skill tree, you can learn buffs, passives, and combat skills from other classes on the same character, creating unique hybrid builds."
+      }
+    ],
+    "emptyMessage": "No Multiprof servers found right now"
+  }
+}

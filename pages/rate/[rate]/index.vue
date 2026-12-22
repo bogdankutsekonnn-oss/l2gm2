@@ -5,7 +5,7 @@
       <div class="page-header">
         <h1>{{ h1 }}</h1>
         <ClientOnly>
-          <span v-if="filteredServers.length" class="servers-count">Найдено {{ filteredServers.length }} {{ pluralServers(filteredServers.length) }}</span>
+          <span v-if="filteredServers.length" class="servers-count">{{ $t('common.found') }} {{ filteredServers.length }} {{ pluralServers(filteredServers.length, locale) }}</span>
         </ClientOnly>
       </div>
 
@@ -21,8 +21,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -40,8 +40,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -54,12 +54,12 @@
           </div>
         </div>
         <div v-else class="no-servers">
-          <p>Сейчас нет анонсов серверов с рейтом {{ rateText }}. Посмотрите соседние диапазоны:</p>
+          <p>{{ $t('ratePage.emptyText', { rate: rateText }) }}</p>
           <div class="no-servers__links">
-            <NuxtLink to="/low-rate/">Low rate (x1–x10)</NuxtLink>
-            <NuxtLink to="/mid-rate/">Mid rate (x10–x100)</NuxtLink>
-            <NuxtLink to="/pvp/">PvP сервера (x100+)</NuxtLink>
-            <NuxtLink to="/">Все сервера Л2</NuxtLink>
+            <NuxtLink :to="lp('/low-rate/')">{{ $t('ratePage.lowRateLink') }}</NuxtLink>
+            <NuxtLink :to="lp('/mid-rate/')">{{ $t('ratePage.midRateLink') }}</NuxtLink>
+            <NuxtLink :to="lp('/pvp/')">{{ $t('ratePage.pvpLink') }}</NuxtLink>
+            <NuxtLink :to="lp('/')">{{ $t('ratePage.allServersLink') }}</NuxtLink>
           </div>
         </div>
       </div>
@@ -71,11 +71,11 @@
     </div>
 
     <SeoSection
-      :title="`Сервера Lineage 2 ${rateText}`"
+      :title="$t('ratePage.seoTitle', { rate: rateText })"
       :text="seoText"
       :links="relatedRateLinks"
       :combo-links="comboChronicleLinks"
-      :combo-links-title="`${rateText} по хроникам`"
+      :combo-links-title="$t('ratePage.byChronicles', { rate: rateText })"
     />
 
     <FaqBlock :items="faqItems" />
@@ -84,6 +84,7 @@
 
 <script setup>
 const route = useRoute()
+const { locale, isEn, lp, t, buildHreflangLinks } = useSiteLocale()
 const { getServers, getRates, getChronicles } = useFilters()
 const {
   generateTitle,
@@ -108,16 +109,20 @@ const rateText = rateSlug.includes('-') ? rateSlug : (rate?.name || rateSlug)
 
 const chronicles = getChronicles()
 
-const relatedRateLinks = computed(() =>
-  rates
+const relatedRateLinks = computed(() => {
+  const prefix = t('ratePage.serversPrefix')
+  return rates
     .filter((r) => r.slug !== rateSlug)
-    .map((r) => ({ to: `/rate/${r.slug}/`, text: `Сервера ${r.name}` }))
-)
+    .map((r) => ({
+      to: `/rate/${r.slug}/`,
+      text: isEn.value ? `${r.name} ${prefix}` : `${prefix} ${r.name}`,
+    }))
+})
 
 const comboChronicleLinks = computed(() =>
   chronicles.map((c) => ({
     to: `/chronicle/${c.slug}/rate/${rateSlug}/`,
-    text: `${c.name} ${rateText}`
+    text: `${c.name} ${rateText}`,
   }))
 )
 
@@ -126,41 +131,49 @@ const filteredServers = computed(() => getServers(filters))
 const now = useNow()
 const categories = computed(() => getOrderedCategories(filteredServers.value, now.value))
 
-const title = generateTitle(filters)
-const h1 = generateH1(filters)
-const description = generateDescription(filters)
-const keywords = generateKeywords(filters)
-const seoText = generateSeoText(filters)
-const faqItems = generateFaqItems(filters)
-const faqJsonLd = generateFaqJsonLd(faqItems)
-const canonicalUrl = getCanonicalUrl(route.path)
-const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: rateText, url: `/rate/${rateSlug}` }
-])
-const collectionJsonLd = generateCollectionPageJsonLd(title, description, route.path, filteredServers.value)
+const title = computed(() => generateTitle(filters))
+const h1 = computed(() => generateH1(filters))
+const description = computed(() => generateDescription(filters))
+const keywords = computed(() => generateKeywords(filters))
+const seoText = computed(() => generateSeoText(filters))
+const faqItems = computed(() => generateFaqItems(filters))
+const faqJsonLd = computed(() => generateFaqJsonLd(faqItems.value))
+const canonicalUrl = computed(() => getCanonicalUrl(lp(`/rate/${rateSlug}/`)))
+const hreflangLinks = computed(() => buildHreflangLinks(`/rate/${rateSlug}/`))
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: rateText, url: lp(`/rate/${rateSlug}/`) },
+  ])
+)
+const collectionJsonLd = computed(() =>
+  generateCollectionPageJsonLd(title.value, description.value, lp(`/rate/${rateSlug}/`), filteredServers.value)
+)
 
-useHead({
-  title,
+useHead(() => ({
+  title: title.value,
   meta: [
-    { name: 'description', content: description },
-    { name: 'keywords', content: keywords },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    { property: 'og:url', content: canonicalUrl },
+    { name: 'description', content: description.value },
+    { name: 'keywords', content: keywords.value },
+    { property: 'og:title', content: title.value },
+    { property: 'og:description', content: description.value },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'L2GM' },
     ...getOgImageMeta(),
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description },
+    { name: 'twitter:title', content: title.value },
+    { name: 'twitter:description', content: description.value },
   ],
-  link: [{ rel: 'canonical', href: canonicalUrl }],
+  link: [
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
+  ],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
-    { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd) },
-    { type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd.value) },
   ],
-})
+}))
 </script>
 
 <style scoped>

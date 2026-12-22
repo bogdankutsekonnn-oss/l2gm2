@@ -1,6 +1,6 @@
 <template>
   <div v-if="items?.length" class="faq-section">
-    <h2 class="faq-title">{{ title }}</h2>
+    <h2 class="faq-title">{{ title || $t('common.faqShortTitle') }}</h2>
     <div class="faq-list">
       <div
         v-for="(item, index) in items"

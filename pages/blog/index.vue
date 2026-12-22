@@ -281,6 +281,7 @@ import {
 
 const route = useRoute()
 const router = useRouter()
+const { isEn } = useSiteLocale()
 
 const { data: rawData } = await useAsyncData('blog-home-combined', async () => {
   const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
@@ -587,7 +588,12 @@ useHead({
       name: 'keywords',
       content: 'блог lineage 2, блог l2, статьи о lineage 2, гайды lineage 2, новости l2, обзоры серверов lineage 2, лайнейдж 2 блог, л2 статьи, интерлюд гайды, хай файв новости',
     },
-    { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
+    {
+      name: 'robots',
+      content: isEn.value
+        ? 'noindex, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    },
     { name: 'author', content: 'L2GM' },
     { property: 'og:title', content: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов' },
     { property: 'og:description', content: 'Свежие новости Lineage 2, гайды, обзоры проектов и статьи о хрониках Interlude, High Five, Essence, Classic.' },

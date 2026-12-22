@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Пересчитывает блок «Прогресс» в docs/plan-rabot.md по галочкам недель.
+// Пересчитывает блок «Прогресс» в docs/plan-rabot.md по галочкам этапов.
 // Запуск: node scripts/plan-progress.js
 import fs from 'fs'
 import path from 'path'
@@ -16,13 +16,13 @@ const bar = (done, total) => {
 }
 
 const text = fs.readFileSync(PLAN, 'utf8')
-const weeksPart = text.slice(text.indexOf('## План на 12 недель'), text.indexOf('## Банк тем'))
+const stagesPart = text.slice(text.indexOf('## Этап 1.'), text.indexOf('## Бэклог'))
 
-// Неделя → [сделано, всего]; дата начала берётся из заголовка для «текущей».
+// Этап → [сделано, всего].
 const weeks = []
 let cur = null
-for (const line of weeksPart.split('\n')) {
-  const h = line.match(/^### (.+)$/)
+for (const line of stagesPart.split('\n')) {
+  const h = line.match(/^## (.+)$/)
   if (h) {
     cur = { title: h[1].trim(), done: 0, total: 0 }
     weeks.push(cur)
@@ -42,7 +42,7 @@ const pct = (d, t) => (t ? Math.round((d / t) * 100) : 0)
 const lines = [
   `**Весь план: ${bar(done, total)} ${done}/${total} (${pct(done, total)}%)**`,
   '',
-  '| Неделя | Прогресс | Сделано |',
+  '| Этап | Прогресс | Сделано |',
   '|---|---|---|',
   ...weeks.map((w) => {
     const name = w.title.split(' — ')[0]

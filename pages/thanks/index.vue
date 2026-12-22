@@ -5,18 +5,17 @@
     </div>
     <div class="thanks-content">
       <div class="thanks-icon">✓</div>
-      <h1>Спасибо!</h1>
+      <h1>{{ $t('thanks.h1') }}</h1>
       <p class="thanks-message">
-        Ваш сервер успешно добавлен и отправлен на модерацию.
+        {{ $t('thanks.message') }}
       </p>
       <p class="thanks-info">
-        После проверки модератором ваш сервер появится на сайте. Обычно это
-        занимает не более 24 часов.
+        {{ $t('thanks.info') }}
       </p>
       <div class="thanks-actions">
-        <NuxtLink to="/" class="btn-primary"> Вернуться на главную </NuxtLink>
-        <NuxtLink to="/add-server/" class="btn-secondary">
-          Добавить ещё сервер
+        <NuxtLink :to="lp('/')" class="btn-primary"> {{ $t('thanks.backHome') }} </NuxtLink>
+        <NuxtLink :to="lp('/add-server/')" class="btn-secondary">
+          {{ $t('thanks.addAnother') }}
         </NuxtLink>
       </div>
     </div>
@@ -24,15 +23,14 @@
 </template>
 
 <script setup>
-useHead({
-  title: 'Спасибо - L2GM',
+const { lp, t } = useSiteLocale()
+
+useHead(() => ({
+  title: t('thanks.title'),
   meta: [
-    {
-      name: 'description',
-      content: 'Ваш сервер успешно добавлен на сайт L2GM.'
-    }
-  ]
-})
+    { name: 'description', content: t('thanks.description') },
+  ],
+}))
 </script>
 
 <style scoped>

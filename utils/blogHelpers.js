@@ -1,25 +1,38 @@
-// Утилиты для объединения и отображения материалов блога (/blog/) и новостей (/news/).
+// Утилиты для объединения и отображения материалов блога (RU + EN).
 
-const MONTHS_GEN = [
+const MONTHS_GEN_RU = [
   'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
   'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
 ]
 
+const MONTHS_EN = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+]
+
+const MONTHS_EN_FULL = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+
 /**
- * Приводит документ из коллекций `blog` или `news` к единому виду карточки.
- * Сохраняет оригинальные URL (/blog/<slug>/ и /news/<slug>/), чтобы не ломать SEO.
+ * Приводит документ из коллекций `blog` / `blogEn` к единому виду карточки.
  */
-export function normalizeBlogEntry(doc, source = 'blog') {
+export function normalizeBlogEntry(doc, source = 'blog', locale = 'ru') {
   const slug = doc.slug
   const isNews = source === 'news'
+  const prefix = locale === 'en' ? '/en' : ''
+  // Ключ метрик общий между переводами, если задан translationKey — просмотры/реакции суммируются
+  const metricSlug = doc.translationKey || slug
   return {
     slug,
+    translationKey: doc.translationKey || '',
     source,
-    key: `${source}:${slug}`,
-    url: isNews ? `/news/${slug}/` : `/blog/${slug}/`,
+    key: `${source}:${metricSlug}`,
+    url: isNews ? `${prefix}/news/${slug}/` : `${prefix}/blog/${slug}/`,
     title: doc.title || '',
     description: doc.description || '',
-    category: isNews ? 'Новости' : doc.category || 'Статьи',
+    category: isNews ? (locale === 'en' ? 'News' : 'Новости') : doc.category || (locale === 'en' ? 'Articles' : 'Статьи'),
     image: doc.image || '',
     date: doc.date || '',
     updated: doc.updated || '',
@@ -28,9 +41,6 @@ export function normalizeBlogEntry(doc, source = 'blog') {
   }
 }
 
-/**
- * Быстрая оценка времени чтения без рекурсивного обхода полного AST на списке.
- */
 export function estimateReadingMinutes(doc) {
   if (!doc) return 1
   if (typeof doc.readingMinutes === 'number') return doc.readingMinutes
@@ -56,27 +66,29 @@ function collectPlainText(node, out = []) {
 }
 
 /**
- * Короткая дата для карточек (как в макете: «21 декабря», если текущий год, иначе с годом).
+ * Короткая дата для карточек («21 декабря» / «Dec 21»).
  */
-export function formatShortDate(dateString) {
+export function formatShortDate(dateString, locale = 'ru') {
   if (!dateString) return ''
-  const [yearStr, monthStr, dayStr] = String(dateString).split('-')
+  const [, monthStr, dayStr] = String(dateString).split('-')
   const day = parseInt(dayStr, 10)
   const monthIdx = parseInt(monthStr, 10) - 1
   if (!day || monthIdx < 0 || monthIdx > 11) return dateString
-  return `${day} ${MONTHS_GEN[monthIdx]}`
+  if (locale === 'en') return `${MONTHS_EN[monthIdx]} ${day}`
+  return `${day} ${MONTHS_GEN_RU[monthIdx]}`
 }
 
 /**
- * Полная дата для мета-строки статьи («12 октября 2026»).
+ * Полная дата для мета-строки статьи («12 октября 2026» / «October 12, 2026»).
  */
-export function formatFullDate(dateString) {
+export function formatFullDate(dateString, locale = 'ru') {
   if (!dateString) return ''
   const [yearStr, monthStr, dayStr] = String(dateString).split('-')
   const day = parseInt(dayStr, 10)
   const monthIdx = parseInt(monthStr, 10) - 1
   if (!day || monthIdx < 0 || monthIdx > 11) return dateString
-  return `${day} ${MONTHS_GEN[monthIdx]} ${yearStr}`
+  if (locale === 'en') return `${MONTHS_EN_FULL[monthIdx]} ${day}, ${yearStr}`
+  return `${day} ${MONTHS_GEN_RU[monthIdx]} ${yearStr}`
 }
 
 /**
@@ -91,12 +103,12 @@ export function normalizeSearchText(str) {
 }
 
 /**
- * Объединяет коллекции blog и news и сортирует по убыванию даты.
+ * Объединяет и сортирует статьи по убыванию даты.
  */
-export function mergeAndSortEntries(blogDocs = [], newsDocs = []) {
+export function mergeAndSortEntries(blogDocs = [], newsDocs = [], locale = 'ru') {
   const combined = [
-    ...(blogDocs || []).map((d) => normalizeBlogEntry(d, 'blog')),
-    ...(newsDocs || []).map((d) => normalizeBlogEntry(d, 'news')),
+    ...(blogDocs || []).map((d) => normalizeBlogEntry(d, 'blog', locale)),
+    ...(newsDocs || []).map((d) => normalizeBlogEntry(d, 'news', locale)),
   ]
   return combined.sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }

@@ -22,7 +22,6 @@
 
 <script setup>
 // Общая обёртка юридических страниц: разметка, SEO-мета и оформление текста.
-// Сами тексты лежат в pages/<страница>/index.vue секциями .about-section.
 const props = defineProps({
   title: { type: String, required: true },
   path: { type: String, required: true },
@@ -30,33 +29,47 @@ const props = defineProps({
   noindex: { type: Boolean, default: false },
 })
 
+const { lp, t, isEn, buildHreflangLinks } = useSiteLocale()
 const { getCanonicalUrl, generateBreadcrumbJsonLd } = useSeo()
-const canonicalUrl = getCanonicalUrl(props.path)
 
-const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: props.title, url: props.path },
-])
+// Юридические страницы остаются только на русском: их EN-копии не индексируются
+// и указывают canonical на русский адрес.
+const canonicalUrl = computed(() => getCanonicalUrl(props.path))
+const hreflangLinks = computed(() => (props.noindex || isEn.value ? [] : buildHreflangLinks(props.path, null)))
 
-useHead({
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: props.title, url: lp(props.path) },
+  ])
+)
+
+if (props.noindex) {
+  useRobotsRule('noindex, follow')
+}
+
+useHead(() => ({
   title: `${props.title} | L2GM`,
   meta: [
     { name: 'description', content: props.description },
-    { name: 'robots', content: props.noindex ? 'noindex, follow' : 'index, follow' },
+    ...(props.noindex ? [{ name: 'robots', content: 'noindex, follow' }] : []),
     { property: 'og:title', content: `${props.title} | L2GM` },
     { property: 'og:description', content: props.description },
-    { property: 'og:url', content: canonicalUrl },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'L2GM' },
     { name: 'twitter:card', content: 'summary' },
     { name: 'twitter:title', content: `${props.title} | L2GM` },
     { name: 'twitter:description', content: props.description },
   ],
-  link: [{ rel: 'canonical', href: canonicalUrl }],
-  script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
+  link: [
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
   ],
-})
+  script: [
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd.value) },
+  ],
+}))
 </script>
 
 <style scoped>

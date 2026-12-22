@@ -1,5 +1,8 @@
-// Склонение слова "сервер"
-export const pluralServers = (n) => {
+// Склонение слова "сервер" / "server"
+export const pluralServers = (n, locale = 'ru') => {
+  if (locale === 'en') {
+    return n === 1 ? 'server' : 'servers'
+  }
   const mod10 = n % 10
   const mod100 = n % 100
   if (mod100 >= 11 && mod100 <= 19) return 'серверов'
@@ -26,9 +29,12 @@ const parseServerDate = (dateString) => {
 }
 
 // Дата + день недели для категорий "Сегодня" и "Завтра"
-const WEEKDAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота']
+const WEEKDAYS = {
+  ru: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+}
 
-export const getCategoryDate = (categoryName, nowMs) => {
+export const getCategoryDate = (categoryName, nowMs, locale = 'ru') => {
   const today = getMoscowToday(nowMs)
   let date = null
 
@@ -44,12 +50,13 @@ export const getCategoryDate = (categoryName, nowMs) => {
   const dd = String(date.getDate()).padStart(2, '0')
   const mm = String(date.getMonth() + 1).padStart(2, '0')
   const yyyy = date.getFullYear()
-  const weekday = WEEKDAYS[date.getDay()]
+  const list = WEEKDAYS[locale] || WEEKDAYS.ru
+  const weekday = list[date.getDay()]
 
   return `${dd}.${mm}.${yyyy} / ${weekday}`
 }
 
-export const formatServerDate = (dateString, nowMs) => {
+export const formatServerDate = (dateString, nowMs, locale = 'ru') => {
   if (!dateString) return ''
 
   const date = parseServerDate(dateString)
@@ -67,11 +74,11 @@ export const formatServerDate = (dateString, nowMs) => {
   const formattedDate = `${day}.${month}`
 
   if (diffDays === 0) {
-    return { text: 'Сегодня', isAccent: true, dateClass: 'server-card__date--today' }
+    return { text: locale === 'en' ? 'Today' : 'Сегодня', isAccent: true, dateClass: 'server-card__date--today' }
   } else if (diffDays === 1) {
-    return { text: 'Завтра', isAccent: true, dateClass: 'server-card__date--accent' }
+    return { text: locale === 'en' ? 'Tomorrow' : 'Завтра', isAccent: true, dateClass: 'server-card__date--accent' }
   } else if (diffDays === -1) {
-    return { text: 'Вчера', isAccent: true, dateClass: 'server-card__date--accent' }
+    return { text: locale === 'en' ? 'Yesterday' : 'Вчера', isAccent: true, dateClass: 'server-card__date--accent' }
   } else {
     return { text: formattedDate, isAccent: false, dateClass: '' }
   }

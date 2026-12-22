@@ -52,6 +52,7 @@ const props = defineProps({
 })
 
 const { getCategories } = useBlogCategories()
+const { isEn } = useSiteLocale()
 
 const { data: articlesRaw } = await useAsyncData(
   `blog-cat-${props.category.slug}`,
@@ -188,7 +189,12 @@ useHead({
   meta: [
     { name: 'description', content: props.category.description },
     { name: 'keywords', content: props.category.keywords },
-    { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large' },
+    {
+      name: 'robots',
+      content: isEn.value
+        ? 'noindex, follow, max-snippet:-1, max-image-preview:large'
+        : 'index, follow, max-snippet:-1, max-image-preview:large',
+    },
     { name: 'author', content: 'L2GM' },
     { property: 'og:title', content: props.category.h1 },
     { property: 'og:description', content: props.category.description },

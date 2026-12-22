@@ -8,7 +8,7 @@
           <p v-if="subtitle" class="page-subtitle">{{ subtitle }}</p>
         </div>
         <ClientOnly>
-          <span v-if="filteredServers.length" class="servers-count">Найдено {{ filteredServers.length }} {{ pluralServers(filteredServers.length) }}</span>
+          <span v-if="filteredServers.length" class="servers-count">{{ $t('common.found') }} {{ filteredServers.length }} {{ pluralServers(filteredServers.length, locale) }}</span>
         </ClientOnly>
       </div>
 
@@ -24,8 +24,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -43,8 +43,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -85,6 +85,7 @@
 import { getOrderedCategories, pluralServers, getCategoryDate, isTopCategory } from '~/utils/dateUtils.js'
 
 const route = useRoute()
+const { locale, lp, t } = useSiteLocale()
 const { getServers } = useFilters()
 const {
   getAllTags,
@@ -113,17 +114,15 @@ if (!tagData) {
 }
 
 // SEO данные
-const h1 = generateTagH1(tagSlug)
-const subtitle = tagData.subtitle || ''
-const seoText = generateTagSeoText(tagSlug)
-const seoTitle = generateTagSeoTitle(tagSlug)
-const emptyMessage = getTagEmptyMessage(tagSlug)
+const h1 = computed(() => generateTagH1(tagSlug))
+const subtitle = computed(() => getTagData(tagSlug)?.subtitle || '')
+const seoText = computed(() => generateTagSeoText(tagSlug))
+const seoTitle = computed(() => generateTagSeoTitle(tagSlug))
+const emptyMessage = computed(() => getTagEmptyMessage(tagSlug))
 
-// FAQ данные
-const faqItems = tagData.faq || []
-const faqTitle = tagData.faqTitle || `Частые вопросы — ${tagData.name}`
+const faqItems = computed(() => getTagData(tagSlug)?.faq || [])
+const faqTitle = computed(() => getTagData(tagSlug)?.faqTitle || `${t('common.faqShortTitle')} — ${getTagData(tagSlug)?.name || ''}`)
 
-// Формируем фильтр на основе типа тега
 const filterKey = getTagFilter(tagSlug)
 const filters = {}
 if (filterKey) {
@@ -136,43 +135,48 @@ const categories = computed(() => getOrderedCategories(filteredServers.value, no
 
 const relatedTagLinks = computed(() =>
   getAllTags()
-    .filter((t) => t.slug !== tagSlug)
-    .map((t) => ({ to: `/${t.slug}/`, text: t.name }))
+    .filter((item) => item.slug !== tagSlug)
+    .map((item) => ({ to: `/${item.slug}/`, text: item.name }))
 )
 
-// JSON-LD
-const tagTitle = generateTagTitle(tagSlug)
-const tagDescription = generateTagDescription(tagSlug)
-const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: tagData.name, url: `/${tagSlug}` }
-])
-const collectionJsonLd = generateCollectionPageJsonLd(tagTitle, tagDescription, `/${tagSlug}`, filteredServers.value)
+const tagTitle = computed(() => generateTagTitle(tagSlug))
+const tagDescription = computed(() => generateTagDescription(tagSlug))
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: getTagData(tagSlug)?.name || tagSlug, url: lp(`/${tagSlug}/`) },
+  ])
+)
+const collectionJsonLd = computed(() =>
+  generateCollectionPageJsonLd(tagTitle.value, tagDescription.value, lp(`/${tagSlug}/`), filteredServers.value)
+)
 
-// FAQ JSON-LD (FAQPage schema для Google rich results)
-const faqJsonLd = faqItems.length
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqItems.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    }
-  : null
+const faqJsonLd = computed(() =>
+  faqItems.value.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.value.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null
+)
 
-// Мета-теги
-const meta = generateTagFullMeta(tagSlug)
-meta.script = [
-  { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
-  { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd) },
-  ...(faqJsonLd ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd) }] : []),
-]
-useHead(meta)
+useHead(() => {
+  const meta = generateTagFullMeta(tagSlug)
+  meta.script = [
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd.value) },
+    ...(faqJsonLd.value ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd.value) }] : []),
+  ]
+  return meta
+})
 </script>
 
 <style scoped>

@@ -1,7 +1,7 @@
 <template>
   <div class="filters-panel">
     <div class="filter-section">
-      <h3 class="filter-title">Хроники</h3>
+      <h3 class="filter-title">{{ $t('filters.chronicles') }}</h3>
       <div class="filter-chips">
         <NuxtLink
           v-for="chronicle in chronicles"
@@ -12,7 +12,7 @@
             'is-active': isChronicleActive(chronicle.slug),
             'is-empty': emptyChronicles.has(chronicle.name),
           }"
-          :title="emptyChronicles.has(chronicle.name) ? 'Сейчас анонсов нет' : undefined"
+          :title="emptyChronicles.has(chronicle.name) ? $t('filters.noAnnouncementsYet') : undefined"
         >
           {{ chronicle.name }}
         </NuxtLink>
@@ -22,12 +22,12 @@
     <div class="filter-divider"></div>
 
     <div class="filter-section">
-      <h3 class="filter-title">Подобрать сервер</h3>
+      <h3 class="filter-title">{{ $t('filters.findServer') }}</h3>
       <div class="server-finder">
         <div class="select-wrap">
-          <label for="chronicle-select" class="sr-only">Хроника</label>
+          <label for="chronicle-select" class="sr-only">{{ $t('filters.chronicleLabel') }}</label>
           <select id="chronicle-select" name="chronicle" v-model="selectedChronicle" class="select">
-            <option value="">Все хроники</option>
+            <option value="">{{ $t('filters.allChronicles') }}</option>
             <option
               v-for="chronicle in chronicles"
               :key="chronicle.id"
@@ -36,16 +36,16 @@
               {{ chronicle.name }}
             </option>
           </select>
-          <label for="rate-select" class="sr-only">Рейт</label>
+          <label for="rate-select" class="sr-only">{{ $t('filters.rateLabel') }}</label>
           <select id="rate-select" name="rate" v-model="selectedRate" class="select">
-            <option value="">Все рейты</option>
+            <option value="">{{ $t('filters.allRates') }}</option>
             <option v-for="range in rateRanges" :key="range" :value="range">
               {{ range }}
             </option>
           </select>
         </div>
         <NuxtLink :to="getFinderUrl()" class="btn-primary">
-          Подобрать сервер
+          {{ $t('filters.findServer') }}
         </NuxtLink>
       </div>
     </div>
@@ -61,7 +61,7 @@
       >
         <img
           src="/images/promo-menaris.webp"
-          alt="Menaris — сервер Lineage 2 Interlude x1, старт 18 декабря 2026"
+          :alt="$t('common.promoBannerAlt')"
           class="promo-image"
           width="240"
           height="400"
@@ -73,7 +73,7 @@
     <div class="filter-divider"></div>
 
     <div class="filter-section">
-      <h3 class="filter-title">Рейты</h3>
+      <h3 class="filter-title">{{ $t('filters.rates') }}</h3>
       <div class="filter-chips">
         <NuxtLink
           v-for="rate in rates"
@@ -117,6 +117,7 @@ import serversJson from '~/data/servers.json'
 import { activeChronicleNames } from '~/utils/chronicleCoverage.js'
 
 const { getChronicles, getRates, getServers } = useFilters()
+const { lp, t } = useSiteLocale()
 const route = useRoute()
 
 const chronicles = getChronicles()
@@ -142,38 +143,45 @@ const rateRanges = computed(() => {
   return Array.from(ranges)
 })
 
-const tags = [
-  { name: 'Сегодня', url: '/today/' },
-  { name: 'Завтра', url: '/tomorrow/' },
-  { name: 'На неделе', url: '/this-week/' },
-  { name: 'Новые', url: '/new/' },
-  { name: 'Топ серверов', url: '/top/' },
-  { name: 'PvP сервера', url: '/pvp/' },
-  { name: 'GVE', url: '/gve/' },
-  { name: 'Зарубежный', url: '/foreign/' },
-  { name: 'Low рейты', url: '/low-rate/' },
-  { name: 'Mid рейты', url: '/mid-rate/' },
-  { name: 'Мультикрафт', url: '/multicraft/' },
-  { name: 'Мультипрофа', url: '/multiprof/' },
+const tagSlugs = [
+  'today',
+  'tomorrow',
+  'this-week',
+  'new',
+  'top',
+  'pvp',
+  'gve',
+  'foreign',
+  'low-rate',
+  'mid-rate',
+  'multicraft',
+  'multiprof',
 ]
 
+const tags = computed(() =>
+  tagSlugs.map((slug) => ({
+    name: t(`filters.tags.${slug}`),
+    url: lp(`/${slug}/`),
+  }))
+)
+
 const getChronicleUrl = (slug) => {
-  return `/chronicle/${slug}/`
+  return lp(`/chronicle/${slug}/`)
 }
 
 const getRateUrl = (slug) => {
-  return `/rate/${slug}/`
+  return lp(`/rate/${slug}/`)
 }
 
 const getFinderUrl = () => {
   if (selectedChronicle.value && selectedRate.value) {
-    return `/chronicle/${selectedChronicle.value}/rate/${selectedRate.value}/`
+    return lp(`/chronicle/${selectedChronicle.value}/rate/${selectedRate.value}/`)
   } else if (selectedChronicle.value) {
-    return `/chronicle/${selectedChronicle.value}/`
+    return lp(`/chronicle/${selectedChronicle.value}/`)
   } else if (selectedRate.value) {
-    return `/rate/${selectedRate.value}/`
+    return lp(`/rate/${selectedRate.value}/`)
   }
-  return '/'
+  return lp('/')
 }
 
 const isChronicleActive = (slug) => {

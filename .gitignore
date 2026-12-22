@@ -28,5 +28,7 @@ public/api/secrets.php
 .claude/settings.local.json
 .claude/worktrees/
 
-# Индекс блога для блоков перелинковки — генерируется в nuxt.config.ts
+# Индекс блога и карта переводов — генерируются в nuxt.config.ts
 data/blog-index.json
+data/blog-index-en.json
+data/blog-translations.json

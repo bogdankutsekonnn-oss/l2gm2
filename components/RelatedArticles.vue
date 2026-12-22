@@ -5,7 +5,7 @@
       <NuxtLink
         v-for="article in articles"
         :key="article.slug"
-        :to="`/blog/${article.slug}/`"
+        :to="lp(`/blog/${article.slug}/`)"
         class="related-articles__card"
       >
         <span class="related-articles__category">{{ article.category }}</span>
@@ -17,12 +17,14 @@
 </template>
 
 <script setup>
+import { formatFullDate } from '~/utils/blogHelpers.js'
+
 defineProps({
   title: {
     type: String,
     required: true,
   },
-  // [{ slug, title, category, date }] — из data/blog-index.json
+  // [{ slug, title, category, date }] — из data/blog-index*.json
   articles: {
     type: Array,
     required: true,
@@ -30,16 +32,8 @@ defineProps({
   },
 })
 
-const MONTHS = [
-  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
-]
-
-const formatDate = (dateString) => {
-  if (!dateString) return ''
-  const [y, m, d] = dateString.split('-').map(Number)
-  return `${d} ${MONTHS[m - 1]} ${y}`
-}
+const { locale, lp } = useSiteLocale()
+const formatDate = (dateString) => formatFullDate(dateString, locale.value)
 </script>
 
 <style scoped>

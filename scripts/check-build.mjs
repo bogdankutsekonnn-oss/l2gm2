@@ -15,9 +15,13 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, relative, sep, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isRuOnlyPath } from '../utils/localePaths.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..', '.output', 'public')
+const DATA_DIR = resolve(__dirname, '..', 'data')
+const SITE_ORIGIN = 'https://l2gm.com'
+const CYRILLIC = /[\u0400-\u04FF]/
 
 // Статические PHP-админки из public/api — не страницы Nuxt, у них нет
 // ни canonical, ни SEO-меты, и в индексе им делать нечего.
@@ -58,6 +62,29 @@ const robotsOf = (html) =>
   [...html.matchAll(/<meta[^>]+name=["']robots["'][^>]*>/gi)].map(
     (m) => m[0].match(/content=["']([^"']*)["']/i)?.[1]?.toLowerCase() ?? '',
   )
+const attrOf = (tag, name) =>
+  tag.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'))?.[1] ?? ''
+const langOf = (html) => attrOf(html.match(/<html[^>]*>/i)?.[0] ?? '', 'lang')
+const canonicalOf = (html) =>
+  attrOf(html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i)?.[0] ?? '', 'href')
+const hreflangsOf = (html) =>
+  Object.fromEntries(
+    [...html.matchAll(/<link[^>]+hreflang=["'][^"']+["'][^>]*>/gi)].map((m) => [
+      attrOf(m[0], 'hreflang'),
+      attrOf(m[0], 'href'),
+    ]),
+  )
+const urlPathOf = (p) => (p === 'index.html' ? '/' : `/${p.replace(/\/?index\.html$/, '/')}`)
+const pathOfUrl = (url) => url.replace(/^https?:\/\/[^/]+/, '')
+const isEnPath = (urlPath) => urlPath === '/en/' || urlPath.startsWith('/en/')
+const ruPathOf = (urlPath) =>
+  urlPath === '/en/' ? '/' : urlPath.startsWith('/en/') ? urlPath.slice(3) : urlPath
+const enPathOf = (ruPath) => (ruPath === '/' ? '/en/' : `/en${ruPath}`)
+const sameMap = (a, b) => {
+  const ka = Object.keys(a).sort()
+  const kb = Object.keys(b).sort()
+  return ka.length === kb.length && ka.every((k, i) => k === kb[i] && a[k] === b[k])
+}
 
 // ── 1. Запечённые 404: error.vue под адресом реальной страницы ──────────────
 for (const p of pages) {
@@ -107,6 +134,95 @@ for (const p of pages) {
   if (!/rel=["']canonical["']/i.test(html)) fail(`нет canonical: /${p}`)
 }
 
+// ── 5b. Язык страницы, canonical и взаимные hreflang (ru/en/x-default) ──────
+// EN-копии непереведённых разделов (блог, юр. страницы) должны быть закрыты
+// noindex, а индексируемые RU/EN-страницы — иметь согласованные язык,
+// canonical и hreflang. x-default по конвенции сайта указывает на EN-версию.
+for (const p of pages) {
+  if (isExempt(p) || isErrorPage(p)) continue
+  const html = read(p)
+  const path = urlPathOf(p)
+  const isEn = isEnPath(path)
+  const lang = langOf(html)
+  const expectedLang = isEn ? 'en' : 'ru'
+  if (lang !== expectedLang) {
+    fail(`неверный <html lang>: ${path} → ${lang || 'нет'} (ожидается ${expectedLang})`)
+  }
+
+  const isNoindex = robotsOf(html).some((r) => r.includes('noindex'))
+  if (isEn && isRuOnlyPath(path) && !isNoindex) {
+    fail(`непереведённая EN-копия открыта для индексации: ${path} (нужен noindex)`)
+  }
+  if (isNoindex) continue
+
+  const canonical = canonicalOf(html)
+  if (!canonical) continue
+  const canonicalPath = pathOfUrl(canonical)
+  const canonicalIsEn = isEnPath(canonicalPath)
+  if (isEn && !canonicalIsEn) {
+    fail(`EN-страница ссылается canonical на RU-адрес: ${path} → ${canonicalPath}`)
+  }
+  if (!isEn && canonicalIsEn) {
+    fail(`RU-страница ссылается canonical на EN-адрес: ${path} → ${canonicalPath}`)
+  }
+
+  const canonicalRuPath = ruPathOf(canonicalPath)
+  const expectedHreflang = isRuOnlyPath(canonicalRuPath)
+    ? {
+        ru: `${SITE_ORIGIN}${canonicalRuPath}`,
+        'x-default': `${SITE_ORIGIN}${canonicalRuPath}`,
+      }
+    : {
+        ru: `${SITE_ORIGIN}${canonicalRuPath}`,
+        en: `${SITE_ORIGIN}${enPathOf(canonicalRuPath)}`,
+        'x-default': `${SITE_ORIGIN}${enPathOf(canonicalRuPath)}`,
+      }
+  const actualHreflang = hreflangsOf(html)
+  if (!sameMap(actualHreflang, expectedHreflang)) {
+    fail(
+      `неверные hreflang: ${path} → ${JSON.stringify(actualHreflang)} ` +
+        `(ожидается ${JSON.stringify(expectedHreflang)})`,
+    )
+  }
+}
+
+// ── 5c. На индексируемых EN-страницах не должно оставаться русского текста ──
+// Непереведённые разделы закрыты noindex и сюда не попадают; остальные EN-страницы
+// обязаны быть полностью англоязычными (title, мета-теги, видимый текст, alt, JSON-LD).
+for (const p of pages) {
+  if (isExempt(p) || isErrorPage(p)) continue
+  const path = urlPathOf(p)
+  if (!isEnPath(path)) continue
+  const html = read(p)
+  if (robotsOf(html).some((r) => r.includes('noindex'))) continue
+
+  const leaks = []
+  const title = titleOf(html)
+  if (CYRILLIC.test(title)) leaks.push(`title: ${title}`)
+  for (const m of html.matchAll(/<meta[^>]+>/gi)) {
+    const content = attrOf(m[0], 'content')
+    if (!CYRILLIC.test(content)) continue
+    const key = attrOf(m[0], 'name') || attrOf(m[0], 'property') || 'meta'
+    leaks.push(`${key}: ${content.slice(0, 80)}`)
+  }
+  for (const m of html.matchAll(/\balt=["']([^"']*)["']/gi)) {
+    if (CYRILLIC.test(m[1])) leaks.push(`alt: ${m[1].slice(0, 80)}`)
+  }
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (CYRILLIC.test(m[1])) leaks.push(`JSON-LD: ${m[1].replace(/\s+/g, ' ').slice(0, 80)}`)
+  }
+  const visibleText = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+  const textMatch = visibleText.match(new RegExp(`${CYRILLIC.source}.{0,60}`))
+  if (textMatch) leaks.push(`текст: ${textMatch[0]}`)
+  if (leaks.length) {
+    fail(`русский текст в EN-странице ${path}: ${leaks.slice(0, 3).join('; ')}`)
+  }
+}
+
 // ── 6. Паритет карты сайта и сборки ─────────────────────────────────────────
 // Карта не должна обещать поисковику адреса, которых сборка не создала
 // (так /chronicle/freya/ и ещё 6 хроник отдавали 404, найдено 19.08.2026),
@@ -117,9 +233,11 @@ if (!existsSync(sitemapPath)) {
 } else {
   const xml = readFileSync(sitemapPath, 'utf8')
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+  const locsSet = new Set(locs)
   if (locs.length < 50) fail(`в sitemap.xml всего ${locs.length} адресов — карта собралась пустой`)
+  if (!locs.some((loc) => isEnPath(pathOfUrl(loc)))) fail('в sitemap.xml нет EN-адресов')
   for (const loc of locs) {
-    const path = loc.replace(/^https?:\/\/[^/]+/, '')
+    const path = pathOfUrl(loc)
     if (path.includes('.xml')) continue
     const file = path === '/' ? 'index.html' : `${path.replace(/^\/|\/$/g, '')}/index.html`
     if (!pages.includes(file)) {
@@ -129,6 +247,68 @@ if (!existsSync(sitemapPath)) {
     if (robotsOf(read(file)).some((r) => r.includes('noindex'))) {
       fail(`страница в sitemap закрыта noindex: ${path}`)
     }
+  }
+
+  // Явные hreflang-альтернативы: у двуязычных страниц — ровно ru/en/x-default
+  // (x-default → EN) и обе версии присутствуют в карте; у RU-only разделов
+  // (блог, юр. страницы) альтернатив и EN-дублей быть не должно.
+  for (const block of xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/g)) {
+    const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim()
+    if (!loc) continue
+    const path = pathOfUrl(loc)
+    if (path.includes('.xml')) continue
+    const alternatives = Object.fromEntries(
+      [...block[1].matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => [
+        attrOf(m[0], 'hreflang'),
+        attrOf(m[0], 'href'),
+      ]),
+    )
+    const ruPath = ruPathOf(path)
+    if (isRuOnlyPath(ruPath)) {
+      if (Object.keys(alternatives).length) {
+        fail(`у RU-only страницы в sitemap лишние hreflang-альтернативы: ${path}`)
+      }
+      continue
+    }
+    const enPath = enPathOf(ruPath)
+    const expected = {
+      ru: `${SITE_ORIGIN}${ruPath}`,
+      en: `${SITE_ORIGIN}${enPath}`,
+      'x-default': `${SITE_ORIGIN}${enPath}`,
+    }
+    if (!sameMap(alternatives, expected)) {
+      fail(
+        `неверные hreflang-альтернативы в sitemap для ${path}: ` +
+          `${JSON.stringify(alternatives)} (ожидается ${JSON.stringify(expected)})`,
+      )
+    }
+    for (const href of Object.values(expected)) {
+      if (!locsSet.has(href)) {
+        fail(`в sitemap нет парной страницы ${pathOfUrl(href)} для ${path}`)
+      }
+    }
+  }
+
+  // Сохранность RU-адресов: все теги, рейты, активные хроники, блог и статика
+  // должны остаться в карте после добавления EN-версий.
+  const expectedRuPaths = new Set(['/', '/about/', '/faq/', '/placement/'])
+  const tagsData = JSON.parse(readFileSync(join(DATA_DIR, 'tags.json'), 'utf8'))
+  const ratesData = JSON.parse(readFileSync(join(DATA_DIR, 'rates.json'), 'utf8'))
+  for (const tag of tagsData) expectedRuPaths.add(`/${tag.slug}/`)
+  for (const rate of ratesData) expectedRuPaths.add(`/rate/${rate.slug}/`)
+  for (const p of pages) {
+    if (isExempt(p) || isErrorPage(p)) continue
+    const path = urlPathOf(p)
+    if (isEnPath(path)) continue
+    if (/^\/chronicle\/[^/]+\/$/.test(path) && !robotsOf(read(p)).some((r) => r.includes('noindex'))) {
+      expectedRuPaths.add(path)
+    }
+    if (path === '/blog/' || (path.startsWith('/blog/') && path !== '/blog/wiki/')) {
+      expectedRuPaths.add(path)
+    }
+  }
+  for (const path of expectedRuPaths) {
+    if (!locsSet.has(`${SITE_ORIGIN}${path}`)) fail(`в sitemap пропал RU-адрес: ${path}`)
   }
 }
 

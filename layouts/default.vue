@@ -14,7 +14,28 @@
 
 <script setup>
 const route = useRoute()
-const isBlogRoute = computed(() => route.path.startsWith('/blog'))
+const { locale, isEn, ogLocale, stripLocale } = useSiteLocale()
+
+const isBlogRoute = computed(() => stripLocale(route.path).startsWith('/blog'))
+
+// Динамические <html lang> и og:locale на уровне layout для всех страниц сайта
+useHead(() => ({
+  htmlAttrs: {
+    lang: locale.value,
+  },
+  meta: [
+    { property: 'og:locale', content: ogLocale.value, key: 'og:locale' },
+    ...(isEn.value
+      ? [{ property: 'og:locale:alternate', content: 'ru_RU', key: 'og:locale:alt-ru' }]
+      : [
+          { property: 'og:locale:alternate', content: 'en_US', key: 'og:locale:alt-en' },
+          { property: 'og:locale:alternate', content: 'ru_UA', key: 'og:locale:alt-ua' },
+          { property: 'og:locale:alternate', content: 'ru_BY', key: 'og:locale:alt-by' },
+          { property: 'og:locale:alternate', content: 'ru_KZ', key: 'og:locale:alt-kz' },
+          { property: 'og:locale:alternate', content: 'ru_MD', key: 'og:locale:alt-md' },
+        ]),
+  ],
+}))
 </script>
 
 <style>

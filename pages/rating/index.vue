@@ -2,8 +2,8 @@
   <div class="rating-page">
     <Breadcrumbs />
     <div class="page-header">
-      <h1>Рейтинг серверов Lineage 2</h1>
-      <h2>Топ новых серверов Л2 всех хроник и рейтов</h2>
+      <h1>{{ $t('rating.h1') }}</h1>
+      <h2>{{ $t('rating.h2') }}</h2>
     </div>
 
     <div class="rating-content">
@@ -43,17 +43,17 @@
           </div>
           <div v-if="server.online || server.rating" class="rating-stats">
             <div v-if="server.online" class="stat-item">
-              <span class="stat-label">Онлайн</span>
+              <span class="stat-label">{{ $t('rating.online') }}</span>
               <span class="stat-value">{{ server.online }}</span>
             </div>
             <div v-if="server.rating" class="stat-item">
-              <span class="stat-label">Рейтинг</span>
+              <span class="stat-label">{{ $t('rating.rating') }}</span>
               <span class="stat-value">{{ server.rating }}</span>
             </div>
           </div>
           <div v-else class="rating-stats">
             <div class="stat-item">
-              <span class="stat-label">Старт</span>
+              <span class="stat-label">{{ $t('rating.start') }}</span>
               <span class="stat-value">{{ formatStartDate(server.startDate) }}</span>
             </div>
           </div>
@@ -61,13 +61,7 @@
       </div>
 
       <div class="rating-note">
-        <p>
-          В верхней части рейтинга — сервера Lineage 2 со статусами S-Grade, A-Grade и B-Grade
-          (это формат размещения, а не оценка проекта). Далее идут новые
-          сервера Л2 всех хроник — от Interlude и High Five до Essence. Список
-          обновляется ежедневно: здесь только актуальные проекты, открывшиеся недавно
-          или готовящиеся к старту.
-        </p>
+        <p>{{ $t('rating.note') }}</p>
       </div>
     </div>
   </div>
@@ -76,16 +70,17 @@
 <script setup>
 import { buildServerHref, trackServerClick } from '~/utils/serverTracking'
 
+const { lp, t } = useSiteLocale()
 const { getServers } = useFilters()
 
 const activeFilter = ref('all')
 
-const ratingFilters = [
-  { id: 'all', name: 'Все' },
+const ratingFilters = computed(() => [
+  { id: 'all', name: t('rating.all') },
   { id: 'premium', name: 'S-Grade' },
   { id: 'vip', name: 'A-Grade' },
-  { id: 'top', name: 'B-Grade' }
-]
+  { id: 'top', name: 'B-Grade' },
+])
 
 const allServers = computed(() => getServers())
 const ratedServers = computed(() => {
@@ -114,41 +109,38 @@ const formatStartDate = (dateString) => {
 
 const { generateBreadcrumbJsonLd, getCanonicalUrl, getOgImageMeta } = useSeo()
 
-const ratingBreadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: 'Рейтинг', url: '/rating/' },
-])
+const ratingBreadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: t('staticPages.rating'), url: lp('/rating/') },
+  ])
+)
 
-const ratingTitle = 'Рейтинг серверов Л2 2026 — топ серверов Lineage 2 | L2GM'
-const ratingDescription = 'Рейтинг серверов Л2 2026 — топ новых серверов Lineage 2 всех хроник и рейтов. Календарь открытий и фильтры по хроникам на L2GM.'
-const ratingCanonical = getCanonicalUrl('/rating/')
+const ratingCanonical = computed(() => getCanonicalUrl(lp('/rating/')))
 
-useHead({
-  title: ratingTitle,
+useRobotsRule('noindex, nofollow')
+
+useHead(() => ({
+  title: t('rating.title'),
   meta: [
-    { name: 'description', content: ratingDescription },
-    // Заготовка под будущий раздел рейтинга с голосованием — до его запуска
-    // страницу не индексируем (и не включаем в sitemap, см. __sitemap__/urls.ts),
-    // чтобы не каннибализировать главную тонким дублем списка серверов.
+    { name: 'description', content: t('rating.description') },
     { name: 'robots', content: 'noindex, nofollow' },
-    // Open Graph
-    { property: 'og:title', content: ratingTitle },
-    { property: 'og:description', content: ratingDescription },
-    { property: 'og:url', content: ratingCanonical },
+    { property: 'og:title', content: t('rating.title') },
+    { property: 'og:description', content: t('rating.description') },
+    { property: 'og:url', content: ratingCanonical.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'L2GM' },
     ...getOgImageMeta(),
-    // Twitter
-    { name: 'twitter:title', content: ratingTitle },
-    { name: 'twitter:description', content: ratingDescription },
+    { name: 'twitter:title', content: t('rating.title') },
+    { name: 'twitter:description', content: t('rating.description') },
   ],
   link: [
-    { rel: 'canonical', href: ratingCanonical },
+    { rel: 'canonical', href: ratingCanonical.value },
   ],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(ratingBreadcrumbJsonLd) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(ratingBreadcrumbJsonLd.value) },
   ],
-})
+}))
 </script>
 
 <style scoped>

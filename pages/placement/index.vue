@@ -3,7 +3,7 @@
     <div class="page-wrapper">
       <Breadcrumbs />
       <div class="page-header">
-        <h1>Размещение серверов</h1>
+        <h1>{{ $t('placement.h1') }}</h1>
       </div>
 
       <div class="page-layout">
@@ -20,7 +20,7 @@
             </a>
             <a href="mailto:info@l2gm.com" class="contact-button contact-button--light">
               <img src="/images/social/mail.svg" alt="" width="18" height="18" />
-              Почта
+              {{ $t('placement.email') }}
             </a>
           </div>
 
@@ -29,12 +29,12 @@
               <div class="slot-card__head">
                 <h2>{{ slot.title }}</h2>
                 <span :class="['slot-status', `slot-status--${slot.status}`]">
-                  {{ slot.status === 'busy' ? 'Занято' : 'Свободно' }}
+                  {{ slot.status === 'busy' ? $t('placement.busy') : $t('placement.free') }}
                 </span>
               </div>
               <p class="slot-card__description">{{ slot.description }}</p>
               <p v-if="slot.status === 'busy' && slot.freeFrom" class="slot-card__free-from">
-                Место освободится: {{ slot.freeFrom }}
+                {{ $t('placement.freeFrom', { date: slot.freeFrom }) }}
               </p>
               <div v-if="slot.preview" class="server-card-preview" @click.prevent>
                 <ServerCard :server="slot.preview" />
@@ -43,8 +43,7 @@
           </ul>
 
           <p class="placement-note">
-            Размещение регулируется <NuxtLink to="/rules/">Правилами размещения</NuxtLink>.
-            Формат размещения не является оценкой или рекомендацией проекта.
+            {{ $t('placement.noteBefore') }} <NuxtLink :to="lp('/rules/')">{{ $t('placement.noteLink') }}</NuxtLink>{{ $t('placement.noteAfter') }}
           </p>
         </div>
 
@@ -54,7 +53,7 @@
       </div>
 
       <SeoSection
-        title="Размещение серверов на L2GM"
+        :title="$t('placement.seoTitle')"
         :text="seoText"
         :links="placementLinks"
       />
@@ -63,76 +62,94 @@
 </template>
 
 <script setup>
-// Статусы мест («Свободно» / «Занято» + дата) правятся в data/placement-slots.json.
 import placementSlots from '~/data/placement-slots.json'
 
-// Пример карточки для каждого формата — те же компоненты, что в каталоге.
-const PREVIEWS = {
-  premium: { name: 'S-Grade сервер', rate: 100, chronicle: 'High Five' },
-  vip: { name: 'A-Grade сервер', rate: 50, chronicle: 'Interlude' },
-  top: { name: 'B-Grade сервер', rate: 10, chronicle: 'Essence' },
-  basic: { name: 'Обычный сервер', rate: 1, chronicle: 'Epilogue' },
-}
+const { isEn, lp, t, buildHreflangLinks } = useSiteLocale()
 
-const slots = placementSlots.map((slot) => ({
-  ...slot,
-  preview: slot.cardType
-    ? {
-        id: `placement-${slot.id}-preview`,
-        ...PREVIEWS[slot.cardType],
-        startDate: '',
-        cardType: slot.cardType,
-        icons: [],
-        url: '',
-      }
-    : null,
+const PREVIEWS = computed(() => ({
+  premium: { name: t('placement.previewNames.premium'), rate: 100, chronicle: 'High Five' },
+  vip: { name: t('placement.previewNames.vip'), rate: 50, chronicle: 'Interlude' },
+  top: { name: t('placement.previewNames.top'), rate: 10, chronicle: 'Essence' },
+  basic: { name: t('placement.previewNames.basic'), rate: 1, chronicle: 'Epilogue' },
 }))
 
-const seoText = `L2GM — каталог анонсов с календарём открытий. Анонс попадает в общий список, на страницы нужной версии игры и рейтов и показывается посетителям, которые ищут проект по дате старта.
+const slots = computed(() =>
+  placementSlots.map((slot) => ({
+    ...slot,
+    title: t(`placement.slots.${slot.id}.title`),
+    description: t(`placement.slots.${slot.id}.description`),
+    preview: slot.cardType
+      ? {
+          id: `placement-${slot.id}-preview`,
+          ...PREVIEWS.value[slot.cardType],
+          startDate: '',
+          cardType: slot.cardType,
+          icons: [],
+          url: '',
+        }
+      : null,
+  }))
+)
 
-На странице показаны все форматы размещения и их расположение на сайте: закреплённые места в начале списка, выделенные карточки в общем списке, баннер в шапке и баннер в боковой колонке. Для баннеров поддерживаются GIF, PNG и JPG.
+const seoText = computed(() =>
+  isEn.value
+    ? `L2GM is a Lineage 2 server launch directory with a daily updated calendar. Your announcement appears in the main schedule as well as on chronicle and rate pages, reaching players actively looking for their next opening-day start.\n\nAbove you can review all available placement formats: pinned S-Grade and A-Grade slots, highlighted B-Grade cards, standard listings, header banners (1920×600), and sidebar banners (240×400). GIF, PNG, and JPG banners are supported.\n\nTo book a placement, submit your project via the form or message us directly on Telegram.`
+    : `L2GM — каталог анонсов с календарём открытий. Анонс попадает в общий список, на страницы нужной версии игры и рейтов и показывается посетителям, которые ищут проект по дате старта.\n\nНа странице показаны все форматы размещения и их расположение на сайте: закреплённые места в начале списка, выделенные карточки в общем списке, баннер в шапке и баннер в боковой колонке. Для баннеров поддерживаются GIF, PNG и JPG.\n\nЧтобы разместить анонс, отправьте заявку через форму или напишите нам в Telegram.`
+)
 
-Чтобы разместить анонс, отправьте заявку через форму или напишите нам в Telegram.`
-
-const placementLinks = [
-  { to: '/add-server/', text: 'Добавить сервер' },
-  { to: '/', text: 'Новые сервера Л2' },
-  { to: '/pvp/', text: 'PvP сервера' },
-  { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
-  { to: '/chronicle/high-five/', text: 'Сервера High Five' },
-  { to: '/chronicle/essence/', text: 'Сервера Essence' },
-]
+const placementLinks = computed(() =>
+  isEn.value
+    ? [
+        { to: '/add-server/', text: 'Add Server' },
+        { to: '/', text: 'New L2 Servers' },
+        { to: '/pvp/', text: 'PvP Servers' },
+        { to: '/chronicle/interlude/', text: 'Interlude Servers' },
+        { to: '/chronicle/high-five/', text: 'High Five Servers' },
+        { to: '/chronicle/essence/', text: 'Essence Servers' },
+      ]
+    : [
+        { to: '/add-server/', text: 'Добавить сервер' },
+        { to: '/', text: 'Новые сервера Л2' },
+        { to: '/pvp/', text: 'PvP сервера' },
+        { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
+        { to: '/chronicle/high-five/', text: 'Сервера High Five' },
+        { to: '/chronicle/essence/', text: 'Сервера Essence' },
+      ]
+)
 
 const { getCanonicalUrl, getOgImageMeta, generateBreadcrumbJsonLd } = useSeo()
-const canonicalUrl = getCanonicalUrl('/placement/')
+const canonicalUrl = computed(() => getCanonicalUrl(lp('/placement/')))
+const hreflangLinks = computed(() => buildHreflangLinks('/placement/'))
 
-const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: 'Размещение', url: '/placement/' },
-])
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: t('nav.placement'), url: lp('/placement/') },
+  ])
+)
 
-useHead({
-  title: 'Размещение серверов Lineage 2 | L2GM',
+useHead(() => ({
+  title: t('placement.title'),
   meta: [
-    {
-      name: 'description',
-      content: 'Форматы размещения анонса сервера Lineage 2 на L2GM: закреплённые места S-Grade, A-Grade и B-Grade, общий список и баннеры.'
-    },
-    { name: 'keywords', content: 'размещение сервера lineage 2, анонс сервера lineage 2, добавить сервер л2, s-grade статус, баннер lineage 2' },
-    { property: 'og:title', content: 'Размещение серверов Lineage 2 | L2GM' },
-    { property: 'og:description', content: 'Форматы размещения анонса на L2GM: S-Grade, A-Grade, B-Grade, общий список и баннеры.' },
-    { property: 'og:url', content: canonicalUrl },
+    { name: 'description', content: t('placement.description') },
+    { name: 'keywords', content: t('placement.keywords') },
+    { property: 'og:title', content: t('placement.title') },
+    { property: 'og:description', content: t('placement.description') },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'L2GM' },
     ...getOgImageMeta(),
-    { name: 'twitter:title', content: 'Размещение серверов Lineage 2 | L2GM' },
-    { name: 'twitter:description', content: 'Форматы размещения анонса на L2GM.' },
+    { name: 'twitter:title', content: t('placement.title') },
+    { name: 'twitter:description', content: t('placement.description') },
   ],
-  link: [{ rel: 'canonical', href: canonicalUrl }],
+  link: [
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
+  ],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd.value) },
   ],
-})
+}))
 </script>
 
 <style scoped>

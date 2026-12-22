@@ -5,7 +5,7 @@
       <div class="page-header">
         <h1>{{ h1 }}</h1>
         <ClientOnly>
-          <span v-if="filteredServers.length" class="servers-count">Найдено {{ filteredServers.length }} {{ pluralServers(filteredServers.length) }}</span>
+          <span v-if="filteredServers.length" class="servers-count">{{ $t('common.found') }} {{ filteredServers.length }} {{ pluralServers(filteredServers.length, locale) }}</span>
         </ClientOnly>
       </div>
 
@@ -21,8 +21,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -40,8 +40,8 @@
               class="server-category"
             >
               <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ category.name }}
-                <span v-if="getCategoryDate(category.name, now)" class="category-date">{{ getCategoryDate(category.name, now) }}</span>
+                {{ $t(`serverCategories.${category.name}`) }}
+                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
               </h2>
               <div class="servers-grid">
                 <ServerCard
@@ -54,7 +54,7 @@
           </div>
         </div>
         <div v-else class="no-servers">
-          <p>Сервера не найдены</p>
+          <p>{{ $t('common.noServers') }}</p>
         </div>
       </div>
 
@@ -65,11 +65,11 @@
     </div>
 
     <SeoSection
-      :title="`Сервера Lineage 2 ${chronicleName} ${rateText}`"
+      :title="$t('chronicleRatePage.seoTitle', { chronicle: chronicleName, rate: rateText })"
       :text="seoText"
       :links="siblingRateLinks"
       :combo-links="siblingChronicleLinks"
-      :combo-links-title="`${rateText} на других хрониках`"
+      :combo-links-title="$t('chronicleRatePage.otherChronicles', { rate: rateText })"
     />
 
     <FaqBlock :items="faqItems" />
@@ -78,6 +78,7 @@
 
 <script setup>
 const route = useRoute()
+const { locale, lp, t, buildHreflangLinks } = useSiteLocale()
 const { getServers, getChronicles, getRates } = useFilters()
 const {
   generateTitle,
@@ -133,47 +134,50 @@ const filteredServers = computed(() => getServers(filters))
 const now = useNow()
 const categories = computed(() => getOrderedCategories(filteredServers.value, now.value))
 
-const title = generateTitle(filters)
-const h1 = generateH1(filters)
-const description = generateDescription(filters)
-const seoText = generateSeoText(filters)
-const faqItems = generateFaqItems(filters)
-const faqJsonLd = generateFaqJsonLd(faqItems)
+const title = computed(() => generateTitle(filters))
+const h1 = computed(() => generateH1(filters))
+const description = computed(() => generateDescription(filters))
+const seoText = computed(() => generateSeoText(filters))
+const faqItems = computed(() => generateFaqItems(filters))
+const faqJsonLd = computed(() => generateFaqJsonLd(faqItems.value))
 
-// Canonical → родительская хроника. Рейты-подстраницы (9×12=108 комбинаций)
-// Яндекс/Google считают малоценными, объединяем их в /chronicle/<chronicle>/
-const canonicalUrl = getCanonicalUrl(`/chronicle/${chronicleSlug}/`)
-const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Главная', url: '/' },
-  { name: chronicleName, url: `/chronicle/${chronicleSlug}` },
-  { name: rateText, url: `/chronicle/${chronicleSlug}/rate/${rateSlug}` }
-])
-const collectionJsonLd = generateCollectionPageJsonLd(title, description, route.path, filteredServers.value)
+// Canonical → родительская хроника текущей локали.
+const canonicalUrl = computed(() => getCanonicalUrl(lp(`/chronicle/${chronicleSlug}/`)))
+const hreflangLinks = computed(() => buildHreflangLinks(`/chronicle/${chronicleSlug}/`))
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd([
+    { name: t('common.home'), url: lp('/') },
+    { name: chronicleName, url: lp(`/chronicle/${chronicleSlug}/`) },
+    { name: rateText, url: lp(`/chronicle/${chronicleSlug}/rate/${rateSlug}/`) },
+  ])
+)
+const collectionJsonLd = computed(() =>
+  generateCollectionPageJsonLd(title.value, description.value, lp(`/chronicle/${chronicleSlug}/rate/${rateSlug}/`), filteredServers.value)
+)
 
-useHead({
-  title,
+useHead(() => ({
+  title: title.value,
   meta: [
-    { name: 'description', content: description },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    { property: 'og:url', content: canonicalUrl },
+    { name: 'description', content: description.value },
+    { property: 'og:title', content: title.value },
+    { property: 'og:description', content: description.value },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'L2GM' },
     ...getOgImageMeta(),
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description },
+    { name: 'twitter:title', content: title.value },
+    { name: 'twitter:description', content: description.value },
   ],
   link: [
-    { rel: 'canonical', href: canonicalUrl },
-    { rel: 'alternate', hreflang: 'ru', href: canonicalUrl, key: 'hreflang-ru' },
-    { rel: 'alternate', hreflang: 'x-default', href: canonicalUrl, key: 'hreflang-x-default' },
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
   ],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
-    { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd) },
-    { type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(collectionJsonLd.value) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(faqJsonLd.value) },
   ],
-})
+}))
 </script>
 
 <style scoped>

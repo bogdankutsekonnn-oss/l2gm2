@@ -56,6 +56,7 @@ import { mergeAndSortEntries, normalizeSearchText } from '~/utils/blogHelpers.js
 
 const route = useRoute()
 const serverSlug = String(route.params.server || '')
+const { isEn } = useSiteLocale()
 
 const { getServerBySlug, filterArticlesByServer } = useBlogServers()
 const serverData = getServerBySlug(serverSlug)
@@ -146,7 +147,12 @@ useHead({
   meta: [
     { name: 'description', content: serverData.description },
     { name: 'keywords', content: serverData.keywords },
-    { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large' },
+    {
+      name: 'robots',
+      content: isEn.value
+        ? 'noindex, follow, max-snippet:-1, max-image-preview:large'
+        : 'index, follow, max-snippet:-1, max-image-preview:large',
+    },
     { property: 'og:title', content: serverData.h1 },
     { property: 'og:description', content: serverData.description },
     { property: 'og:type', content: 'website' },

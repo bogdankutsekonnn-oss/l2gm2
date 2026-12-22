@@ -3,31 +3,58 @@
     <div class="container">
       <div class="header-content">
         <div class="header-left">
-          <NuxtLink to="/" class="logo">
-            <img src="/logo.svg" alt="L2GM — Сервера Lineage 2" width="120" height="24" />
+          <NuxtLink :to="lp('/')" class="logo">
+            <img src="/logo.svg" :alt="$t('nav.homeAlt')" width="120" height="24" />
           </NuxtLink>
         </div>
         <div>
           <nav class="nav-links">
-            <NuxtLink to="/">Сервера Л2</NuxtLink>
-            <NuxtLink to="/blog/">Блог</NuxtLink>
-            <NuxtLink to="/placement/">Размещение</NuxtLink>
-            <NuxtLink to="/faq/">FAQ</NuxtLink>
-            <NuxtLink to="/about/">О нас</NuxtLink>
+            <NuxtLink :to="lp('/')">{{ $t('nav.servers') }}</NuxtLink>
+            <NuxtLink :to="lp('/blog/')">{{ $t('nav.blog') }}</NuxtLink>
+            <NuxtLink :to="lp('/placement/')">{{ $t('nav.placement') }}</NuxtLink>
+            <NuxtLink :to="lp('/faq/')">{{ $t('nav.faq') }}</NuxtLink>
+            <NuxtLink :to="lp('/about/')">{{ $t('nav.about') }}</NuxtLink>
           </nav>
         </div>
         <div class="header-right">
-          <NuxtLink to="/add-server/" class="btn-primary">
-            Добавить сервер
+          <div class="lang-switch" role="group" :aria-label="$t('nav.switchLanguage')">
+            <NuxtLink
+              :to="ruSwitchUrl"
+              class="lang-switch__btn"
+              :class="{ 'is-active': locale === 'ru' }"
+              :aria-current="locale === 'ru' ? 'true' : undefined"
+            >
+              RU
+            </NuxtLink>
+            <NuxtLink
+              :to="enSwitchUrl"
+              class="lang-switch__btn"
+              :class="{ 'is-active': locale === 'en' }"
+              :aria-current="locale === 'en' ? 'true' : undefined"
+            >
+              EN
+            </NuxtLink>
+          </div>
+          <NuxtLink :to="lp('/add-server/')" class="btn-primary">
+            {{ $t('nav.addServer') }}
           </NuxtLink>
         </div>
 
-        <!-- Бургер (только мобильный) -->
-        <button class="burger-btn" @click="menuOpen = true" aria-label="Открыть меню">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 16H3V14H21V16ZM21 10H3V8H21V10Z" fill="white"/>
-          </svg>
-        </button>
+        <!-- Мобильный переключатель языка + бургер -->
+        <div class="mobile-actions">
+          <NuxtLink
+            :to="locale === 'ru' ? enSwitchUrl : ruSwitchUrl"
+            class="mobile-lang-btn"
+            :aria-label="$t('nav.switchLanguage')"
+          >
+            {{ locale === 'ru' ? 'EN' : 'RU' }}
+          </NuxtLink>
+          <button class="burger-btn" @click="menuOpen = true" :aria-label="$t('nav.openMenu')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 16H3V14H21V16ZM21 10H3V8H21V10Z" fill="white"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -38,25 +65,43 @@
       <div v-if="menuOpen" class="mobile-menu-overlay" @click.self="menuOpen = false">
         <div class="mobile-menu">
           <div class="mobile-menu__header">
-            <NuxtLink to="/" class="logo" @click="menuOpen = false">
+            <NuxtLink :to="lp('/')" class="logo" @click="menuOpen = false">
               <img src="/logo.svg" alt="L2GM" width="120" height="24" />
             </NuxtLink>
-            <button class="mobile-menu__close" @click="menuOpen = false" aria-label="Закрыть меню">
+            <button class="mobile-menu__close" @click="menuOpen = false" :aria-label="$t('nav.closeMenu')">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </button>
           </div>
           <nav class="mobile-menu__nav">
-            <NuxtLink to="/" @click="menuOpen = false">Сервера Л2</NuxtLink>
-            <NuxtLink to="/blog/" @click="menuOpen = false">Блог</NuxtLink>
-            <NuxtLink to="/placement/" @click="menuOpen = false">Размещение</NuxtLink>
-            <NuxtLink to="/faq/" @click="menuOpen = false">FAQ</NuxtLink>
-            <NuxtLink to="/about/" @click="menuOpen = false">О нас</NuxtLink>
+            <NuxtLink :to="lp('/')" @click="menuOpen = false">{{ $t('nav.servers') }}</NuxtLink>
+            <NuxtLink :to="lp('/blog/')" @click="menuOpen = false">{{ $t('nav.blog') }}</NuxtLink>
+            <NuxtLink :to="lp('/placement/')" @click="menuOpen = false">{{ $t('nav.placement') }}</NuxtLink>
+            <NuxtLink :to="lp('/faq/')" @click="menuOpen = false">{{ $t('nav.faq') }}</NuxtLink>
+            <NuxtLink :to="lp('/about/')" @click="menuOpen = false">{{ $t('nav.about') }}</NuxtLink>
           </nav>
+          <div class="mobile-menu__lang">
+            <NuxtLink
+              :to="ruSwitchUrl"
+              class="lang-switch__btn"
+              :class="{ 'is-active': locale === 'ru' }"
+              @click="menuOpen = false"
+            >
+              Русский (RU)
+            </NuxtLink>
+            <NuxtLink
+              :to="enSwitchUrl"
+              class="lang-switch__btn"
+              :class="{ 'is-active': locale === 'en' }"
+              @click="menuOpen = false"
+            >
+              English (EN)
+            </NuxtLink>
+          </div>
           <div class="mobile-menu__footer">
-            <NuxtLink to="/add-server/" class="btn-primary" @click="menuOpen = false">
-              Добавить сервер
+            <NuxtLink :to="lp('/add-server/')" class="btn-primary" @click="menuOpen = false">
+              {{ $t('nav.addServer') }}
             </NuxtLink>
           </div>
         </div>
@@ -66,6 +111,11 @@
 </template>
 
 <script setup>
+const { locale, lp, getSwitchLocaleUrl } = useSiteLocale()
+
+const ruSwitchUrl = computed(() => getSwitchLocaleUrl('ru'))
+const enSwitchUrl = computed(() => getSwitchLocaleUrl('en'))
+
 const isSticky = ref(false)
 const menuOpen = ref(false)
 
@@ -111,6 +161,12 @@ onUnmounted(() => {
   gap: var(--spacing-xl);
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .logo {
   font-size: var(--font-xl);
   font-weight: var(--font-bold);
@@ -135,7 +191,44 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
-/* Бургер — только мобильный */
+/* Переключатель языка RU / EN */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-button);
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-button);
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch__btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-switch__btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+/* Мобильные действия (скрыты на десктопе) */
+.mobile-actions {
+  display: none;
+}
+
 .burger-btn {
   display: none;
 }
@@ -210,6 +303,25 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
+.mobile-menu__lang {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu__lang .lang-switch__btn {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+}
+
+.mobile-menu__lang .lang-switch__btn.is-active {
+  background: var(--primary-main);
+  color: #fff;
+}
+
 .mobile-menu__footer {
   padding: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -244,6 +356,25 @@ onUnmounted(() => {
 }
 
 @media (max-width: 1024px) {
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: var(--radius-button);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+  }
+
   .burger-btn {
     display: flex;
     align-items: center;
@@ -252,7 +383,6 @@ onUnmounted(() => {
     border: none;
     cursor: pointer;
     padding: 4px;
-    margin-left: 16px;
     color: var(--text-primary);
   }
 

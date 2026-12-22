@@ -111,8 +111,9 @@ const props = defineProps({
   },
 })
 
+const { locale, t } = useSiteLocale()
 const now = useNow()
-const dateInfo = computed(() => formatServerDate(props.server.startDate, now.value))
+const dateInfo = computed(() => formatServerDate(props.server.startDate, now.value, locale.value))
 
 // Прямая ссылка с UTM; клик уходит в фоне через sendBeacon (см. serverTracking)
 const serverHref = computed(() => buildServerHref(props.server))
@@ -163,12 +164,9 @@ const visibleBadges = computed(() =>
 )
 
 const badgeText = (badge) => {
-  const badgeMap = {
-    'hot-start': 'Горячий старт',
-    'bonus-start': 'Бонус старт',
-    obt: 'ОБТ',
-  }
-  return badgeMap[badge] || badge
+  const key = `badges.${badge}`
+  const translated = t(key)
+  return translated === key ? badge : translated
 }
 </script>
 
