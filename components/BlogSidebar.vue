@@ -2,31 +2,31 @@
   <aside ref="railRef" class="blog-rail" :style="railStyle">
     <!-- 1. У нас можно (только на главной блога) -->
     <section v-if="mode === 'home'" class="rail-panel rail-panel--actions">
-      <h2>У нас можно</h2>
-      <NuxtLink class="rail-row rail-row--tight" to="/">
+      <h2>{{ $t('blog.sidebarActionsTitle') }}</h2>
+      <NuxtLink class="rail-row rail-row--tight" :to="lp('/')">
         <span class="rail-sprite rail-sprite--compass" aria-hidden="true"></span>
-        <span>Подобрать сервер</span>
+        <span>{{ $t('blog.sidebarFindServer') }}</span>
         <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
       </NuxtLink>
-      <NuxtLink class="rail-row rail-row--tight" to="/add-server/">
+      <NuxtLink class="rail-row rail-row--tight" :to="lp('/add-server/')">
         <span class="rail-sprite rail-sprite--castle" aria-hidden="true"></span>
-        <span>Добавить сервер</span>
+        <span>{{ $t('blog.sidebarAddServer') }}</span>
         <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
       </NuxtLink>
-      <NuxtLink class="rail-row rail-row--tight" to="/placement/">
+      <NuxtLink class="rail-row rail-row--tight" :to="lp('/placement/')">
         <span class="rail-sprite rail-sprite--horn" aria-hidden="true"></span>
-        <span>Разместить рекламу</span>
+        <span>{{ $t('blog.sidebarPlacement') }}</span>
         <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
       </NuxtLink>
     </section>
 
     <!-- 2. По серверам -->
     <section class="rail-panel rail-panel--projects">
-      <h2>По серверам</h2>
+      <h2>{{ $t('blog.sidebarByServers') }}</h2>
       <NuxtLink
         v-for="srv in servers"
         :key="srv.slug"
-        :to="`/blog/server/${srv.slug}/`"
+        :to="lp(`/blog/server/${srv.slug}/`)"
         class="rail-row"
         :aria-current="activeServer === srv.slug ? 'page' : undefined"
       >
@@ -38,13 +38,13 @@
           height="20"
           alt=""
         />
-        <span>{{ srv.name }}</span>
+        <span>{{ getServerTexts(srv).name }}</span>
         <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
       </NuxtLink>
     </section>
 
-    <!-- 3. L2 Wiki (заглушка-словарь до запуска полноценной Wiki) -->
-    <section class="rail-panel rail-panel--book">
+    <!-- 3. L2 Wiki (заглушка-словарь до запуска полноценной Wiki; пока только на русском) -->
+    <section v-if="!isEn" class="rail-panel rail-panel--book">
       <div class="rail-heading">
         <h2>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>
@@ -90,11 +90,11 @@
     <template v-if="mode === 'home'">
       <!-- 4. По хроникам -->
       <section class="rail-panel rail-panel--chronicles">
-        <h2>По хроникам</h2>
+        <h2>{{ $t('blog.sidebarByChronicles') }}</h2>
         <NuxtLink
           v-for="ch in chronicles"
           :key="ch.slug"
-          :to="`/chronicle/${ch.slug}/`"
+          :to="lp(`/chronicle/${ch.slug}/`)"
           class="rail-row rail-row--tight"
         >
           <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path opacity="0.3" d="M11.5 9C11.5 7.93333 9.16667 7.22222 8 7C11.7333 7 14.2222 8.77778 15 9.66667V25C15 26.0667 10.3333 26.7778 8 27C10.8 26.4667 11.5 25.4444 11.5 25V9Z" fill="white" /><path opacity="0.3" d="M20.5 6.02941C20.5 4.94706 22.8333 4.22549 24 4C20.2667 4 17.7778 5.80392 17 6.70588V24.9706C17 26.0529 21.6667 26.7745 24 27C21.2 26.4588 20.5 25.4216 20.5 24.9706V6.02941Z" fill="white" /></svg>
@@ -106,9 +106,9 @@
       <!-- 5. Статьи -->
       <section v-if="articlesList.length" class="rail-panel rail-panel--articles">
         <div class="rail-heading">
-          <h2>Статьи</h2>
-          <NuxtLink to="/blog/stati/" class="rail-heading__all">
-            Все статьи
+          <h2>{{ $t('blog.sidebarArticles') }}</h2>
+          <NuxtLink :to="lp('/blog/stati/')" class="rail-heading__all">
+            {{ $t('blog.sidebarAllArticles') }}
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
           </NuxtLink>
         </div>
@@ -124,7 +124,7 @@
 
       <!-- 6. Для новичков -->
       <section v-if="beginnerList.length" class="rail-panel">
-        <h2>Для новичков</h2>
+        <h2>{{ $t('blog.sidebarBeginners') }}</h2>
         <NuxtLink
           v-for="item in beginnerList"
           :key="item.key"
@@ -137,7 +137,7 @@
 
       <!-- 7. Из архива -->
       <section v-if="archiveList.length" class="rail-panel">
-        <h2>Из архива</h2>
+        <h2>{{ $t('blog.sidebarArchive') }}</h2>
         <NuxtLink
           v-for="item in archiveList"
           :key="item.key"
@@ -145,7 +145,7 @@
           class="rail-brief"
         >
           <span>{{ item.title }}</span>
-          <time v-if="item.date" :datetime="item.date">{{ formatShortDate(item.date) }}</time>
+          <time v-if="item.date" :datetime="item.date">{{ formatShortDate(item.date, locale) }}</time>
         </NuxtLink>
       </section>
     </template>
@@ -163,7 +163,8 @@ defineProps({
   archiveList: { type: Array, default: () => [] },
 })
 
-const { getServers } = useBlogServers()
+const { lp, isEn, locale } = useSiteLocale()
+const { getServers, getServerTexts } = useBlogServers()
 const servers = getServers()
 
 const chronicles = [

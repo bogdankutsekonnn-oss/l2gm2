@@ -80,10 +80,18 @@ const chronicleRateRoutes = chronicleSlugs.flatMap((c: string) =>
   rateSlugs.map((r: string) => `/chronicle/${c}/rate/${r}/`),
 )
 
-// Категории и подборки блога (соответствует composables/useBlogCategories.js)
-const blogCategoryRoutes = ['novosti', 'gajdy', 'obzory', 'stati', 'freshi', 'klassy'].map(
-  (slug) => `/blog/${slug}/`,
-)
+// Категории блога (соответствует composables/useBlogCategories.js).
+// В EN у категорий осмысленные слаги вместо транслита: /en/blog/guides/ вместо /blog/gajdy/
+const blogCategorySlugs = ['novosti', 'gajdy', 'obzory', 'stati', 'freshi', 'klassy']
+const blogCategorySlugsEn: Record<string, string> = {
+  novosti: 'news',
+  gajdy: 'guides',
+  obzory: 'reviews',
+  stati: 'articles',
+  freshi: 'fresh-starts',
+  klassy: 'classes',
+}
+const blogCategoryRoutes = blogCategorySlugs.map((slug) => `/blog/${slug}/`)
 
 // Группы материалов по серверам (соответствует composables/useBlogServers.js)
 const blogServerRoutes = ['official', 'lu4', 'boh', 'scryde', 'reborn', 'elmorelab'].map(
@@ -115,7 +123,12 @@ const staticPageRoutes = [
   ...chronicleRateRoutes,
 ]
 
-const enStaticPageRoutes = staticPageRoutes.map((r) => (r === '/' ? '/en/' : `/en${r}`))
+const enStaticPageRoutes = staticPageRoutes.map((route) => {
+  const category = route.match(/^\/blog\/([^/]+)\/$/)
+  return category && blogCategorySlugsEn[category[1]]
+    ? `/en/blog/${blogCategorySlugsEn[category[1]]}/`
+    : `/en${route}`
+})
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
@@ -229,12 +242,13 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
-  // EN-копии разделов, которые остаются только на русском (блог и юридические страницы),
+  // EN-копии разделов, которые остаются только на русском (юридические страницы и L2 Wiki),
   // не индексируем: контент у них русский, а в sitemap они не попадают.
+  // Блог двуязычный частично: переведённые статьи и наполненные EN-категории индексируются,
+  // тонкие EN-страницы закрывают сами компоненты (robots: noindex).
   routeRules: Object.fromEntries(
     [
-      '/en/blog',
-      '/en/blog/**',
+      '/en/blog/wiki',
       '/en/cookies',
       '/en/privacy',
       '/en/terms',
@@ -312,6 +326,7 @@ export default defineNuxtConfig({
         '/sitemap.xml',
         '/robots.txt',
         '/blog/rss.xml',
+        '/en/blog/rss.xml',
         ...enStaticPageRoutes,
         ...enBlogArticleRoutes,
       ],

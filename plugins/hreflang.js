@@ -1,11 +1,15 @@
 // Глобальный плагин: проставляет взаимные hreflang для двуязычных страниц
 // и не добавляет en-альтернативу разделам, которые остаются только на русском
-// (блог и юридические страницы).
+// (юридические страницы, L2 Wiki).
+//
+// Блог плагин не обрабатывает: переведённость каждой статьи и категории своя,
+// поэтому блог-страницы собирают hreflang сами через buildHreflangLinks().
 //
 // Используем key на link-тегах, чтобы страницы с кросс-каноникалом
 // (напр. /chronicle/*/rate/*/ → /chronicle/*/) могли переопределить href
 // через свой useHead с теми же ключами.
 import { isRuOnlyPath } from '~/utils/localePaths.js'
+import { isBlogPath } from '~/utils/blogLocale.js'
 
 export default defineNuxtPlugin(() => {
   const route = useRoute()
@@ -35,6 +39,8 @@ export default defineNuxtPlugin(() => {
         ],
       }
     }
+
+    if (isBlogPath(ruPath)) return { link: [] }
 
     const ruHref = `${siteUrl}${ruPath}`
     const enHref = `${siteUrl}${enPath}`

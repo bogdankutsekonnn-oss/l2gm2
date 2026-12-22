@@ -1,7 +1,12 @@
 import blogTranslations from '~/data/blog-translations.json'
 import { isRuOnlyPath } from '~/utils/localePaths.js'
+import { enBlogPathToRu, ruBlogPathToEn } from '~/utils/blogLocale.js'
 
 const SITE_URL = 'https://l2gm.com'
+
+// Переводы статей RU-слаг ↔ EN-слаг — генерируются в nuxt.config.ts
+const ruToEn = blogTranslations?.ruToEn || {}
+const enToRu = blogTranslations?.enToRu || {}
 
 function normalizeTrailingSlash(path) {
   if (!path) return '/'
@@ -22,19 +27,35 @@ export function stripLocalePrefix(path) {
 }
 
 /**
+ * Базовый (русский) адрес без префикса локали.
+ * EN-слаги статей и категорий блога превращает в русские, чтобы один и тот же
+ * материал в обеих локалях сводился к одному базовому адресу.
+ */
+function toBasePath(path) {
+  const normalized = normalizeTrailingSlash(path)
+  if (normalized === '/en/' || normalized.startsWith('/en/')) {
+    const stripped = normalized === '/en/' ? '/' : normalized.slice(3)
+    if (stripped.startsWith('/blog/')) return enBlogPathToRu(normalized, enToRu) || stripped
+    return stripped
+  }
+  return normalized
+}
+
+/**
  * Добавляет префикс локали для заданного пути (RU — без префикса, EN — /en/...).
+ * Для блога EN-версия подставляется только переведённым статьям и категориям.
  */
 export function localizePathFor(path, loc = 'ru') {
   if (!path) return loc === 'en' ? '/en/' : '/'
   if (/^https?:\/\//i.test(path) || path.startsWith('mailto:') || path.startsWith('#')) {
     return path
   }
-  const base = stripLocalePrefix(path)
-  const normalized = normalizeTrailingSlash(base)
-  if (loc === 'en' && !isRuOnlyPath(normalized)) {
-    return normalized === '/' ? '/en/' : `/en${normalized}`
+  const base = toBasePath(path)
+  if (loc === 'en' && !isRuOnlyPath(base)) {
+    if (base.startsWith('/blog/')) return ruBlogPathToEn(base, ruToEn) || base
+    return base === '/' ? '/en/' : `/en${base}`
   }
-  return normalized
+  return base
 }
 
 export const useSiteLocale = () => {
@@ -48,6 +69,11 @@ export const useSiteLocale = () => {
   const lp = (path) => localizePathFor(path, locale.value)
   const stripLocale = (path = route.path) => stripLocalePrefix(path)
 
+  // Адрес внутри блога в текущей локали, всегда с завершающим слешем:
+  // blogUrl() → /blog/, blogUrl('foo') → /blog/foo/, blogUrl('server', 'lu4') → /blog/server/lu4/
+  const blogUrl = (...segments) =>
+    `/${isEn.value ? 'en/' : ''}blog/${segments.filter(Boolean).join('/')}/`
+
   /**
    * Взаимные hreflang-ссылки для стандартной двуязычной страницы.
    * Если enPath === null (например, непереведённая русская статья), отдаём только ru + x-default.
@@ -56,16 +82,16 @@ export const useSiteLocale = () => {
     const cleanRu = normalizeTrailingSlash(stripLocalePrefix(ruPath))
     const ruHref = `${SITE_URL}${cleanRu}`
 
-    if (enPath === null) {
+    const cleanEn =
+      enPath === null ? null : enPath ? localizePathFor(enPath, 'en') : localizePathFor(cleanRu, 'en')
+    // EN-версии нет (непереведённый материал): x-default остаётся на русском
+    if (!cleanEn || cleanEn === cleanRu || isRuOnlyPath(cleanRu)) {
       return [
         { rel: 'alternate', hreflang: 'ru', href: ruHref, key: 'hreflang-ru' },
         { rel: 'alternate', hreflang: 'x-default', href: ruHref, key: 'hreflang-x-default' },
       ]
     }
 
-    const cleanEn = enPath
-      ? localizePathFor(enPath, 'en')
-      : localizePathFor(cleanRu, 'en')
     const enHref = `${SITE_URL}${cleanEn}`
 
     return [
@@ -77,31 +103,23 @@ export const useSiteLocale = () => {
 
   /**
    * Умная ссылка для переключателя языка в шапке.
-   * На страницах статей блога ведёт на перевод (если он есть в blog-translations.json),
-   * иначе на корень блога целевого языка, чтобы не было 404.
+   * Ведёт на тот же материал в другой локали. Для статей блога — на перевод,
+   * если он есть; с непереведённой статьи и из непереведённых разделов (блог-wiki,
+   * юридические страницы) — на корень целевого языка/блога, чтобы не было 404.
    */
   const getSwitchLocaleUrl = (targetLocale) => {
-    const cleanPath = normalizeTrailingSlash(stripLocalePrefix(route.path))
-    // Блог и юридические страницы не переведены: с них переключатель ведёт на главную EN.
-    if (isRuOnlyPath(cleanPath)) {
-      return targetLocale === 'en' ? '/en/' : cleanPath
+    const current = normalizeTrailingSlash(route.path)
+    const base = toBasePath(current)
+
+    if (isRuOnlyPath(base)) {
+      return targetLocale === 'en' ? (base.startsWith('/blog/') ? '/en/blog/' : '/en/') : base
     }
-    const blogArticleMatch = cleanPath.match(/^\/blog\/([^/]+)\/$/)
-    if (blogArticleMatch) {
-      const slug = blogArticleMatch[1]
-      const reserved = new Set(['novosti', 'gajdy', 'obzory', 'stati', 'freshi', 'klassy', 'wiki', 'server'])
-      if (!reserved.has(slug)) {
-        if (targetLocale === 'en') {
-          const enSlug = blogTranslations?.ruToEn?.[slug]
-          return enSlug ? `/en/blog/${enSlug}/` : '/en/blog/'
-        }
-        if (targetLocale === 'ru') {
-          const ruSlug = blogTranslations?.enToRu?.[slug]
-          return ruSlug ? `/blog/${ruSlug}/` : '/blog/'
-        }
-      }
+
+    if (targetLocale === 'en' && base.startsWith('/blog/') && !ruBlogPathToEn(base, ruToEn)) {
+      return '/en/blog/'
     }
-    return localizePathFor(cleanPath, targetLocale)
+
+    return localizePathFor(current, targetLocale)
   }
 
   return {
@@ -112,8 +130,10 @@ export const useSiteLocale = () => {
     t,
     lp,
     stripLocale,
+    blogUrl,
     buildHreflangLinks,
     getSwitchLocaleUrl,
-    blogTranslations,
+    ruToEn,
+    enToRu,
   }
 }

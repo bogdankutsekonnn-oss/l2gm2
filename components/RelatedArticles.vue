@@ -5,7 +5,7 @@
       <NuxtLink
         v-for="article in articles"
         :key="article.slug"
-        :to="lp(`/blog/${article.slug}/`)"
+        :to="blogUrl(article.slug)"
         class="related-articles__card"
       >
         <span class="related-articles__category">{{ article.category }}</span>
@@ -32,7 +32,7 @@ defineProps({
   },
 })
 
-const { locale, lp } = useSiteLocale()
+const { locale, blogUrl } = useSiteLocale()
 const formatDate = (dateString) => formatFullDate(dateString, locale.value)
 </script>
 

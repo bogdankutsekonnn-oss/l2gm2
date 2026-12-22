@@ -1,7 +1,6 @@
 <template>
   <div class="blog-shell">
     <BlogHeaderNav
-      heading="Блог Lineage 2"
       :is-h1="false"
       :active-tab="category.slug"
       :live-search="true"
@@ -11,8 +10,8 @@
     <section class="blog-results">
       <div class="section-heading">
         <h1>{{ headingText }}</h1>
-        <NuxtLink to="/blog/" class="section-heading__link">
-          На главную блога
+        <NuxtLink :to="lp('/blog/')" class="section-heading__link">
+          {{ $t('blog.backToBlog') }}
         </NuxtLink>
       </div>
 
@@ -25,17 +24,17 @@
       </div>
 
       <p v-else class="blog-empty">
-        {{ searchQuery.trim() ? 'Попробуйте другое название сервера или хроник' : 'Статьи в этой категории скоро появятся' }}
+        {{ searchQuery.trim() ? $t('blog.searchEmpty') : $t('blog.categoryEmpty') }}
       </p>
     </section>
 
     <SeoSection
       v-if="!searchQuery.trim()"
-      :title="category.seoTitle || `О разделе «${category.name}» — блог L2GM`"
+      :title="texts.seoTitle || $t('blog.heading')"
       :text="seoText"
-      :links="seoLinks"
+      :links="siteLinks"
       :combo-links="seoComboLinks"
-      combo-links-title="Другие разделы блога"
+      :combo-links-title="$t('blog.otherSections')"
     />
   </div>
 </template>
@@ -46,36 +45,55 @@ import {
   normalizeBlogEntry,
   normalizeSearchText,
 } from '~/utils/blogHelpers.js'
+import { BLOG_CATEGORY_NAMES_EN, EN_BLOG_LISTING_MIN } from '~/utils/blogLocale.js'
 
 const props = defineProps({
   category: { type: Object, required: true },
 })
 
-const { getCategories } = useBlogCategories()
-const { isEn } = useSiteLocale()
+const { locale, isEn, langTag, ogLocale, t, lp, buildHreflangLinks } = useSiteLocale()
+const { getCategories, getCategorySlug, getCategoryTexts } = useBlogCategories()
 
-const { data: articlesRaw } = await useAsyncData(
-  `blog-cat-${props.category.slug}`,
+const collectionName = isEn.value ? 'blogEn' : 'blog'
+const otherLocale = isEn.value ? 'ru' : 'en'
+// Тексты категории в текущей локали (в EN — английские)
+const texts = getCategoryTexts(props.category)
+
+// Статьи раздела в текущей локали и их количество в другой локали:
+// от EN-количества зависит, индексируется ли EN-страница категории
+const { data } = await useAsyncData(
+  `blog-cat-${locale.value}-${props.category.slug}`,
   async () => {
-    if (props.category.isCollection) {
-      const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
-      const all = mergeAndSortEntries(blogDocs, [])
-      const order = props.category.includeSlugs || []
-      const orderMap = new Map(order.map((s, i) => [s, i]))
-      return all
-        .filter((a) => orderMap.has(a.slug))
-        .sort((a, b) => orderMap.get(a.slug) - orderMap.get(b.slug))
+    const [docs, otherDocs] = await Promise.all([
+      queryCollection(collectionName).order('date', 'DESC').all(),
+      queryCollection(isEn.value ? 'blog' : 'blogEn').order('date', 'DESC').all(),
+    ])
+    return {
+      articles: pickArticles(mergeAndSortEntries(docs, [], locale.value)),
+      otherCount: pickArticles(
+        mergeAndSortEntries(otherDocs, [], otherLocale),
+        otherLocale
+      ).length,
     }
-
-    const blogDocs = await queryCollection('blog')
-      .where('category', '=', props.category.name)
-      .order('date', 'DESC')
-      .all()
-    return (blogDocs || []).map((d) => normalizeBlogEntry(d, 'blog'))
   }
 )
 
-const articles = computed(() => articlesRaw.value || [])
+// Обычные категории отбираются по полю category, подборки («Фреши», «Классы») —
+// по списку слагов русских статей; переводы связываются через translationKey
+function pickArticles(all, loc = locale.value) {
+  if (props.category.isCollection) {
+    const order = props.category.includeSlugs || []
+    const orderMap = new Map(order.map((s, i) => [s, i]))
+    const keyOf = (a) => a.translationKey || a.slug
+    return all
+      .filter((a) => orderMap.has(keyOf(a)))
+      .sort((a, b) => orderMap.get(keyOf(a)) - orderMap.get(keyOf(b)))
+  }
+  const name = loc === 'en' ? BLOG_CATEGORY_NAMES_EN[props.category.name] : props.category.name
+  return all.filter((a) => a.category === name || getCategorySlug(a.category) === props.category.slug)
+}
+
+const articles = computed(() => data.value?.articles || [])
 const searchQuery = ref('')
 
 const filteredArticles = computed(() => {
@@ -92,8 +110,8 @@ const filteredArticles = computed(() => {
 
 const headingText = computed(() =>
   searchQuery.value.trim()
-    ? `Найдено материалов: ${filteredArticles.value.length}`
-    : props.category.name
+    ? t('blog.foundCount', { count: filteredArticles.value.length })
+    : texts.name
 )
 
 const { prefetchKeys } = useBlogMetrics()
@@ -101,15 +119,40 @@ onMounted(() => {
   prefetchKeys(articles.value.map((a) => a.key))
 })
 
-const canonicalUrl = computed(
-  () => `https://l2gm.com/blog/${props.category.slug}/`
+const categoryPath = computed(() => lp(`/blog/${props.category.slug}/`))
+const canonicalUrl = computed(() => `https://l2gm.com${categoryPath.value}`)
+
+// EN-страница категории попадает в индекс, только когда в ней достаточно переводов
+const enCount = computed(() =>
+  isEn.value ? articles.value.length : data.value?.otherCount || 0
+)
+const enIndexable = computed(() => enCount.value >= EN_BLOG_LISTING_MIN)
+const indexable = computed(() => !isEn.value || enIndexable.value)
+const robots = computed(() =>
+  indexable.value
+    ? 'index, follow, max-snippet:-1, max-image-preview:large'
+    : 'noindex, follow, max-snippet:-1, max-image-preview:large'
 )
 
+// hreflang: пара RU ↔ EN, только когда EN-страница индексируется; иначе ru + x-default
+const hreflangLinks = computed(() => {
+  const ruPath = `/blog/${props.category.slug}/`
+  if (isEn.value) {
+    return indexable.value
+      ? buildHreflangLinks(ruPath, categoryPath.value)
+      : [{ rel: 'alternate', hreflang: 'en', href: canonicalUrl.value, key: 'hreflang-en' }]
+  }
+  return buildHreflangLinks(ruPath, enIndexable.value ? categoryPath.value : null)
+})
+
 const seoText = computed(() => {
-  const paragraphs = [...(props.category.seoParagraphs || [])]
-  if (articles.value.length) {
+  const paragraphs = [...(texts.seoParagraphs || [])]
+  const count = articles.value.length
+  if (count) {
     paragraphs.push(
-      `Сейчас в разделе ${articles.value.length} ${pluralize(articles.value.length, ['материал', 'материала', 'материалов'])} — переключайтесь между рубриками через навигацию вверху страницы или возвращайтесь к главной ленте блога.`
+      isEn.value
+        ? `The section currently has ${count} ${count === 1 ? 'article' : 'articles'} — switch between topics using the navigation at the top of the page or head back to the blog front page.`
+        : `Сейчас в разделе ${count} ${pluralize(count, ['материал', 'материала', 'материалов'])} — переключайтесь между рубриками через навигацию вверху страницы или возвращайтесь к главной ленте блога.`
     )
   }
   return paragraphs.join('\n\n')
@@ -123,41 +166,60 @@ function pluralize(n, forms) {
   return forms[2]
 }
 
-const seoLinks = [
-  { to: '/', text: 'Новые сервера Л2' },
-  { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
-  { to: '/chronicle/high-five/', text: 'Сервера High Five' },
-  { to: '/chronicle/essence/', text: 'Сервера Essence' },
-  { to: '/chronicle/classic/', text: 'Сервера Classic' },
-]
+const siteLinks = computed(() =>
+  isEn.value
+    ? [
+        { to: '/', text: 'New L2 Servers' },
+        { to: '/chronicle/interlude/', text: 'Interlude Servers' },
+        { to: '/chronicle/high-five/', text: 'High Five Servers' },
+        { to: '/chronicle/essence/', text: 'Essence Servers' },
+        { to: '/chronicle/classic/', text: 'Classic Servers' },
+      ]
+    : [
+        { to: '/', text: 'Новые сервера Л2' },
+        { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
+        { to: '/chronicle/high-five/', text: 'Сервера High Five' },
+        { to: '/chronicle/essence/', text: 'Сервера Essence' },
+        { to: '/chronicle/classic/', text: 'Сервера Classic' },
+      ]
+)
 
 const seoComboLinks = computed(() =>
   getCategories()
     .filter((c) => !c.isCollection && c.slug !== props.category.slug)
-    .map((c) => ({ to: `/blog/${c.slug}/`, text: c.name }))
-    .concat([
-      { to: '/blog/', text: 'Все статьи' },
-      { to: '/rate/x50/', text: 'Mid rate x50' },
-      { to: '/pvp/', text: 'PvP сервера' },
-      { to: '/low-rate/', text: 'Low-rate сервера' },
-    ])
+    .map((c) => ({ to: `/blog/${c.slug}/`, text: getCategoryTexts(c).name }))
+    .concat(
+      isEn.value
+        ? [
+            { to: '/blog/', text: t('blog.sidebarAllArticles') },
+            { to: '/rate/x50/', text: 'Mid rate x50' },
+            { to: '/pvp/', text: 'PvP servers' },
+            { to: '/low-rate/', text: 'Low-rate servers' },
+          ]
+        : [
+            { to: '/blog/', text: 'Все статьи' },
+            { to: '/rate/x50/', text: 'Mid rate x50' },
+            { to: '/pvp/', text: 'PvP сервера' },
+            { to: '/low-rate/', text: 'Low-rate сервера' },
+          ]
+    )
 )
 
 const { generateBreadcrumbJsonLd } = useSeo()
 
 const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Сервера Lineage 2', url: '/' },
-  { name: 'Блог', url: '/blog/' },
-  { name: props.category.name, url: `/blog/${props.category.slug}/` },
+  { name: t('common.homeBreadcrumb'), url: lp('/') },
+  { name: t('staticPages.blog'), url: lp('/blog/') },
+  { name: texts.name, url: categoryPath.value },
 ])
 
 const collectionJsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: props.category.h1,
-  description: props.category.description,
+  name: texts.h1,
+  description: texts.description,
   url: canonicalUrl.value,
-  inLanguage: 'ru-RU',
+  inLanguage: langTag.value,
   isPartOf: {
     '@type': 'WebSite',
     name: 'L2GM',
@@ -170,42 +232,38 @@ const collectionJsonLd = computed(() => ({
     datePublished: a.date,
     url: `https://l2gm.com${a.url}`,
     image: a.image ? `https://l2gm.com${a.image}` : 'https://l2gm.com/logo.svg',
-    inLanguage: 'ru-RU',
+    inLanguage: langTag.value,
     author: { '@type': 'Organization', name: 'L2GM' },
   })),
 }))
 
 useHead({
-  title: props.category.title,
+  title: texts.title,
   link: [
     { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: 'Блог L2GM — RSS',
-      href: 'https://l2gm.com/blog/rss.xml',
+      title: t('blog.rssTitle'),
+      href: `https://l2gm.com${isEn.value ? '/en' : ''}/blog/rss.xml`,
     },
   ],
   meta: [
-    { name: 'description', content: props.category.description },
-    { name: 'keywords', content: props.category.keywords },
-    {
-      name: 'robots',
-      content: isEn.value
-        ? 'noindex, follow, max-snippet:-1, max-image-preview:large'
-        : 'index, follow, max-snippet:-1, max-image-preview:large',
-    },
+    { name: 'description', content: texts.description },
+    { name: 'keywords', content: texts.keywords || '' },
+    { name: 'robots', content: robots.value },
     { name: 'author', content: 'L2GM' },
-    { property: 'og:title', content: props.category.h1 },
-    { property: 'og:description', content: props.category.description },
+    { property: 'og:title', content: texts.h1 },
+    { property: 'og:description', content: texts.description },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:image', content: 'https://l2gm.com/og-image.jpg' },
     { property: 'og:site_name', content: 'L2GM' },
-    { property: 'og:locale', content: 'ru_RU' },
+    { property: 'og:locale', content: ogLocale.value },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: props.category.h1 },
-    { name: 'twitter:description', content: props.category.description },
+    { name: 'twitter:title', content: texts.h1 },
+    { name: 'twitter:description', content: texts.description },
     { name: 'twitter:image', content: 'https://l2gm.com/og-image.jpg' },
   ],
   script: [

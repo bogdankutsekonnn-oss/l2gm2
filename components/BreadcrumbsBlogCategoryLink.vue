@@ -15,7 +15,7 @@ const props = defineProps({
 })
 
 const { locale, isEn, lp } = useSiteLocale()
-const { getCategorySlug, getCategoryBySlug } = useBlogCategories()
+const { getCategorySlug, getCategoryBySlug, getCategoryTexts } = useBlogCategories()
 
 const collectionName = computed(() => (isEn.value ? 'blogEn' : 'blog'))
 
@@ -27,7 +27,7 @@ const { data: article } = await useAsyncData(
 const categorySlug = computed(() => getCategorySlug(article.value?.category || ''))
 const categoryName = computed(() => {
   const cat = categorySlug.value ? getCategoryBySlug(categorySlug.value) : null
-  return cat?.name || article.value?.category || ''
+  return getCategoryTexts(cat)?.name || article.value?.category || ''
 })
 </script>
 

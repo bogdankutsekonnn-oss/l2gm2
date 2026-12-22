@@ -52,8 +52,8 @@ const route = useRoute()
 const { lp, stripLocale, isEn, t } = useSiteLocale()
 const { getChronicles, getRates } = useFilters()
 const { getTagData } = useSeoTag()
-const { getCategoryBySlug, isCategorySlug } = useBlogCategories()
-const { getServerBySlug } = useBlogServers()
+const { getCategoryBySlug, getCategoryTexts, isCategorySlug } = useBlogCategories()
+const { getServerBySlug, getServerTexts } = useBlogServers()
 
 // Форматирование даты для хлебных крошек
 const formatDateForBreadcrumb = (dateString) => {
@@ -105,6 +105,8 @@ const staticPageKeys = {
 const crumbs = computed(() => {
   const cleanPath = stripLocale(route.path)
   const normalizedPath = cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'
+  // Адрес в текущей локали — со слагом статьи или категории этой локали
+  const rawPath = route.path.endsWith('/') ? route.path : `${route.path}/`
 
   const result = [
     { path: lp('/'), title: t('common.homeBreadcrumb'), isHome: true },
@@ -126,7 +128,7 @@ const crumbs = computed(() => {
         const srv = getServerBySlug(serverMatch[1])
         result.push({
           path: lp(normalizedPath),
-          title: srv ? srv.name : serverMatch[1],
+          title: srv ? getServerTexts(srv).name : serverMatch[1],
         })
         return result
       }
@@ -137,7 +139,7 @@ const crumbs = computed(() => {
         const cat = getCategoryBySlug(slug)
         result.push({
           path: lp(`/blog/${cat.slug}/`),
-          title: cat.name,
+          title: getCategoryTexts(cat).name,
         })
       } else {
         result.push({
@@ -146,7 +148,7 @@ const crumbs = computed(() => {
           blogArticleCategoryFromSlug: slug,
         })
         result.push({
-          path: lp(normalizedPath),
+          path: lp(rawPath),
           title: '',
           blogSlug: slug,
         })

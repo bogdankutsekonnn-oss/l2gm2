@@ -1,7 +1,8 @@
 // Группы материалов «По серверам» для выпадающего меню, правого сайдбара
 // и отдельных страниц /blog/server/<slug>/.
 // Для новых статей достаточно указать `server: '<slug>'` в frontmatter;
-// существующие статьи дополнительно размечены по slug ниже.
+// существующие статьи дополнительно размечены по slug ниже (для переводов —
+// по слагу русского оригинала из translationKey).
 
 export const BLOG_SERVERS = [
   {
@@ -106,6 +107,52 @@ export const BLOG_SERVERS = [
   },
 ]
 
+// Английские тексты групп (страницы /en/blog/server/<slug>/ — слаги общие)
+const SERVER_TEXTS_EN = {
+  official: {
+    name: 'Official Servers',
+    h1: 'Official Lineage 2 Servers — News and Guides',
+    title: 'Official Lineage 2 Servers (4game, NCSoft) — News and Guides | L2GM',
+    description:
+      'News and guides for official Lineage 2 servers: 4game (Main, Legacy, Essence, Lite), the Korean BASIC, and the North American Origin.',
+  },
+  lu4: {
+    name: 'LU4',
+    h1: 'LU4 (MasterWork) — News, Guides, and Reviews',
+    title: 'LU4 (MasterWork) — Lineage 2 News and Guides | L2GM',
+    description:
+      'Everything about LU4 on Unreal Engine 5 and the MasterWork project: server merges, talent and adena guides, and update reviews.',
+  },
+  boh: {
+    name: 'BOH PTS',
+    h1: 'BOH PTS — News and Launch Guides',
+    title: 'BOH PTS — Launch, Spot, and Mechanics Guides for Lineage 2 | L2GM',
+    description:
+      'Articles and news about BOH PTS: the x7 launch guide, adena farming, class choice, and the fishing mechanic.',
+  },
+  scryde: {
+    name: 'Scryde',
+    h1: 'Scryde — News, Reviews, and Guides',
+    title: 'Scryde — Server News, Seasons, and Reviews | L2GM',
+    description:
+      'Current news and server reviews for Scryde: OBT and launch dates for Scryde X, Essence mechanics, and project comparisons.',
+  },
+  reborn: {
+    name: 'L2Reborn',
+    h1: 'L2Reborn — Server News and Events',
+    title: 'L2Reborn (Legacy, Origins) — Lineage 2 News and Events | L2GM',
+    description:
+      'News and events on L2Reborn: holiday events, Legacy progression from C1 to High Five, and server updates.',
+  },
+  elmorelab: {
+    name: 'ElmoreLab',
+    h1: 'ElmoreLab — Project News and Server Launches',
+    title: 'ElmoreLab — Server News and Community Events in Lineage 2 | L2GM',
+    description:
+      'Materials about ElmoreLab: Interlude server openings, admin news, and major project events.',
+  },
+}
+
 const SERVER_BY_SLUG = Object.fromEntries(BLOG_SERVERS.map((s) => [s.slug, s]))
 
 const ARTICLE_SLUG_TO_SERVER = {}
@@ -116,6 +163,8 @@ for (const srv of BLOG_SERVERS) {
 }
 
 export const useBlogServers = () => {
+  const { isEn } = useSiteLocale()
+
   const getServers = () => BLOG_SERVERS
   const getServerBySlug = (slug) => SERVER_BY_SLUG[slug] || null
   const isServerSlug = (slug) => Boolean(SERVER_BY_SLUG[slug])
@@ -125,7 +174,8 @@ export const useBlogServers = () => {
     if (article.server && SERVER_BY_SLUG[article.server]) {
       return article.server
     }
-    return ARTICLE_SLUG_TO_SERVER[article.slug] || null
+    // Переводы связаны с оригиналом через translationKey — размечены той же группой
+    return ARTICLE_SLUG_TO_SERVER[article.slug] || ARTICLE_SLUG_TO_SERVER[article.translationKey] || null
   }
 
   const filterArticlesByServer = (articles, serverSlug) => {
@@ -134,11 +184,18 @@ export const useBlogServers = () => {
     )
   }
 
+  // Тексты группы в текущей локали (name/h1/title/description)
+  const getServerTexts = (server) => {
+    if (!server) return server
+    return isEn.value ? { ...server, ...SERVER_TEXTS_EN[server.slug] } : server
+  }
+
   return {
     getServers,
     getServerBySlug,
     isServerSlug,
     getServerSlugForArticle,
     filterArticlesByServer,
+    getServerTexts,
   }
 }

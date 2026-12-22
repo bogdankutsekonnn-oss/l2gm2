@@ -1,7 +1,6 @@
 <template>
   <div class="blog-shell">
     <BlogHeaderNav
-      heading="Блог Lineage 2"
       :is-h1="true"
       :active-tab="isSearching ? '' : 'home'"
       :live-search="true"
@@ -11,9 +10,9 @@
     <!-- Живой поиск по всем материалам -->
     <section v-if="isSearching" class="blog-results">
       <div class="section-heading">
-        <h2 aria-live="polite">Найдено материалов: {{ searchResults.length }}</h2>
+        <h2 aria-live="polite">{{ $t('blog.foundCount', { count: searchResults.length }) }}</h2>
         <button type="button" class="section-heading__link" @click="clearSearch">
-          На главную блога
+          {{ $t('blog.backToBlog') }}
         </button>
       </div>
 
@@ -26,7 +25,7 @@
       </div>
 
       <p v-else class="blog-empty">
-        Попробуйте другое название сервера или хроник
+        {{ $t('blog.searchEmpty') }}
       </p>
     </section>
 
@@ -45,14 +44,14 @@
               <!-- Панель «Новости» со списком и кнопкой Показать ещё -->
               <section ref="newsPanelRef" class="panel-news">
                 <h2>
-                  <NuxtLink to="/blog/novosti/" class="panel-news__title-link">
+                  <NuxtLink :to="lp('/blog/novosti/')" class="panel-news__title-link">
                     <span class="news-bolt" aria-hidden="true"></span>
-                    <span>Новости</span>
+                    <span>{{ $t('blog.tabNews') }}</span>
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
                   </NuxtLink>
                 </h2>
 
-                <div class="briefs-list">
+                <div v-if="visibleNewsBriefs.length" class="briefs-list">
                   <NuxtLink
                     v-for="item in visibleNewsBriefs"
                     :key="item.key"
@@ -62,12 +61,12 @@
                     <span>{{ item.title }}</span>
                     <span class="brief-item__meta">
                       <time v-if="item.date" :datetime="item.date">
-                        {{ formatShortDate(item.date) }}
+                        {{ formatShortDate(item.date, locale) }}
                       </time>
                       <span
                         class="brief-item__views"
                         role="img"
-                        :aria-label="`Просмотры: ${formatViews(item.key)}`"
+                        :aria-label="$t('blog.viewsAria', { n: formatViews(item.key) })"
                       >
                         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
                         <span>{{ formatViews(item.key) }}</span>
@@ -83,7 +82,7 @@
                   :class="{ 'is-expanded': allNewsShown }"
                   @click="toggleNewsCount"
                 >
-                  <span>{{ allNewsShown ? 'Свернуть' : 'Показать ещё' }}</span>
+                  <span>{{ $t(allNewsShown ? 'blog.collapse' : 'blog.showMore') }}</span>
                   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
                 </button>
               </section>
@@ -101,9 +100,9 @@
             <!-- Гайды по старту -->
             <section v-if="startGuides.length" class="blog-section">
               <div class="section-heading">
-                <h2>Гайды по старту</h2>
-                <NuxtLink to="/blog/gajdy/" class="section-heading__link">
-                  Все гайды
+                <h2>{{ $t('blog.startGuides') }}</h2>
+                <NuxtLink :to="lp('/blog/gajdy/')" class="section-heading__link">
+                  {{ $t('blog.allGuides') }}
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </NuxtLink>
               </div>
@@ -116,8 +115,9 @@
                 />
               </div>
 
-              <div class="blog-manuals">
-                <h3>Руководства Фогейма</h3>
+              <!-- Внешние руководства Фогейма — только для русской версии -->
+              <div v-if="!isEn" class="blog-manuals">
+                <h3>{{ $t('blog.officialGuides') }}</h3>
                 <a
                   href="https://ru.4game.ru/tutorial/lineage2/"
                   target="_blank"
@@ -140,9 +140,9 @@
             <!-- Классы и профессии -->
             <section v-if="classGuides.length" class="blog-section">
               <div class="section-heading">
-                <h2>Классы и профессии</h2>
-                <NuxtLink to="/blog/klassy/" class="section-heading__link">
-                  Все материалы
+                <h2>{{ $t('blog.classesTitle') }}</h2>
+                <NuxtLink :to="lp('/blog/klassy/')" class="section-heading__link">
+                  {{ $t('blog.allMaterials') }}
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </NuxtLink>
               </div>
@@ -159,9 +159,9 @@
             <!-- Обзоры серверов -->
             <section v-if="reviewCards.length" class="blog-section">
               <div class="section-heading">
-                <h2>Обзоры серверов</h2>
-                <NuxtLink to="/blog/obzory/" class="section-heading__link">
-                  Все обзоры
+                <h2>{{ $t('blog.reviewsTitle') }}</h2>
+                <NuxtLink :to="lp('/blog/obzory/')" class="section-heading__link">
+                  {{ $t('blog.allReviews') }}
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </NuxtLink>
               </div>
@@ -189,7 +189,7 @@
       <div class="blog-continuation">
         <section v-if="onStartCards.length" class="blog-spread">
           <div class="section-heading">
-            <h2>На старте сервера</h2>
+            <h2>{{ $t('blog.onStartTitle') }}</h2>
           </div>
           <div class="blog-tiles">
             <BlogCard
@@ -202,7 +202,7 @@
 
         <section v-if="chooseServerMain" class="blog-spread">
           <div class="section-heading">
-            <h2>Как выбрать сервер</h2>
+            <h2>{{ $t('blog.chooseServerTitle') }}</h2>
           </div>
           <div class="blog-duo blog-split">
             <BlogCard :article="chooseServerMain" class="blog-split__lead" />
@@ -219,7 +219,7 @@
 
         <section v-if="worldsCards.length" class="blog-spread">
           <div class="section-heading">
-            <h2>Миры Lineage 2</h2>
+            <h2>{{ $t('blog.worldsTitle') }}</h2>
           </div>
           <div class="blog-tiles">
             <BlogCard
@@ -232,7 +232,7 @@
 
         <section v-if="serverLifeMain" class="blog-spread">
           <div class="section-heading">
-            <h2>Жизнь серверов</h2>
+            <h2>{{ $t('blog.serverLifeTitle') }}</h2>
           </div>
           <div class="blog-duo blog-split">
             <BlogCard :article="serverLifeMain" class="blog-split__lead" />
@@ -249,7 +249,7 @@
 
         <section v-if="calendarCards.length" class="blog-spread">
           <div class="section-heading">
-            <h2>Календарь открытий</h2>
+            <h2>{{ $t('blog.calendarTitle') }}</h2>
           </div>
           <div class="blog-tiles">
             <BlogCard
@@ -262,11 +262,11 @@
       </div>
 
       <SeoSection
-        :title="seoTitle"
-        :text="seoText"
+        :title="seo.title"
+        :text="seo.text"
         :links="seoLinks"
         :combo-links="seoComboLinks"
-        combo-links-title="Популярные разделы"
+        :combo-links-title="$t('blog.popularSections')"
       />
     </div>
   </div>
@@ -278,18 +278,34 @@ import {
   formatShortDate,
   normalizeSearchText,
 } from '~/utils/blogHelpers.js'
+import { isNewsCategory } from '~/utils/blogLocale.js'
 
 const route = useRoute()
 const router = useRouter()
-const { isEn } = useSiteLocale()
+const {
+  locale,
+  isEn,
+  langTag,
+  ogLocale,
+  t,
+  lp,
+  blogUrl,
+  ruToEn,
+  buildHreflangLinks,
+} = useSiteLocale()
+const { getCategories } = useBlogCategories()
+const { getServerSlugForArticle } = useBlogServers()
 
-const { data: rawData } = await useAsyncData('blog-home-combined', async () => {
-  const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
+// Русские статьи лежат в коллекции blog, переводы — в blogEn
+const collectionName = isEn.value ? 'blogEn' : 'blog'
+
+const { data: rawData } = await useAsyncData(`blog-home-${locale.value}`, async () => {
+  const blogDocs = await queryCollection(collectionName).order('date', 'DESC').all()
   return { blogDocs: blogDocs || [] }
 })
 
 const allEntries = computed(() =>
-  mergeAndSortEntries(rawData.value?.blogDocs, [])
+  mergeAndSortEntries(rawData.value?.blogDocs, [], locale.value)
 )
 
 const bySlug = computed(() => {
@@ -303,12 +319,68 @@ const bySlug = computed(() => {
 const pickBySlugs = (slugs) =>
   slugs.map((s) => bySlug.value.get(s)).filter(Boolean)
 
-// Главный материал (Hero) — приоритетно флагманский анонс или самая свежая новость
 const allNews = computed(() =>
-  allEntries.value.filter((a) => a.category === 'Новости')
+  allEntries.value.filter((a) => isNewsCategory(a.category))
 )
 
+// EN-витрина строится по категориям: переводов пока немного, ручной
+// кураторской раскладки по слагам для неё нет. Каждый материал попадает
+// только в один блок.
+const collectionKeys = (slug) =>
+  getCategories().find((c) => c.slug === slug)?.includeSlugs || []
+const EN_FRESH_KEYS = collectionKeys('freshi')
+const EN_CLASS_KEYS = collectionKeys('klassy')
+const CHRONICLE_WORDS = /interlude|high five|essence|classic|gracia|epilogue|chronicle/i
+
+const enPicks = computed(() => {
+  const entries = allEntries.value
+  const used = new Set()
+  const take = (list, count) => {
+    const picked = []
+    for (const item of list) {
+      if (used.has(item.key)) continue
+      used.add(item.key)
+      picked.push(item)
+      if (picked.length >= count) break
+    }
+    return picked
+  }
+
+  const news = entries.filter((a) => isNewsCategory(a.category))
+  const guides = entries.filter((a) => a.category === 'Guides')
+  const reviews = entries.filter((a) => a.category === 'Reviews')
+  const articles = entries.filter((a) => a.category === 'Articles')
+  const inCollection = (keys) =>
+    entries.filter((a) => keys.includes(a.translationKey || a.slug))
+  const fresh = inCollection(EN_FRESH_KEYS)
+  const classes = inCollection(EN_CLASS_KEYS)
+  const serverNews = news.filter((a) => getServerSlugForArticle(a))
+
+  const heroArticle = entries[0] || null
+  if (heroArticle) used.add(heroArticle.key)
+
+  return {
+    heroArticle,
+    promoNews: take(news, 2),
+    startGuides: take(guides, 2),
+    classGuides: take(classes, 4),
+    reviewCards: take(reviews, 2),
+    sidebarArticles: take(articles, 4),
+    sidebarBeginners: take(fresh, 4),
+    sidebarArchive: [],
+    onStartCards: take(fresh, 3),
+    chooseServerMain: take([...articles, ...guides], 1)[0] || null,
+    chooseServerSide: take([...articles, ...guides], 3),
+    worldsCards: take(entries.filter((a) => CHRONICLE_WORDS.test(a.title)), 3),
+    serverLifeMain: take(serverNews, 1)[0] || null,
+    serverLifeSide: take(serverNews, 3),
+    calendarCards: [],
+  }
+})
+
+// Главный материал (Hero) — приоритетно флагманский анонс или самая свежая новость
 const heroArticle = computed(() => {
+  if (isEn.value) return enPicks.value.heroArticle
   return (
     bySlug.value.get('lineage-2-lite-v-rossii') ||
     allNews.value[0] ||
@@ -345,6 +417,7 @@ const toggleNewsCount = () => {
 
 // Две свежие промо-карточки новостей под панелью
 const promoNews = computed(() => {
+  if (isEn.value) return enPicks.value.promoNews
   const picked = pickBySlugs([
     'scryde-x-probuzhdenie-obt-start',
     'l2reborn-legacy-rozhdestvenskiy-ivent',
@@ -355,103 +428,123 @@ const promoNews = computed(() => {
 
 // Гайды по старту (реальные статьи вместо заглушек макета)
 const startGuides = computed(() =>
-  pickBySlugs([
-    'gajd-dlya-novichka-lineage-2-2026',
-    'lu4-talanty-ochki-sab-klassy',
-  ])
+  isEn.value
+    ? enPicks.value.startGuides
+    : pickBySlugs(['gajd-dlya-novichka-lineage-2-2026', 'lu4-talanty-ochki-sab-klassy'])
 )
 
 // Классы и профессии (4 компактные карточки)
 const classGuides = computed(() =>
-  pickBySlugs([
-    'kvesty-na-professii-lineage-2',
-    'luchshie-klassy-dlya-gruppovoj-igry-lineage-2',
-    'luchshie-klassy-dlya-solo-igry-lineage-2',
-    'luchshie-klassy-interlude-dlya-pvp',
-  ])
+  isEn.value
+    ? enPicks.value.classGuides
+    : pickBySlugs([
+        'kvesty-na-professii-lineage-2',
+        'luchshie-klassy-dlya-gruppovoj-igry-lineage-2',
+        'luchshie-klassy-dlya-solo-igry-lineage-2',
+        'luchshie-klassy-interlude-dlya-pvp',
+      ])
 )
 
 // Обзоры серверов
 const reviewCards = computed(() =>
-  pickBySlugs([
-    'masterwork-lineage-2-obzor',
-    'skrayd-scryde-lineage-2-obzor',
-  ])
+  isEn.value
+    ? enPicks.value.reviewCards
+    : pickBySlugs(['masterwork-lineage-2-obzor', 'skrayd-scryde-lineage-2-obzor'])
 )
 
 // Списки правого сайдбара
 const sidebarArticles = computed(() =>
-  pickBySlugs([
-    'interlude-vs-high-five',
-    'chto-takoe-low-rate-server-lineage-2',
-    'hroniki-lineage-2-ot-gracia-do-essence',
-    'top-5-bagov-v-lineage-2',
-  ])
+  isEn.value
+    ? enPicks.value.sidebarArticles
+    : pickBySlugs([
+        'interlude-vs-high-five',
+        'chto-takoe-low-rate-server-lineage-2',
+        'hroniki-lineage-2-ot-gracia-do-essence',
+        'top-5-bagov-v-lineage-2',
+      ])
 )
 
 const sidebarBeginners = computed(() =>
-  pickBySlugs([
-    'gajd-dlya-novichka-lineage-2-2026',
-    'vse-klassy-i-professii-lineage-2',
-    'multiprofa-i-multicraft-v-lineage-2',
-    'top-serverov-lineage-2-2026',
-  ])
+  isEn.value
+    ? enPicks.value.sidebarBeginners
+    : pickBySlugs([
+        'gajd-dlya-novichka-lineage-2-2026',
+        'vse-klassy-i-professii-lineage-2',
+        'multiprofa-i-multicraft-v-lineage-2',
+        'top-serverov-lineage-2-2026',
+      ])
 )
 
 const sidebarArchive = computed(() =>
-  pickBySlugs([
-    'elmorelab-prodan-gukachu',
-    'l2reborn-legacy-server-ot-c1-do-high-five',
-    'elmorelab-startuet-erica-x3-interlude',
-    'lineage-2-basic-anons-server-gludin',
-  ])
+  isEn.value
+    ? enPicks.value.sidebarArchive
+    : pickBySlugs([
+        'elmorelab-prodan-gukachu',
+        'l2reborn-legacy-server-ot-c1-do-high-five',
+        'elmorelab-startuet-erica-x3-interlude',
+        'lineage-2-basic-anons-server-gludin',
+      ])
 )
 
 // Полноширинные секции внизу
 const onStartCards = computed(() =>
-  pickBySlugs([
-    'gajd-na-start-boh-pts-x7',
-    'lu4-kak-zarabotat-pervuyu-adenu',
-    'kak-zarabotat-adenu-v-lineage-2',
-  ])
+  isEn.value
+    ? enPicks.value.onStartCards
+    : pickBySlugs([
+        'gajd-na-start-boh-pts-x7',
+        'lu4-kak-zarabotat-pervuyu-adenu',
+        'kak-zarabotat-adenu-v-lineage-2',
+      ])
 )
 
 const chooseServerMain = computed(() =>
-  bySlug.value.get('kak-vybrat-server-lineage-2-2026')
+  isEn.value
+    ? enPicks.value.chooseServerMain
+    : bySlug.value.get('kak-vybrat-server-lineage-2-2026')
 )
 const chooseServerSide = computed(() =>
-  pickBySlugs([
-    'kak-vybrat-rejt-servera',
-    'chto-takoe-pvp-server-lineage-2',
-    'chto-takoe-low-rate-server-lineage-2',
-  ])
+  isEn.value
+    ? enPicks.value.chooseServerSide
+    : pickBySlugs([
+        'kak-vybrat-rejt-servera',
+        'chto-takoe-pvp-server-lineage-2',
+        'chto-takoe-low-rate-server-lineage-2',
+      ])
 )
 
 const worldsCards = computed(() =>
-  pickBySlugs([
-    'essence-lineage-2-otlichiya-ot-klassiki',
-    'high-five-lineage-2-polnyj-gajd',
-    'hroniki-lineage-2-istoriya-c1-c4-interlude',
-  ])
+  isEn.value
+    ? enPicks.value.worldsCards
+    : pickBySlugs([
+        'essence-lineage-2-otlichiya-ot-klassiki',
+        'high-five-lineage-2-polnyj-gajd',
+        'hroniki-lineage-2-istoriya-c1-c4-interlude',
+      ])
 )
 
 const serverLifeMain = computed(() =>
-  bySlug.value.get('lu4-masterwork-bolshoe-obnovlenie-alpha-1')
+  isEn.value
+    ? enPicks.value.serverLifeMain
+    : bySlug.value.get('lu4-masterwork-bolshoe-obnovlenie-alpha-1')
 )
 const serverLifeSide = computed(() =>
-  pickBySlugs([
-    'rybalka-na-boh-pts-x7',
-    'pochemu-umer-scryde-x-razbor-essence',
-    'l2reborn-legacy-server-ot-c1-do-high-five',
-  ])
+  isEn.value
+    ? enPicks.value.serverLifeSide
+    : pickBySlugs([
+        'rybalka-na-boh-pts-x7',
+        'pochemu-umer-scryde-x-razbor-essence',
+        'l2reborn-legacy-server-ot-c1-do-high-five',
+      ])
 )
 
 const calendarCards = computed(() =>
-  pickBySlugs([
-    'novye-servera-lineage-2-iyul-2026',
-    'novye-servera-lineage-2-maj-2026',
-    'novye-servera-lineage-2-aprel-2026',
-  ])
+  isEn.value
+    ? enPicks.value.calendarCards
+    : pickBySlugs([
+        'novye-servera-lineage-2-iyul-2026',
+        'novye-servera-lineage-2-maj-2026',
+        'novye-servera-lineage-2-aprel-2026',
+      ])
 )
 
 // Живой поиск по статьям (поддерживает ?q=... в URL)
@@ -481,61 +574,149 @@ const searchResults = computed(() => {
 const clearSearch = () => {
   searchQuery.value = ''
   if (route.query.q) {
-    router.replace({ path: '/blog/' })
+    router.replace({ path: blogUrl('') })
   }
 }
 
 // Просмотры для строк новостей
 const { getStats, prefetchKeys } = useBlogMetrics()
-const formatViews = (key) => (getStats(key).views || 0).toLocaleString('ru-RU')
+const formatViews = (key) => (getStats(key).views || 0).toLocaleString(langTag.value)
 
 onMounted(() => {
   prefetchKeys(allEntries.value.map((a) => a.key))
 })
 
 // SEO-блок и микроразметка
-const seoTitle = 'О блоге L2GM — всё о серверах Lineage 2'
-const seoText = `Блог L2GM — это центр полезной информации для всех, кто играет в Lineage 2. Здесь собраны актуальные новости о выходе новых серверов, подробные гайды по прокачке персонажей, обзоры популярных проектов и статьи о лоре вселенной Л2. Мы следим за анонсами на всех популярных хрониках — Interlude, High Five, Essence, Classic — и помогаем игрокам не пропустить интересные старты.
+const seo = computed(() =>
+  isEn.value
+    ? {
+        title: 'About the L2GM Blog — Everything about Lineage 2 Servers',
+        text: `The L2GM blog is the knowledge hub for everyone who plays Lineage 2. Here you'll find up-to-date news about new server launches, detailed character progression guides, reviews of popular projects, and articles about the world of Aden. We track announcements across all popular chronicles—Interlude, High Five, Essence, and Classic—and help players catch every interesting launch.
+
+The News section publishes fresh announcements of Lineage 2 server openings, updates on major projects, and important community events. Guides cover choosing a class, picking a rate, and planning your leveling—whether you're a newcomer or a veteran. Reviews break down top servers by chronicle and compare projects by online, donation, and balance. Articles bring analysis, chronicle comparisons, and deep dives into Lineage 2 mechanics.
+
+Looking for something worth reading about Lineage 2 in English? You're in the right place. New material appears regularly, and every article is written from real play experience on Interlude, High Five, and other chronicles. Follow the updates, pick a server that fits you, and enjoy the best L2 projects of 2026.`,
+      }
+    : {
+        title: 'О блоге L2GM — всё о серверах Lineage 2',
+        text: `Блог L2GM — это центр полезной информации для всех, кто играет в Lineage 2. Здесь собраны актуальные новости о выходе новых серверов, подробные гайды по прокачке персонажей, обзоры популярных проектов и статьи о лоре вселенной Л2. Мы следим за анонсами на всех популярных хрониках — Interlude, High Five, Essence, Classic — и помогаем игрокам не пропустить интересные старты.
 
 В разделе «Новости» публикуем свежие анонсы открытия серверов Lineage 2, обновления на крупных проектах и важные события в комьюнити. «Гайды» помогут разобраться с выбором класса, рейта и стратегией прокачки как новичкам, так и опытным игрокам. В «Обзорах» разбираем топ-серверы по хроникам, сравниваем проекты по онлайну, донату и балансу. А в «Статьях» — аналитика, сравнения хроник и глубокие материалы о механиках Lineage 2.
 
-Если вы ищете где почитать про Lineage 2 на русском — наш блог для вас. Новые материалы выходят регулярно, все статьи написаны с учётом реального опыта игроков на Interlude, High Five и других хрониках. Следите за обновлениями, выбирайте сервер по душе и играйте на лучших проектах Л2 2026 года.`
+Если вы ищете где почитать про Lineage 2 на русском — наш блог для вас. Новые материалы выходят регулярно, все статьи написаны с учётом реального опыта игроков на Interlude, High Five и других хрониках. Следите за обновлениями, выбирайте сервер по душе и играйте на лучших проектах Л2 2026 года.`,
+      }
+)
 
-const seoLinks = [
-  { to: '/', text: 'Новые сервера Л2' },
-  { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
-  { to: '/chronicle/high-five/', text: 'Сервера High Five' },
-  { to: '/chronicle/essence/', text: 'Сервера Essence' },
-  { to: '/chronicle/classic/', text: 'Сервера Classic' },
-]
+const seoLinks = computed(() =>
+  isEn.value
+    ? [
+        { to: '/', text: 'New L2 Servers' },
+        { to: '/chronicle/interlude/', text: 'Interlude Servers' },
+        { to: '/chronicle/high-five/', text: 'High Five Servers' },
+        { to: '/chronicle/essence/', text: 'Essence Servers' },
+        { to: '/chronicle/classic/', text: 'Classic Servers' },
+      ]
+    : [
+        { to: '/', text: 'Новые сервера Л2' },
+        { to: '/chronicle/interlude/', text: 'Сервера Interlude' },
+        { to: '/chronicle/high-five/', text: 'Сервера High Five' },
+        { to: '/chronicle/essence/', text: 'Сервера Essence' },
+        { to: '/chronicle/classic/', text: 'Сервера Classic' },
+      ]
+)
 
-const seoComboLinks = [
-  { to: '/rate/x1/', text: 'Low rate x1' },
-  { to: '/rate/x50/', text: 'Mid rate x50' },
-  { to: '/rate/x100/', text: 'Rate x100' },
-  { to: '/rate/x1200/', text: 'High rate x1200' },
-  { to: '/pvp/', text: 'PvP сервера' },
-  { to: '/gve/', text: 'GvE сервера' },
-  { to: '/low-rate/', text: 'Low-rate сервера' },
-  { to: '/mid-rate/', text: 'Mid-rate сервера' },
-  { to: '/placement/', text: 'Разместить сервер' },
-]
+const seoComboLinks = computed(() =>
+  isEn.value
+    ? [
+        { to: '/rate/x1/', text: 'Low rate x1' },
+        { to: '/rate/x50/', text: 'Mid rate x50' },
+        { to: '/rate/x100/', text: 'Rate x100' },
+        { to: '/rate/x1200/', text: 'High rate x1200' },
+        { to: '/pvp/', text: 'PvP servers' },
+        { to: '/gve/', text: 'GvE servers' },
+        { to: '/low-rate/', text: 'Low-rate servers' },
+        { to: '/mid-rate/', text: 'Mid-rate servers' },
+        { to: '/placement/', text: 'Advertise your server' },
+      ]
+    : [
+        { to: '/rate/x1/', text: 'Low rate x1' },
+        { to: '/rate/x50/', text: 'Mid rate x50' },
+        { to: '/rate/x100/', text: 'Rate x100' },
+        { to: '/rate/x1200/', text: 'High rate x1200' },
+        { to: '/pvp/', text: 'PvP сервера' },
+        { to: '/gve/', text: 'GvE сервера' },
+        { to: '/low-rate/', text: 'Low-rate сервера' },
+        { to: '/mid-rate/', text: 'Mid-rate сервера' },
+        { to: '/placement/', text: 'Разместить сервер' },
+      ]
+)
+
+const blogPath = computed(() => lp('/blog/'))
+const canonicalUrl = computed(() => `https://l2gm.com${blogPath.value}`)
+
+// EN-блог закрыт от индексации, пока в нём нет ни одной переведённой статьи
+const hasEnArticles = Object.keys(ruToEn).length > 0
+const indexable = computed(() => !isEn.value || allEntries.value.length > 0)
+const robots = computed(() =>
+  indexable.value
+    ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    : 'noindex, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+)
+
+const hreflangLinks = computed(() => {
+  if (isEn.value) return indexable.value ? buildHreflangLinks('/blog/', '/en/blog/') : []
+  return buildHreflangLinks('/blog/', hasEnArticles ? '/en/blog/' : null)
+})
+
+const meta = computed(() =>
+  isEn.value
+    ? {
+        title: 'Lineage 2 Blog — News, Launch Guides, and Server Reviews | L2GM',
+        description:
+          'Lineage 2 news, launch guides for fresh and official servers, project reviews, and chronicle deep dives.',
+        keywords:
+          'lineage 2 blog, l2 blog, lineage 2 articles, lineage 2 guides, l2 news, lineage 2 server reviews, interlude guides, high five news',
+        ogTitle: 'Lineage 2 Blog — News, Launch Guides, and Server Reviews',
+        ogDescription:
+          'Fresh Lineage 2 news, guides, project reviews, and articles on Interlude, High Five, Essence, and Classic.',
+        twitterTitle: 'Lineage 2 Blog — News and Guides | L2GM',
+        twitterDescription: 'Fresh Lineage 2 news, guides, reviews, and chronicle articles.',
+        blogName: 'Lineage 2 Blog',
+        blogDescription:
+          'Lineage 2 news, launch guides for fresh and official servers, project reviews, and articles.',
+      }
+    : {
+        title: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов | L2GM',
+        description:
+          'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов Interlude, High Five, Essence и статьи о хрониках Л2.',
+        keywords:
+          'блог lineage 2, блог l2, статьи о lineage 2, гайды lineage 2, новости l2, обзоры серверов lineage 2, лайнейдж 2 блог, л2 статьи, интерлюд гайды, хай файв новости',
+        ogTitle: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов',
+        ogDescription:
+          'Свежие новости Lineage 2, гайды, обзоры проектов и статьи о хрониках Interlude, High Five, Essence, Classic.',
+        twitterTitle: 'Блог Lineage 2 — новости и гайды | L2GM',
+        twitterDescription: 'Свежие новости Lineage 2, гайды, обзоры и статьи о хрониках.',
+        blogName: 'Блог Lineage 2',
+        blogDescription:
+          'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов и статьи.',
+      }
+)
 
 const { generateBreadcrumbJsonLd } = useSeo()
 
 const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Сервера Lineage 2', url: '/' },
-  { name: 'Блог', url: '/blog/' },
+  { name: t('common.homeBreadcrumb'), url: lp('/') },
+  { name: t('staticPages.blog'), url: blogPath.value },
 ])
 
 const itemListJsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  '@id': 'https://l2gm.com/blog/#blog',
-  name: 'Блог Lineage 2',
-  description: 'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов и статьи.',
-  url: 'https://l2gm.com/blog/',
-  inLanguage: 'ru-RU',
+  '@id': `https://l2gm.com${blogPath.value}#blog`,
+  name: meta.value.blogName,
+  description: meta.value.blogDescription,
+  url: canonicalUrl.value,
+  inLanguage: langTag.value,
   publisher: {
     '@type': 'Organization',
     name: 'L2GM',
@@ -554,7 +735,7 @@ const itemListJsonLd = computed(() => ({
     url: `https://l2gm.com${a.url}`,
     articleSection: a.category,
     image: a.image ? `https://l2gm.com${a.image}` : 'https://l2gm.com/logo.svg',
-    inLanguage: 'ru-RU',
+    inLanguage: langTag.value,
     author: { '@type': 'Organization', name: 'L2GM' },
     publisher: {
       '@type': 'Organization',
@@ -569,42 +750,32 @@ const itemListJsonLd = computed(() => ({
 }))
 
 useHead({
-  title: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов | L2GM',
+  title: meta.value.title,
   link: [
-    { rel: 'canonical', href: 'https://l2gm.com/blog/' },
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: 'Блог L2GM — RSS',
-      href: 'https://l2gm.com/blog/rss.xml',
+      title: t('blog.rssTitle'),
+      href: `https://l2gm.com${isEn.value ? '/en' : ''}/blog/rss.xml`,
     },
   ],
   meta: [
-    {
-      name: 'description',
-      content: 'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов Interlude, High Five, Essence и статьи о хрониках Л2.',
-    },
-    {
-      name: 'keywords',
-      content: 'блог lineage 2, блог l2, статьи о lineage 2, гайды lineage 2, новости l2, обзоры серверов lineage 2, лайнейдж 2 блог, л2 статьи, интерлюд гайды, хай файв новости',
-    },
-    {
-      name: 'robots',
-      content: isEn.value
-        ? 'noindex, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
-    },
+    { name: 'description', content: meta.value.description },
+    { name: 'keywords', content: meta.value.keywords },
+    { name: 'robots', content: robots.value },
     { name: 'author', content: 'L2GM' },
-    { property: 'og:title', content: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов' },
-    { property: 'og:description', content: 'Свежие новости Lineage 2, гайды, обзоры проектов и статьи о хрониках Interlude, High Five, Essence, Classic.' },
+    { property: 'og:title', content: meta.value.ogTitle },
+    { property: 'og:description', content: meta.value.ogDescription },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: 'https://l2gm.com/blog/' },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:image', content: 'https://l2gm.com/og-image.jpg' },
     { property: 'og:site_name', content: 'L2GM' },
-    { property: 'og:locale', content: 'ru_RU' },
+    { property: 'og:locale', content: ogLocale.value },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: 'Блог Lineage 2 — новости и гайды | L2GM' },
-    { name: 'twitter:description', content: 'Свежие новости Lineage 2, гайды, обзоры и статьи о хрониках.' },
+    { name: 'twitter:title', content: meta.value.twitterTitle },
+    { name: 'twitter:description', content: meta.value.twitterDescription },
     { name: 'twitter:image', content: 'https://l2gm.com/og-image.jpg' },
   ],
   script: [

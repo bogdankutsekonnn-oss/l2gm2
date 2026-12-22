@@ -54,7 +54,7 @@
       <div class="ed-card__copy">
         <div class="ed-card__meta">
           <span class="ed-card__category" itemprop="articleSection">
-            {{ badgeLabel || article.category || 'Новости' }}
+            {{ badgeLabel || article.category || $t('blog.tabNews') }}
           </span>
           <time
             v-if="article.date && !hideDate"
@@ -62,7 +62,7 @@
             :datetime="article.date"
             itemprop="datePublished"
           >
-            {{ formatShortDate(article.date) }}
+            {{ formatShortDate(article.date, locale) }}
           </time>
           <span v-if="variant === 'hero' && readingMinutes" class="ed-card__time">
             <svg
@@ -79,7 +79,7 @@
               <circle cx="12" cy="12" r="10" />
               <path d="M12 6v6h4" />
             </svg>
-            {{ readingMinutes }} мин
+            {{ readingMinutes }} {{ $t('blog.minShort') }}
           </span>
         </div>
         <h3 class="ed-card__title" itemprop="headline">{{ article.title }}</h3>
@@ -111,16 +111,17 @@ const props = defineProps({
   showMetrics: { type: Boolean, default: true },
 })
 
+const { locale, blogUrl } = useSiteLocale()
+
 const articleUrl = computed(() => {
   if (props.article.url) return props.article.url
-  return `/blog/${props.article.slug}/`
+  return blogUrl(props.article.slug)
 })
 
+// Просмотры и реакции общие у перевода и оригинала (ключ — слаг русской статьи)
 const postKey = computed(() => {
   if (props.article.key) return props.article.key
-  return articleUrl.value.startsWith('/news/')
-    ? `news:${props.article.slug}`
-    : `blog:${props.article.slug}`
+  return `blog:${props.article.translationKey || props.article.slug}`
 })
 
 const imageUrl = computed(

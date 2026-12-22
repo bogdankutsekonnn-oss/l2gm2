@@ -24,7 +24,7 @@
     >
       <!-- Верхняя строка метаданных -->
       <div class="byline">
-        <NuxtLink to="/blog/" class="byline__back">
+        <NuxtLink :to="lp('/blog/')" class="byline__back">
           <svg
             aria-hidden="true"
             width="18"
@@ -39,12 +39,12 @@
             <path d="m12 19-7-7 7-7" />
             <path d="M19 12H5" />
           </svg>
-          Блог Lineage 2
+          {{ $t('blog.heading') }}
         </NuxtLink>
 
         <NuxtLink
           v-if="categorySlug"
-          :to="`/blog/${categorySlug}/`"
+          :to="lp(`/blog/${categorySlug}/`)"
           class="byline__cat"
           itemprop="articleSection"
         >
@@ -55,19 +55,19 @@
         </span>
 
         <time :datetime="article.date" itemprop="datePublished">
-          {{ formatFullDate(article.date) }}
+          {{ formatFullDate(article.date, locale) }}
         </time>
 
         <time
           v-if="article.updated && article.updated !== article.date"
           :datetime="article.updated"
         >
-          Обновлено {{ formatFullDate(article.updated) }}
+          {{ $t('blog.updated') }} {{ formatFullDate(article.updated, locale) }}
         </time>
 
         <span
           class="byline__reading"
-          :aria-label="`Время чтения ${readingTime} минут`"
+          :aria-label="$t('blog.readingTimeAria', { n: readingTime })"
         >
           <svg
             aria-hidden="true"
@@ -83,7 +83,7 @@
             <circle cx="12" cy="12" r="10" />
             <path d="M12 6v6h4" />
           </svg>
-          {{ readingTime }} мин чтения
+          {{ $t('blog.minRead', { n: readingTime }) }}
         </span>
       </div>
 
@@ -95,7 +95,7 @@
       <meta itemprop="dateModified" :content="article.updated || article.date" />
       <meta itemprop="description" :content="article.description" />
       <meta itemprop="image" :content="fullImageUrl" />
-      <meta itemprop="inLanguage" content="ru-RU" />
+      <meta itemprop="inLanguage" :content="langTag" />
       <meta itemprop="wordCount" :content="wordCount" />
       <meta itemprop="timeRequired" :content="`PT${readingTime}M`" />
       <link itemprop="mainEntityOfPage" :href="canonicalUrl" />
@@ -162,7 +162,7 @@
               <path d="M8 12h13" />
               <path d="M8 19h13" />
             </svg>
-            Содержание
+            {{ $t('blog.tocTitle') }}
             <svg
               aria-hidden="true"
               class="summary-chevron"
@@ -178,7 +178,7 @@
               <path d="m6 9 6 6 6-6" />
             </svg>
           </summary>
-          <nav aria-label="Содержание статьи">
+          <nav :aria-label="$t('blog.tocAria')">
             <a
               v-for="item in fullTocItems"
               :key="item.id"
@@ -203,7 +203,7 @@
             class="questions"
             aria-labelledby="faq-heading"
           >
-            <h2 id="faq-heading">Часто задаваемые вопросы</h2>
+            <h2 id="faq-heading">{{ $t('common.faqTitle') }}</h2>
             <details v-for="(item, index) in faqItems" :key="index">
               <summary>
                 <span>{{ item.question }}</span>
@@ -226,13 +226,13 @@
             </details>
           </section>
 
-          <section class="share" aria-label="Поделиться статьёй">
-            <h2>Поделиться</h2>
+          <section class="share" :aria-label="$t('blog.shareAria')">
+            <h2>{{ $t('blog.shareTitle') }}</h2>
             <a
               :href="telegramShareUrl"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Поделиться в Telegram"
+              :aria-label="$t('blog.shareTelegram')"
             >
               <svg
                 aria-hidden="true"
@@ -250,11 +250,12 @@
               </svg>
               Telegram
             </a>
+            <template v-if="!isEn">
             <a
               :href="vkShareUrl"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Поделиться во ВКонтакте"
+              :aria-label="$t('blog.shareVk')"
             >
               <svg
                 width="20"
@@ -265,11 +266,36 @@
               >
                 <path d="M12.7 18.5C5.2 18.5 1 13.4.8 5h3.8c.2 6.2 2.9 8.8 5.2 9.4V5h3.6v5.4c2.3-.2 4.7-2.6 5.5-5.4h3.6c-.7 3.4-3 5.7-4.6 6.7 1.7.8 4.2 2.8 5.3 6.8h-4c-.9-2.7-3-4.9-5.8-5.2v5.2z" />
               </svg>
-              ВКонтакте
+              {{ $t('blog.vk') }}
             </a>
+            </template>
+            <template v-else>
+            <a
+              :href="xShareUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="$t('blog.shareX')"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              X
+            </a>
+            <a
+              :href="facebookShareUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="$t('blog.shareFacebook')"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+              Facebook
+            </a>
+            </template>
             <button
               type="button"
-              :aria-label="copied ? 'Ссылка скопирована' : 'Скопировать ссылку на статью'"
+              :aria-label="$t(copied ? 'blog.copiedAria' : 'blog.copyLinkAria')"
               @click="copyLink"
             >
               <svg
@@ -289,18 +315,18 @@
                 />
                 <path v-else d="M20 6 9 17l-5-5" />
               </svg>
-              <span aria-live="polite">{{ copied ? 'Скопировано' : 'Ссылка' }}</span>
+              <span aria-live="polite">{{ $t(copied ? 'blog.copied' : 'blog.link') }}</span>
             </button>
           </section>
 
           <nav
             v-if="prevArticle || nextArticle"
             class="neighbours"
-            aria-label="Навигация по статьям"
+            :aria-label="$t('blog.articlesNavAria')"
           >
             <NuxtLink
               v-if="prevArticle"
-              :to="`/blog/${prevArticle.slug}/`"
+              :to="blogUrl(prevArticle.slug)"
               class="neighbours__item"
             >
               <span>
@@ -318,7 +344,7 @@
                   <path d="m12 19-7-7 7-7" />
                   <path d="M19 12H5" />
                 </svg>
-                Предыдущая
+                {{ $t('blog.prevArticle') }}
               </span>
               <strong>{{ prevArticle.title }}</strong>
             </NuxtLink>
@@ -326,11 +352,11 @@
 
             <NuxtLink
               v-if="nextArticle"
-              :to="`/blog/${nextArticle.slug}/`"
+              :to="blogUrl(nextArticle.slug)"
               class="neighbours__item neighbours__item--next"
             >
               <span>
-                Следующая
+                {{ $t('blog.nextArticle') }}
                 <svg
                   aria-hidden="true"
                   width="18"
@@ -350,8 +376,8 @@
             </NuxtLink>
           </nav>
 
-          <NuxtLink to="/blog/" class="more-all">
-            Все статьи блога
+          <NuxtLink :to="lp('/blog/')" class="more-all">
+            {{ $t('blog.allBlogArticles') }}
             <svg
               aria-hidden="true"
               width="18"
@@ -376,7 +402,7 @@
         class="suggestions"
         aria-labelledby="related-title"
       >
-        <h2 id="related-title">Читайте также</h2>
+        <h2 id="related-title">{{ $t('blog.readAlso') }}</h2>
         <div class="suggestions__tiles">
           <BlogCard
             v-for="item in relatedArticles"
@@ -391,29 +417,45 @@
 
 <script setup>
 import { formatFullDate, normalizeBlogEntry } from '~/utils/blogHelpers.js'
+import { isNewsCategory } from '~/utils/blogLocale.js'
 
 const props = defineProps({
   slug: { type: String, required: true },
 })
 
-const { getCategorySlug } = useBlogCategories()
+const { getCategorySlug, getCategoryBySlug, getCategoryTexts } = useBlogCategories()
 const { recordView, prefetchKeys } = useBlogMetrics()
-const { isEn } = useSiteLocale()
+const {
+  locale,
+  isEn,
+  langTag,
+  ogLocale,
+  t,
+  lp,
+  blogUrl,
+  ruToEn,
+  enToRu,
+  buildHreflangLinks,
+} = useSiteLocale()
 
-const { data: article } = await useAsyncData(`blog-${props.slug}`, () =>
-  queryCollection('blog').where('slug', '=', props.slug).first()
+// Русские статьи лежат в коллекции blog, переводы — в blogEn
+const collectionName = isEn.value ? 'blogEn' : 'blog'
+
+const { data: article } = await useAsyncData(`blog-${locale.value}-${props.slug}`, () =>
+  queryCollection(collectionName).where('slug', '=', props.slug).first()
 )
 
 if (!article.value) {
-  throw createError({ statusCode: 404, message: 'Статья не найдена' })
+  throw createError({ statusCode: 404, message: t('blog.articleNotFound') })
 }
 
-const postKey = computed(() => `blog:${article.value.slug}`)
+// Просмотры и реакции общие у перевода и оригинала
+const postKey = computed(() => `blog:${article.value.translationKey || article.value.slug}`)
 const categorySlug = computed(() => getCategorySlug(article.value.category))
 
 // Все статьи для навигации пред/след и блока «Читайте также»
-const { data: allArticles } = await useAsyncData(`blog-all-${props.slug}`, () =>
-  queryCollection('blog').order('date', 'DESC').all()
+const { data: allArticles } = await useAsyncData(`blog-all-${locale.value}-${props.slug}`, () =>
+  queryCollection(collectionName).order('date', 'DESC').all()
 )
 
 const relatedArticles = computed(() => {
@@ -422,7 +464,7 @@ const relatedArticles = computed(() => {
   const otherCategory = list.filter((a) => a.category !== article.value.category)
   return [...sameCategory, ...otherCategory]
     .slice(0, 3)
-    .map((a) => normalizeBlogEntry(a, 'blog'))
+    .map((a) => normalizeBlogEntry(a, 'blog', locale.value))
 })
 
 const currentIndex = computed(() =>
@@ -439,15 +481,30 @@ const prevArticle = computed(() => {
   return i >= 0 && i < list.length - 1 ? list[i + 1] : null
 })
 
-const canonicalUrl = computed(
-  () => `https://l2gm.com/blog/${article.value.slug}/`
-)
+const canonicalUrl = computed(() => `https://l2gm.com${blogUrl(article.value.slug)}`)
+
+// Переводы: русская статья ↔ её EN-версия. Без перевода — только ru + x-default.
+const hreflangLinks = computed(() => {
+  const { slug, translationKey } = article.value
+  if (isEn.value) {
+    const ruSlug = translationKey || enToRu[slug] || null
+    if (ruSlug) return buildHreflangLinks(`/blog/${ruSlug}/`, blogUrl(slug))
+    // EN-статья без русского оригинала — самостоятельная страница
+    const href = `https://l2gm.com${blogUrl(slug)}`
+    return [
+      { rel: 'alternate', hreflang: 'en', href, key: 'hreflang-en' },
+      { rel: 'alternate', hreflang: 'x-default', href, key: 'hreflang-x-default' },
+    ]
+  }
+  const enSlug = ruToEn[slug] || null
+  return buildHreflangLinks(`/blog/${slug}/`, enSlug ? `/en/blog/${enSlug}/` : null)
+})
 const fullImageUrl = computed(
   () => `https://l2gm.com${article.value.image || '/logo.svg'}`
 )
 
 const articleSchemaType = computed(() =>
-  article.value.category === 'Новости'
+  isNewsCategory(article.value.category)
     ? 'https://schema.org/NewsArticle'
     : 'https://schema.org/BlogPosting'
 )
@@ -548,7 +605,7 @@ const syncedTocItems = ref([])
 const fullTocItems = computed(() => {
   const base = syncedTocItems.value.length ? syncedTocItems.value : rawTocItems.value
   if (faqItems.value.length && base.length > 0) {
-    return [...base, { id: 'article-faq', text: 'Часто задаваемые вопросы' }]
+    return [...base, { id: 'article-faq', text: t('common.faqTitle') }]
   }
   return base
 })
@@ -637,6 +694,17 @@ const vkShareUrl = computed(
     `https://vk.com/share.php?url=${encodeURIComponent(canonicalUrl.value)}&title=${encodeURIComponent(article.value.title)}&description=${encodeURIComponent(article.value.description)}`
 )
 
+// Для EN-аудитории вместо ВКонтакте — X и Facebook
+const xShareUrl = computed(
+  () =>
+    `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonicalUrl.value)}&text=${encodeURIComponent(article.value.title)}`
+)
+
+const facebookShareUrl = computed(
+  () =>
+    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonicalUrl.value)}`
+)
+
 const copied = ref(false)
 let copyTimer = null
 
@@ -667,18 +735,18 @@ const { generateBreadcrumbJsonLd } = useSeo()
 
 const breadcrumbItems = computed(() => {
   const items = [
-    { name: 'Сервера Lineage 2', url: '/' },
-    { name: 'Блог', url: '/blog/' },
+    { name: t('common.homeBreadcrumb'), url: lp('/') },
+    { name: t('staticPages.blog'), url: lp('/blog/') },
   ]
   if (categorySlug.value) {
     items.push({
-      name: article.value.category,
-      url: `/blog/${categorySlug.value}/`,
+      name: getCategoryTexts(getCategoryBySlug(categorySlug.value))?.name || article.value.category,
+      url: lp(`/blog/${categorySlug.value}/`),
     })
   }
   items.push({
     name: article.value.title,
-    url: `/blog/${article.value.slug}/`,
+    url: blogUrl(article.value.slug),
   })
   return items
 })
@@ -688,7 +756,7 @@ const breadcrumbJsonLd = computed(() =>
 )
 
 const schemaTypeName = computed(() =>
-  article.value.category === 'Новости' ? 'NewsArticle' : 'BlogPosting'
+  isNewsCategory(article.value.category) ? 'NewsArticle' : 'BlogPosting'
 )
 
 const articleJsonLd = computed(() => ({
@@ -700,7 +768,7 @@ const articleJsonLd = computed(() => ({
   datePublished: article.value.date,
   dateModified: article.value.updated || article.value.date,
   articleSection: article.value.category,
-  inLanguage: 'ru-RU',
+  inLanguage: langTag.value,
   wordCount: wordCount.value,
   timeRequired: `PT${readingTime.value}M`,
   speakable: {
@@ -746,19 +814,20 @@ const faqJsonLd = computed(() => {
 })
 
 const articleKeywords = computed(() => {
-  const base = 'lineage 2, l2, лайнейдж 2, л2, блог l2gm'
+  const base = isEn.value ? 'lineage 2, l2, l2gm blog' : 'lineage 2, l2, лайнейдж 2, л2, блог l2gm'
   return `${article.value.title.toLowerCase()}, ${article.value.category.toLowerCase()} lineage 2, ${base}`
 })
 
 useHead({
-  title: `${article.value.title} | Блог L2GM`,
+  title: `${article.value.title} | ${t('blog.titleSuffix')}`,
   link: [
     { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: 'Блог L2GM — RSS',
-      href: 'https://l2gm.com/blog/rss.xml',
+      title: t('blog.rssTitle'),
+      href: `https://l2gm.com${isEn.value ? '/en' : ''}/blog/rss.xml`,
     },
   ],
   meta: [
@@ -766,9 +835,7 @@ useHead({
     { name: 'keywords', content: articleKeywords.value },
     {
       name: 'robots',
-      content: isEn.value
-        ? 'noindex, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+      content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
     },
     { name: 'author', content: 'L2GM' },
     { property: 'og:title', content: article.value.title },
@@ -778,7 +845,7 @@ useHead({
     { property: 'og:image', content: fullImageUrl.value },
     { property: 'og:image:alt', content: article.value.title },
     { property: 'og:site_name', content: 'L2GM' },
-    { property: 'og:locale', content: 'ru_RU' },
+    { property: 'og:locale', content: ogLocale.value },
     { property: 'article:published_time', content: article.value.date },
     { property: 'article:modified_time', content: article.value.updated || article.value.date },
     { property: 'article:section', content: article.value.category },

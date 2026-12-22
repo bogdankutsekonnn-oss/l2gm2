@@ -1,7 +1,6 @@
 <template>
   <div class="blog-shell">
     <BlogHeaderNav
-      heading="Блог Lineage 2"
       :is-h1="false"
       :active-server="serverData.slug"
       :live-search="true"
@@ -11,15 +10,15 @@
     <section class="server-page">
       <div class="section-heading">
         <h1>{{ headingText }}</h1>
-        <NuxtLink to="/blog/" class="section-heading__link">
-          На главную блога
+        <NuxtLink :to="lp('/blog/')" class="section-heading__link">
+          {{ $t('blog.backToBlog') }}
         </NuxtLink>
       </div>
 
       <div class="server-browse">
         <div class="server-catalog">
           <template v-if="newsItems.length">
-            <h2 class="group-title">Новости</h2>
+            <h2 class="group-title">{{ $t('blog.tabNews') }}</h2>
             <BlogCard
               v-for="item in newsItems"
               :key="item.key"
@@ -30,7 +29,7 @@
           </template>
 
           <template v-if="otherItems.length">
-            <h2 class="group-title">Гайды и обзоры</h2>
+            <h2 class="group-title">{{ $t('blog.guidesAndReviews') }}</h2>
             <BlogCard
               v-for="item in otherItems"
               :key="item.key"
@@ -41,7 +40,7 @@
           </template>
 
           <p v-if="!filteredItems.length" class="blog-empty is-full-row">
-            {{ searchQuery.trim() ? 'Попробуйте другой запрос' : 'Материалы по этому серверу скоро появятся' }}
+            {{ searchQuery.trim() ? $t('blog.tryAnotherQuery') : $t('blog.serverEmpty') }}
           </p>
         </div>
 
@@ -53,28 +52,44 @@
 
 <script setup>
 import { mergeAndSortEntries, normalizeSearchText } from '~/utils/blogHelpers.js'
+import { EN_BLOG_LISTING_MIN, isNewsCategory } from '~/utils/blogLocale.js'
 
 const route = useRoute()
 const serverSlug = String(route.params.server || '')
-const { isEn } = useSiteLocale()
+const { locale, isEn, langTag, ogLocale, t, lp, buildHreflangLinks } = useSiteLocale()
 
-const { getServerBySlug, filterArticlesByServer } = useBlogServers()
+const { getServerBySlug, getServerTexts, filterArticlesByServer } = useBlogServers()
 const serverData = getServerBySlug(serverSlug)
 
 if (!serverData) {
-  throw createError({ statusCode: 404, message: 'Раздел сервера не найден' })
+  throw createError({ statusCode: 404, message: t('blog.serverNotFound') })
 }
+// Тексты группы в текущей локали (в EN — английские)
+const texts = getServerTexts(serverData)
 
-const { data: itemsRaw } = await useAsyncData(
-  `blog-server-${serverSlug}`,
+const collectionName = isEn.value ? 'blogEn' : 'blog'
+const otherLocale = isEn.value ? 'ru' : 'en'
+
+// Материалы группы в текущей локали и их количество в другой локале:
+// от EN-количества зависит, индексируется ли EN-страница сервера
+const { data } = await useAsyncData(
+  `blog-server-${locale.value}-${serverSlug}`,
   async () => {
-    const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
-    const all = mergeAndSortEntries(blogDocs, [])
-    return filterArticlesByServer(all, serverSlug)
+    const [docs, otherDocs] = await Promise.all([
+      queryCollection(collectionName).order('date', 'DESC').all(),
+      queryCollection(isEn.value ? 'blog' : 'blogEn').order('date', 'DESC').all(),
+    ])
+    return {
+      items: filterArticlesByServer(mergeAndSortEntries(docs, [], locale.value), serverSlug),
+      otherCount: filterArticlesByServer(
+        mergeAndSortEntries(otherDocs, [], otherLocale),
+        serverSlug
+      ).length,
+    }
   }
 )
 
-const items = computed(() => itemsRaw.value || [])
+const items = computed(() => data.value?.items || [])
 const searchQuery = ref('')
 
 const filteredItems = computed(() => {
@@ -89,18 +104,16 @@ const filteredItems = computed(() => {
   })
 })
 
-const newsItems = computed(() =>
-  filteredItems.value.filter((a) => a.category === 'Новости')
-)
+const newsItems = computed(() => filteredItems.value.filter((a) => isNewsCategory(a.category)))
 
 const otherItems = computed(() =>
-  filteredItems.value.filter((a) => a.category !== 'Новости')
+  filteredItems.value.filter((a) => !isNewsCategory(a.category))
 )
 
 const headingText = computed(() =>
   searchQuery.value.trim()
-    ? `${serverData.name}: найдено ${filteredItems.value.length}`
-    : serverData.name
+    ? t('blog.serverFound', { name: texts.name, count: filteredItems.value.length })
+    : texts.name
 )
 
 const { prefetchKeys } = useBlogMetrics()
@@ -108,22 +121,47 @@ onMounted(() => {
   prefetchKeys(items.value.map((a) => a.key))
 })
 
-const canonicalUrl = `https://l2gm.com/blog/server/${serverData.slug}/`
+const serverPath = computed(() => lp(`/blog/server/${serverData.slug}/`))
+const canonicalUrl = computed(() => `https://l2gm.com${serverPath.value}`)
+
+// EN-страница сервера попадает в индекс, только когда в ней достаточно переводов
+const enCount = computed(() =>
+  isEn.value ? items.value.length : data.value?.otherCount || 0
+)
+const enIndexable = computed(() => enCount.value >= EN_BLOG_LISTING_MIN)
+const indexable = computed(() => !isEn.value || enIndexable.value)
+const robots = computed(() =>
+  indexable.value
+    ? 'index, follow, max-snippet:-1, max-image-preview:large'
+    : 'noindex, follow, max-snippet:-1, max-image-preview:large'
+)
+
+// hreflang: пара RU ↔ EN, только когда EN-страница индексируется; иначе ru + x-default
+const hreflangLinks = computed(() => {
+  const ruPath = `/blog/server/${serverData.slug}/`
+  if (isEn.value) {
+    return indexable.value
+      ? buildHreflangLinks(ruPath, serverPath.value)
+      : [{ rel: 'alternate', hreflang: 'en', href: canonicalUrl.value, key: 'hreflang-en' }]
+  }
+  return buildHreflangLinks(ruPath, enIndexable.value ? serverPath.value : null)
+})
+
 const { generateBreadcrumbJsonLd } = useSeo()
 
 const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-  { name: 'Сервера Lineage 2', url: '/' },
-  { name: 'Блог', url: '/blog/' },
-  { name: serverData.name, url: `/blog/server/${serverData.slug}/` },
+  { name: t('common.homeBreadcrumb'), url: lp('/') },
+  { name: t('staticPages.blog'), url: lp('/blog/') },
+  { name: texts.name, url: serverPath.value },
 ])
 
 const collectionJsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: serverData.h1,
-  description: serverData.description,
-  url: canonicalUrl,
-  inLanguage: 'ru-RU',
+  name: texts.h1,
+  description: texts.description,
+  url: canonicalUrl.value,
+  inLanguage: langTag.value,
   isPartOf: {
     '@type': 'WebSite',
     name: 'L2GM',
@@ -136,33 +174,39 @@ const collectionJsonLd = computed(() => ({
     datePublished: a.date,
     url: `https://l2gm.com${a.url}`,
     image: a.image ? `https://l2gm.com${a.image}` : 'https://l2gm.com/logo.svg',
-    inLanguage: 'ru-RU',
+    inLanguage: langTag.value,
     author: { '@type': 'Organization', name: 'L2GM' },
   })),
 }))
 
 useHead({
-  title: serverData.title,
-  link: [{ rel: 'canonical', href: canonicalUrl }],
-  meta: [
-    { name: 'description', content: serverData.description },
-    { name: 'keywords', content: serverData.keywords },
+  title: texts.title,
+  link: [
+    { rel: 'canonical', href: canonicalUrl.value },
+    ...hreflangLinks.value,
     {
-      name: 'robots',
-      content: isEn.value
-        ? 'noindex, follow, max-snippet:-1, max-image-preview:large'
-        : 'index, follow, max-snippet:-1, max-image-preview:large',
+      rel: 'alternate',
+      type: 'application/rss+xml',
+      title: t('blog.rssTitle'),
+      href: `https://l2gm.com${isEn.value ? '/en' : ''}/blog/rss.xml`,
     },
-    { property: 'og:title', content: serverData.h1 },
-    { property: 'og:description', content: serverData.description },
+  ],
+  meta: [
+    { name: 'description', content: texts.description },
+    // Ключевые слова подготовлены только для русской версии
+    ...(isEn.value ? [] : [{ name: 'keywords', content: serverData.keywords }]),
+    { name: 'robots', content: robots.value },
+    { name: 'author', content: 'L2GM' },
+    { property: 'og:title', content: texts.h1 },
+    { property: 'og:description', content: texts.description },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: canonicalUrl },
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:image', content: 'https://l2gm.com/og-image.jpg' },
     { property: 'og:site_name', content: 'L2GM' },
-    { property: 'og:locale', content: 'ru_RU' },
+    { property: 'og:locale', content: ogLocale.value },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: serverData.h1 },
-    { name: 'twitter:description', content: serverData.description },
+    { name: 'twitter:title', content: texts.h1 },
+    { name: 'twitter:description', content: texts.description },
     { name: 'twitter:image', content: 'https://l2gm.com/og-image.jpg' },
   ],
   script: [

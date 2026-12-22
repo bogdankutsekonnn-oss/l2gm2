@@ -2,10 +2,10 @@
   <div class="blog-top">
     <div class="blog-mast">
       <h1 v-if="isH1" class="blog-mast__title">
-        <NuxtLink to="/blog/">{{ heading }}</NuxtLink>
+        <NuxtLink :to="lp('/blog/')">{{ heading || $t('blog.heading') }}</NuxtLink>
       </h1>
       <div v-else class="blog-mast__title">
-        <NuxtLink to="/blog/">{{ heading }}</NuxtLink>
+        <NuxtLink :to="lp('/blog/')">{{ heading || $t('blog.heading') }}</NuxtLink>
       </div>
 
       <div class="blog-tools">
@@ -27,8 +27,8 @@
           <input
             :value="search"
             type="search"
-            placeholder="Поиск по блогу"
-            aria-label="Поиск по блогу"
+            :placeholder="$t('blog.searchPlaceholder')"
+            :aria-label="$t('blog.searchPlaceholder')"
             @input="onSearchInput"
             @keydown.enter="onSearchSubmit"
           />
@@ -36,20 +36,20 @@
       </div>
     </div>
 
-    <nav class="blog-topics" aria-label="Рубрики">
+    <nav class="blog-topics" :aria-label="$t('blog.topicsAria')">
       <NuxtLink
-        to="/blog/"
+        :to="lp('/blog/')"
         class="blog-topic"
         :aria-current="activeTab === 'home' ? 'page' : undefined"
       >
-        Главное
+        {{ $t('blog.tabHome') }}
       </NuxtLink>
       <NuxtLink
-        to="/blog/novosti/"
+        :to="lp('/blog/novosti/')"
         class="blog-topic"
         :aria-current="activeTab === 'novosti' ? 'page' : undefined"
       >
-        Новости
+        {{ $t('blog.tabNews') }}
       </NuxtLink>
 
       <button
@@ -61,7 +61,7 @@
         aria-controls="blog-server-dropdown"
         @click.stop="toggleServers"
       >
-        <span>{{ activeServerObj ? activeServerObj.name : 'Серверы' }}</span>
+        <span>{{ activeServerObj ? getServerTexts(activeServerObj).name : $t('blog.tabServers') }}</span>
         <svg
           aria-hidden="true"
           class="blog-topic__chevron"
@@ -79,36 +79,38 @@
       </button>
 
       <NuxtLink
-        to="/blog/gajdy/"
+        :to="lp('/blog/gajdy/')"
         class="blog-topic"
         :aria-current="activeTab === 'gajdy' ? 'page' : undefined"
       >
-        Гайды
+        {{ $t('blog.tabGuides') }}
       </NuxtLink>
       <NuxtLink
-        to="/blog/obzory/"
+        :to="lp('/blog/obzory/')"
         class="blog-topic"
         :aria-current="activeTab === 'obzory' ? 'page' : undefined"
       >
-        Обзоры
+        {{ $t('blog.tabReviews') }}
       </NuxtLink>
       <NuxtLink
-        to="/blog/stati/"
+        :to="lp('/blog/stati/')"
         class="blog-topic"
         :aria-current="activeTab === 'stati' ? 'page' : undefined"
       >
-        Статьи
+        {{ $t('blog.tabArticles') }}
       </NuxtLink>
       <NuxtLink
-        to="/blog/freshi/"
+        :to="lp('/blog/freshi/')"
         class="blog-topic"
         :aria-current="activeTab === 'freshi' ? 'page' : undefined"
       >
-        Фреши
+        {{ $t('blog.tabFresh') }}
       </NuxtLink>
 
+      <!-- L2 Wiki пока только на русском -->
       <NuxtLink
-        to="/blog/wiki/"
+        v-if="!isEn"
+        :to="lp('/blog/wiki/')"
         class="blog-topic blog-topic--wiki"
         :aria-current="activeTab === 'wiki' ? 'page' : undefined"
       >
@@ -137,13 +139,13 @@
         ref="menuRef"
         class="blog-server-menu"
         :style="menuStyle"
-        aria-label="По серверам"
+        :aria-label="$t('blog.byServersAria')"
         @click.stop
       >
         <NuxtLink
           v-for="srv in servers"
           :key="srv.slug"
-          :to="`/blog/server/${srv.slug}/`"
+          :to="lp(`/blog/server/${srv.slug}/`)"
           class="blog-server-menu__row"
           :aria-current="activeServer === srv.slug ? 'page' : undefined"
           @click="closeServers()"
@@ -156,7 +158,7 @@
             height="20"
             alt=""
           />
-          <span>{{ srv.name }}</span>
+          <span>{{ getServerTexts(srv).name }}</span>
           <svg
             aria-hidden="true"
             class="blog-server-menu__arrow"
@@ -179,7 +181,7 @@
 
 <script setup>
 const props = defineProps({
-  heading: { type: String, default: 'Блог Lineage 2' },
+  heading: { type: String, default: '' },
   isH1: { type: Boolean, default: true },
   activeTab: { type: String, default: '' },
   activeServer: { type: String, default: '' },
@@ -190,13 +192,14 @@ const props = defineProps({
 const emit = defineEmits(['update:search'])
 const router = useRouter()
 
-const { getServers, getServerBySlug } = useBlogServers()
+const { lp, isEn, blogUrl } = useSiteLocale()
+const { getServers, getServerBySlug, getServerTexts } = useBlogServers()
 const servers = getServers()
 const activeServerObj = computed(() =>
   props.activeServer ? getServerBySlug(props.activeServer) : null
 )
 
-// Живой поиск на главной блога; на остальных страницах отправляет на /blog/?q=...
+// Живой поиск на главной блога; на остальных страницах отправляет на главную блога с ?q=...
 const onSearchInput = (e) => {
   const val = e.target.value
   emit('update:search', val)
@@ -205,11 +208,7 @@ const onSearchInput = (e) => {
 const onSearchSubmit = (e) => {
   if (props.liveSearch) return
   const q = e.target.value.trim()
-  if (q) {
-    router.push({ path: '/blog/', query: { q } })
-  } else {
-    router.push('/blog/')
-  }
+  router.push(q ? { path: blogUrl(''), query: { q } } : { path: blogUrl('') })
 }
 
 // Выпадающее меню серверов с учётом краёв экрана

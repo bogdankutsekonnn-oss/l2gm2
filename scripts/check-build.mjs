@@ -16,6 +16,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, relative, sep, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isRuOnlyPath } from '../utils/localePaths.js'
+import { enBlogPathToRu, isBlogPath, ruBlogPathToEn } from '../utils/blogLocale.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..', '.output', 'public')
@@ -100,9 +101,40 @@ const hreflangsOf = (html) =>
 const urlPathOf = (p) => (p === 'index.html' ? '/' : `/${p.replace(/\/?index\.html$/, '/')}`)
 const pathOfUrl = (url) => url.replace(/^https?:\/\/[^/]+/, '')
 const isEnPath = (urlPath) => urlPath === '/en/' || urlPath.startsWith('/en/')
-const ruPathOf = (urlPath) =>
-  urlPath === '/en/' ? '/' : urlPath.startsWith('/en/') ? urlPath.slice(3) : urlPath
-const enPathOf = (ruPath) => (ruPath === '/' ? '/en/' : `/en${ruPath}`)
+const pageFileOf = (urlPath) =>
+  urlPath === '/' ? 'index.html' : `${urlPath.replace(/^\/|\/$/g, '')}/index.html`
+
+// Карты переводов статей блога — генерируются в nuxt.config.ts при сборке
+const translationsFile = join(DATA_DIR, 'blog-translations.json')
+const translations = existsSync(translationsFile)
+  ? JSON.parse(readFileSync(translationsFile, 'utf8'))
+  : {}
+const RU_TO_EN = translations.ruToEn || {}
+const EN_TO_RU = translations.enToRu || {}
+
+// EN-адрес для базового (русского) адреса; null — если EN-версии нет
+// (юр. страницы, L2 Wiki, непереведённая статья).
+const enPathOf = (ruPath) => {
+  if (ruPath === '/') return '/en/'
+  if (isBlogPath(ruPath)) return ruBlogPathToEn(ruPath, RU_TO_EN)
+  return `/en${ruPath}`
+}
+// Базовый (русский) адрес для любого адреса; null — если русского оригинала нет
+// (EN-статья без translationKey).
+const ruPathOf = (urlPath) => {
+  if (urlPath === '/en/') return '/'
+  if (!urlPath.startsWith('/en/')) return urlPath
+  const stripped = urlPath.slice(3)
+  return isBlogPath(stripped) ? enBlogPathToRu(urlPath, EN_TO_RU) : stripped
+}
+// Состояние EN-двойника базового адреса: 'missing' | 'noindex' | 'index'
+const enTwinState = (ruPath) => {
+  const enPath = enPathOf(ruPath)
+  if (!enPath) return 'missing'
+  const file = pageFileOf(enPath)
+  if (!pages.includes(file)) return 'missing'
+  return robotsOf(read(file)).some((r) => r.includes('noindex')) ? 'noindex' : 'index'
+}
 const sameMap = (a, b) => {
   const ka = Object.keys(a).sort()
   const kb = Object.keys(b).sort()
@@ -158,9 +190,11 @@ for (const p of pages) {
 }
 
 // ── 5b. Язык страницы, canonical и взаимные hreflang (ru/en/x-default) ──────
-// EN-копии непереведённых разделов (блог, юр. страницы) должны быть закрыты
+// EN-копии непереведённых разделов (юр. страницы, L2 Wiki) должны быть закрыты
 // noindex, а индексируемые RU/EN-страницы — иметь согласованные язык,
 // canonical и hreflang. x-default по конвенции сайта указывает на EN-версию.
+// Блог двуязычный частично: EN-альтернатива ожидается только у страниц,
+// у которых EN-двойник существует и открыт для индексации.
 for (const p of pages) {
   if (isExempt(p) || isErrorPage(p)) continue
   const html = read(p)
@@ -190,15 +224,38 @@ for (const p of pages) {
   }
 
   const canonicalRuPath = ruPathOf(canonicalPath)
-  const expectedHreflang = isRuOnlyPath(canonicalRuPath)
+  if (!canonicalRuPath) {
+    // EN-статья без русского оригинала — самостоятельная страница
+    if (!/^\/en\/blog\/[^/]+\/$/.test(path)) {
+      fail(`EN-страница без русского оригинала: ${path}`)
+      continue
+    }
+    const self = `${SITE_ORIGIN}${path}`
+    const standalone = { en: self, 'x-default': self }
+    if (!sameMap(hreflangsOf(html), standalone)) {
+      fail(
+        `неверные hreflang у самостоятельной EN-статьи ${path}: ` +
+          `${JSON.stringify(hreflangsOf(html))} (ожидается ${JSON.stringify(standalone)})`,
+      )
+    }
+    continue
+  }
+
+  // В блоге EN-двойник может отсутствовать или быть закрыт noindex (тонкая EN-категория,
+  // непереведённый материал) — тогда RU-страница не должна рекламировать EN-альтернативу.
+  // Для остальных разделов EN-двойник обязателен.
+  const hasIndexableTwin =
+    !isRuOnlyPath(canonicalRuPath) &&
+    (!isBlogPath(canonicalRuPath) || enTwinState(canonicalRuPath) === 'index')
+  const expectedHreflang = hasIndexableTwin
     ? {
-        ru: `${SITE_ORIGIN}${canonicalRuPath}`,
-        'x-default': `${SITE_ORIGIN}${canonicalRuPath}`,
-      }
-    : {
         ru: `${SITE_ORIGIN}${canonicalRuPath}`,
         en: `${SITE_ORIGIN}${enPathOf(canonicalRuPath)}`,
         'x-default': `${SITE_ORIGIN}${enPathOf(canonicalRuPath)}`,
+      }
+    : {
+        ru: `${SITE_ORIGIN}${canonicalRuPath}`,
+        'x-default': `${SITE_ORIGIN}${canonicalRuPath}`,
       }
   const actualHreflang = hreflangsOf(html)
   if (!sameMap(actualHreflang, expectedHreflang)) {
@@ -287,13 +344,27 @@ if (!existsSync(sitemapPath)) {
       ]),
     )
     const ruPath = ruPathOf(path)
-    if (isRuOnlyPath(ruPath)) {
-      if (Object.keys(alternatives).length) {
-        fail(`у RU-only страницы в sitemap лишние hreflang-альтернативы: ${path}`)
+    if (!ruPath) {
+      // EN-статья без русского оригинала — только en + x-default на себя
+      const self = `${SITE_ORIGIN}${path}`
+      const standalone = { en: self, 'x-default': self }
+      if (!sameMap(alternatives, standalone)) {
+        fail(
+          `неверные hreflang-альтернативы в sitemap для самостоятельной EN-статьи ${path}: ` +
+            `${JSON.stringify(alternatives)} (ожидается ${JSON.stringify(standalone)})`,
+        )
       }
       continue
     }
     const enPath = enPathOf(ruPath)
+    // EN-версии нет либо (только в блоге) она закрыта noindex — тонкая EN-категория,
+    // страница сервера без переводов, непереведённый материал: в карте только RU-адрес
+    if (isRuOnlyPath(ruPath) || !enPath || (isBlogPath(ruPath) && enTwinState(ruPath) !== 'index')) {
+      if (Object.keys(alternatives).length) {
+        fail(`у страницы без индексируемой EN-версии в sitemap лишние hreflang-альтернативы: ${path}`)
+      }
+      continue
+    }
     const expected = {
       ru: `${SITE_ORIGIN}${ruPath}`,
       en: `${SITE_ORIGIN}${enPath}`,
