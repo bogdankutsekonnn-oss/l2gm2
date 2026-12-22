@@ -2,7 +2,7 @@
 title: 'How to Choose a Lineage 2 Server Rate — Guide for Newcomers and Veterans'
 description: 'Complete guide to choosing a Lineage 2 server rate. We break down x1, x5, x50, x100, x1200 and above — which rate fits your playstyle and available time.'
 category: 'Guides'
-image: '/images/blog/choose-rate.png'
+image: '/images/blog/choose-rate-v2.jpg'
 date: 2026-04-12
 slug: 'how-to-choose-lineage-2-server-rates'
 translationKey: 'kak-vybrat-rejt-servera'

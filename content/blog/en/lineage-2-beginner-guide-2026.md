@@ -2,7 +2,7 @@
 title: 'Lineage 2 in 2026: Where a Newcomer Should Start — Guide'
 description: 'How to start playing Lineage 2 in 2026: where to play, how to download the client, which chronicle, rate, and class to pick, and what to do in your first hours.'
 category: 'Guides'
-image: '/images/blog/beginner-guide.png'
+image: '/images/blog/beginner-guide-v2.jpg'
 date: 2026-04-22
 updated: 2026-10-21
 slug: 'lineage-2-beginner-guide-2026'

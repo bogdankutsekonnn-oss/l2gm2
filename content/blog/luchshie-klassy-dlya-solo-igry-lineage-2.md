@@ -2,7 +2,7 @@
 title: 'Лучшие классы для соло-игры в Lineage 2 — топ соло-классов 2026'
 description: 'Подробный разбор лучших классов для одиночной игры в Lineage 2: соло-фарм, соло-PvP, выживаемость и эффективность. Топ соло-классов для Interlude и High Five в 2026 году.'
 category: 'Гайды'
-image: '/images/blog/solo-classes.png'
+image: '/images/blog/solo-classes-v2.jpg'
 date: 2026-04-28
 slug: 'luchshie-klassy-dlya-solo-igry-lineage-2'
 faq:

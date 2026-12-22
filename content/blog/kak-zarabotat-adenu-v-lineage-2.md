@@ -2,7 +2,7 @@
 title: 'Как заработать адену в Lineage 2 — топ способов 2026'
 description: 'Подробный гайд по заработку адены в Lineage 2: фарм мобов, торговля, спойл, мануфактура, рейд-боссы, ивенты. Лучшие способы получения адены на Interlude и High Five в 2026 году.'
 category: 'Гайды'
-image: '/images/blog/adena-farm.png'
+image: '/images/blog/adena-farm-v2.jpg'
 date: 2026-04-28
 slug: 'kak-zarabotat-adenu-v-lineage-2'
 faq:

@@ -2,7 +2,7 @@
 title: 'How to Choose a Lineage 2 Server in 2026 — Complete Guide'
 description: 'A complete guide to choosing a Lineage 2 server in 2026: chronicle, rate, server type, vetting a project before you join, and matching it to your playstyle. A step-by-step algorithm for newcomers and veterans.'
 category: 'Guides'
-image: '/images/blog/choose-server.png'
+image: '/images/blog/choose-server-v2.jpg'
 date: 2026-05-17
 slug: 'how-to-choose-a-lineage-2-server-2026'
 translationKey: 'kak-vybrat-server-lineage-2-2026'

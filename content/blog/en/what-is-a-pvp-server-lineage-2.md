@@ -2,7 +2,7 @@
 title: 'What a PvP Server in Lineage 2 Is and Who It Suits'
 description: 'A detailed guide to Lineage 2 PvP servers: server types, combat mechanics, the best PvP classes, how they differ from PvE, and choosing well in 2026.'
 category: 'Guides'
-image: '/images/blog/pvp-server.png'
+image: '/images/blog/pvp-server-v2.jpg'
 date: 2026-04-10
 slug: 'what-is-a-pvp-server-lineage-2'
 translationKey: 'chto-takoe-pvp-server-lineage-2'

@@ -2,7 +2,7 @@
 title: 'Что такое low-rate сервер Lineage 2 и кому он подходит'
 description: 'Low-rate сервер Lineage 2 — медленная прокачка, живая экономика и настоящий хардкор. Объясняем, чем он отличается от других форматов и почему люди выбирают медленный прогресс.'
 category: 'Статьи'
-image: '/images/blog/low-rate-server.png'
+image: '/images/blog/low-rate-server-v2.jpg'
 date: 2026-05-03
 slug: 'chto-takoe-low-rate-server-lineage-2'
 faq:

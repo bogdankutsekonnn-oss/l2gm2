@@ -2,7 +2,7 @@
 title: 'Class Transfer Quests in Lineage 2: 1st, 2nd, and 3rd Profession — Guide'
 description: 'How to get your 1st, 2nd, and 3rd profession in Lineage 2: class transfer quests in Interlude and High Five, marks, the level 76 Saga quest, and buying professions for adena on private servers.'
 category: 'Guides'
-image: '/images/blog/profession-quests.png'
+image: '/images/blog/profession-quests-v2.jpg'
 date: 2026-07-05
 slug: 'lineage-2-class-transfer-quests'
 translationKey: 'kvesty-na-professii-lineage-2'

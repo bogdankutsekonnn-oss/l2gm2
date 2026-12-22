@@ -2,7 +2,7 @@
 title: 'Лучшие классы для групповой игры в Lineage 2 — топ пати-классов 2026'
 description: 'Разбор лучших классов для пати в Lineage 2: саппорты, танки, дамагеры, дебафферы. Как собрать идеальную группу на Interlude и High Five в 2026 году.'
 category: 'Гайды'
-image: '/images/blog/party-classes.png'
+image: '/images/blog/party-classes-v2.jpg'
 date: 2026-05-17
 slug: 'luchshie-klassy-dlya-gruppovoj-igry-lineage-2'
 faq:

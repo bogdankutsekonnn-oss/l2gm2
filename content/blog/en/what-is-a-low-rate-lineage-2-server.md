@@ -2,7 +2,7 @@
 title: 'What a Low-Rate Lineage 2 Server Is and Who It Suits'
 description: 'A low-rate Lineage 2 server is slow leveling, a living economy, and true hardcore. We explain how it differs from other formats and why players choose slow progress.'
 category: 'Articles'
-image: '/images/blog/low-rate-server.png'
+image: '/images/blog/low-rate-server-v2.jpg'
 date: 2026-05-03
 slug: 'what-is-a-low-rate-lineage-2-server'
 translationKey: 'chto-takoe-low-rate-server-lineage-2'

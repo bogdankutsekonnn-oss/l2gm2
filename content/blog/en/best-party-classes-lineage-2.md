@@ -2,7 +2,7 @@
 title: 'Best Party Classes in Lineage 2 — Top Group Play Classes 2026'
 description: 'A breakdown of the best party classes in Lineage 2: supports, tanks, damage dealers, and debuffers. How to assemble the perfect group on Interlude and High Five in 2026.'
 category: 'Guides'
-image: '/images/blog/party-classes.png'
+image: '/images/blog/party-classes-v2.jpg'
 date: 2026-05-17
 slug: 'best-party-classes-lineage-2'
 translationKey: 'luchshie-klassy-dlya-gruppovoj-igry-lineage-2'

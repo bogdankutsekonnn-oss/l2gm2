@@ -2,7 +2,7 @@
 title: 'Все классы и профессии Lineage 2 — полный гайд 2026'
 description: 'Полный гайд по всем классам и профессиям Lineage 2: расы, роли, древо классов. Как выбрать класс для Interlude и High Five в 2026 году.'
 category: 'Гайды'
-image: '/images/blog/all-classes-guide.png'
+image: '/images/blog/all-classes-guide-v2.jpg'
 date: 2026-05-15
 slug: 'vse-klassy-i-professii-lineage-2'
 faq:

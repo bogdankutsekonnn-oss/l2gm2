@@ -2,7 +2,7 @@
 title: 'Lineage 2 Chronicles: From Gracia to Master Class — the Story Continues'
 description: 'All Lineage 2 chronicles after Interlude — from Kamael and Gracia to GoD, Helios, Grand Crusade, Essence, and Master Class. Release dates, key features, and what to choose today.'
 category: 'Articles'
-image: '/images/blog/chronicles-history-2.png'
+image: '/images/blog/chronicles-history-2-v2.jpg'
 date: 2026-05-31
 slug: 'lineage-2-chronicles-from-gracia-to-essence'
 translationKey: 'hroniki-lineage-2-ot-gracia-do-essence'

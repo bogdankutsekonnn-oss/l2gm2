@@ -2,7 +2,7 @@
 title: 'How to Earn Adena in Lineage 2 — Top Methods for 2026'
 description: 'A detailed guide to earning adena in Lineage 2: mob farming, trading, spoiling, manufacturing, raid bosses, events. The best ways to get adena on Interlude and High Five in 2026.'
 category: 'Guides'
-image: '/images/blog/adena-farm.png'
+image: '/images/blog/adena-farm-v2.jpg'
 date: 2026-04-28
 slug: 'how-to-earn-adena-in-lineage-2'
 translationKey: 'kak-zarabotat-adenu-v-lineage-2'

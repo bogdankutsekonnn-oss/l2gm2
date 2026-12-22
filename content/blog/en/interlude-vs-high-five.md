@@ -2,7 +2,7 @@
 title: 'Interlude vs High Five: Which Lineage 2 Chronicle to Pick in 2026'
 description: 'Detailed comparison of Interlude and High Five in Lineage 2: class balance, PvP, PvE, gear, subclasses, sieges, and Territory Wars — to help you choose a chronicle.'
 category: 'Articles'
-image: '/images/blog/interlude-vs-hf.png'
+image: '/images/blog/interlude-vs-hf-v2.jpg'
 date: 2026-04-15
 slug: 'interlude-vs-high-five'
 translationKey: 'interlude-vs-high-five'

@@ -2,7 +2,7 @@
 title: 'Квесты на профессии в Л2 (Lineage 2): 1, 2 и 3 профа — гайд'
 description: 'Как получить 1, 2 и 3 профессию в Lineage 2: квесты на профу в Interlude и High Five, марки, Saga-квест на 76 уровне и покупка профы за адену на серверах.'
 category: 'Гайды'
-image: '/images/blog/profession-quests.png'
+image: '/images/blog/profession-quests-v2.jpg'
 date: 2026-07-05
 slug: 'kvesty-na-professii-lineage-2'
 faq:

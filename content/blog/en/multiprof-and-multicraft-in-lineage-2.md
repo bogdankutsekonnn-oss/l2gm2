@@ -2,7 +2,7 @@
 title: 'Multiprof and Multicraft in Lineage 2 — What They Are and Why You Need Them'
 description: 'What multiprof and multicraft are on Lineage 2 servers, how these systems work, who they suit, and which servers use them. A full breakdown for 2026.'
 category: 'Guides'
-image: '/images/blog/multiprof-multicraft.png'
+image: '/images/blog/multiprof-multicraft-v2.jpg'
 date: 2026-04-22
 slug: 'multiprof-and-multicraft-in-lineage-2'
 translationKey: 'multiprofa-i-multicraft-v-lineage-2'

@@ -2,7 +2,7 @@
 title: 'Lineage 2 (Линейдж 2) в 2026: с чего начать новичку — гайд'
 description: 'Как начать играть в Lineage 2 (Линейдж 2) в 2026 году: где играть, как скачать клиент, какую хронику, рейт и класс выбрать, что делать в первые часы.'
 category: 'Гайды'
-image: '/images/blog/beginner-guide.png'
+image: '/images/blog/beginner-guide-v2.jpg'
 date: 2026-04-22
 updated: 2026-10-21
 slug: 'gajd-dlya-novichka-lineage-2-2026'

@@ -2,7 +2,7 @@
 title: 'Мультипрофа и мультикрафт в Lineage 2 — что это и зачем нужно'
 description: 'Объясняем, что такое мультипрофа и мультикрафт на серверах Lineage 2, как эти системы работают, кому подходят и какие серверы их используют. Полный разбор на 2026 год.'
 category: 'Гайды'
-image: '/images/blog/multiprof-multicraft.png'
+image: '/images/blog/multiprof-multicraft-v2.jpg'
 date: 2026-04-22
 slug: 'multiprofa-i-multicraft-v-lineage-2'
 faq:

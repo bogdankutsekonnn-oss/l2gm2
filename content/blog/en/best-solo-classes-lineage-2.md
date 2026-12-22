@@ -2,7 +2,7 @@
 title: 'Best Solo Classes in Lineage 2 — Top Solo Classes 2026'
 description: 'A detailed breakdown of the best solo classes in Lineage 2: solo farming, solo PvP, survivability, and efficiency. Top solo classes for Interlude and High Five in 2026.'
 category: 'Guides'
-image: '/images/blog/solo-classes.png'
+image: '/images/blog/solo-classes-v2.jpg'
 date: 2026-04-28
 slug: 'best-solo-classes-lineage-2'
 translationKey: 'luchshie-klassy-dlya-solo-igry-lineage-2'

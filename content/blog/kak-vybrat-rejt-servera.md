@@ -2,7 +2,7 @@
 title: 'Как выбрать рейт сервера Lineage 2 — гайд для новичков и ветеранов'
 description: 'Полный гайд по выбору рейта сервера Lineage 2. Разбираем x1, x5, x50, x100, x1200 и выше — какой рейт подойдёт именно вам по стилю игры и времени.'
 category: 'Гайды'
-image: '/images/blog/choose-rate.png'
+image: '/images/blog/choose-rate-v2.jpg'
 date: 2026-04-12
 slug: 'kak-vybrat-rejt-servera'
 faq:

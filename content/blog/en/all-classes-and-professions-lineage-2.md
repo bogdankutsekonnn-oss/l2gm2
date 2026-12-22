@@ -2,7 +2,7 @@
 title: 'All Lineage 2 Classes and Professions — Complete Guide 2026'
 description: 'The complete guide to all Lineage 2 classes and professions: races, roles, and the class tree. How to pick a class for Interlude and High Five in 2026.'
 category: 'Guides'
-image: '/images/blog/all-classes-guide.png'
+image: '/images/blog/all-classes-guide-v2.jpg'
 date: 2026-05-15
 slug: 'all-classes-and-professions-lineage-2'
 translationKey: 'vse-klassy-i-professii-lineage-2'

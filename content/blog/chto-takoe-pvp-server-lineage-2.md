@@ -2,7 +2,7 @@
 title: 'Что такое PvP сервер Lineage 2 и кому он подходит'
 description: 'Подробный гайд по PvP-серверам Lineage 2: типы серверов, механики боёв, лучшие классы для PvP, отличия от PvE, советы по выбору в 2026 году.'
 category: 'Гайды'
-image: '/images/blog/pvp-server.png'
+image: '/images/blog/pvp-server-v2.jpg'
 date: 2026-04-10
 slug: 'chto-takoe-pvp-server-lineage-2'
 faq:

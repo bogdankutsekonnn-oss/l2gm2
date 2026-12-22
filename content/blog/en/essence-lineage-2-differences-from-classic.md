@@ -2,7 +2,7 @@
 title: 'Lineage 2 Essence — Complete Guide and Differences from the Classic Chronicles'
 description: 'What Lineage 2 Essence is, how it differs from Interlude and High Five, which classes to choose, how the economy works, and who the chronicle suits. Current for 2026.'
 category: 'Guides'
-image: '/images/blog/essense-guide.png'
+image: '/images/blog/essense-guide-v2.jpg'
 date: 2026-04-30
 slug: 'essence-lineage-2-differences-from-classic'
 translationKey: 'essence-lineage-2-otlichiya-ot-klassiki'
