@@ -1,5 +1,5 @@
 <template>
-  <div class="article-page page-wrapper">
+  <div class="blog-shell blog-shell--article">
     <Teleport to="body">
       <div
         class="reading-progress"
@@ -8,74 +8,90 @@
         aria-valuemin="0"
         aria-valuemax="100"
       >
-        <div class="reading-progress__bar" :style="{ width: `${readingProgress}%` }"></div>
+        <div
+          class="reading-progress__bar"
+          :style="{ width: `${readingProgress}%` }"
+        ></div>
       </div>
     </Teleport>
-    <Breadcrumbs />
 
     <article
       v-if="article"
-      class="article"
+      class="longread"
+      :class="{ 'longread--centered': !hasToc }"
       itemscope
       :itemtype="articleSchemaType"
     >
-      <div class="page-header">
-        <div class="article__meta-top">
-          <NuxtLink
-            v-if="categorySlug"
-            :to="`/blog/${categorySlug}/`"
-            class="article__category"
-            :class="`article__category--${getCategoryClass(article.category)}`"
-            itemprop="articleSection"
+      <!-- Верхняя строка метаданных -->
+      <div class="byline">
+        <NuxtLink to="/blog/" class="byline__back">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            {{ article.category }}
-          </NuxtLink>
-          <span
-            v-else
-            class="article__category"
-            :class="`article__category--${getCategoryClass(article.category)}`"
-            itemprop="articleSection"
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+          </svg>
+          Блог Lineage 2
+        </NuxtLink>
+
+        <NuxtLink
+          v-if="categorySlug"
+          :to="`/blog/${categorySlug}/`"
+          class="byline__cat"
+          itemprop="articleSection"
+        >
+          {{ article.category }}
+        </NuxtLink>
+        <span v-else class="byline__cat" itemprop="articleSection">
+          {{ article.category }}
+        </span>
+
+        <time :datetime="article.date" itemprop="datePublished">
+          {{ formatFullDate(article.date) }}
+        </time>
+
+        <time
+          v-if="article.updated && article.updated !== article.date"
+          :datetime="article.updated"
+        >
+          Обновлено {{ formatFullDate(article.updated) }}
+        </time>
+
+        <span
+          class="byline__reading"
+          :aria-label="`Время чтения ${readingTime} минут`"
+        >
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            {{ article.category }}
-          </span>
-          <time
-            class="article__date"
-            :datetime="article.date"
-            itemprop="datePublished"
-          >
-            {{ formatDate(article.date) }}
-          </time>
-          <time
-            v-if="article.updated && article.updated !== article.date"
-            class="article__updated"
-            :datetime="article.updated"
-          >
-            · обновлено {{ formatDate(article.updated) }}
-          </time>
-          <span class="article__reading-time" :aria-label="`Время чтения ${readingTime} минут`">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            {{ readingTime }} мин чтения
-          </span>
-        </div>
-        <h1 itemprop="headline">{{ article.title }}</h1>
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6h4" />
+          </svg>
+          {{ readingTime }} мин чтения
+        </span>
       </div>
 
-      <figure v-if="article.image" class="article__hero">
-        <NuxtImg
-          :src="article.image"
-          :alt="article.title"
-          width="1200"
-          loading="eager"
-          format="webp"
-          quality="85"
-          sizes="sm:100vw md:100vw lg:900px xl:1100px"
-          class="article__hero-img"
-        />
-      </figure>
+      <h1 class="longread__title" itemprop="headline">{{ article.title }}</h1>
 
+      <BlogMetrics :post-key="postKey" :full="true" />
+
+      <!-- Служебная микроразметка -->
       <meta itemprop="dateModified" :content="article.updated || article.date" />
       <meta itemprop="description" :content="article.description" />
       <meta itemprop="image" :content="fullImageUrl" />
@@ -84,12 +100,22 @@
       <meta itemprop="timeRequired" :content="`PT${readingTime}M`" />
       <link itemprop="mainEntityOfPage" :href="canonicalUrl" />
 
-      <div itemprop="author" itemscope itemtype="https://schema.org/Organization" style="display:none">
+      <div
+        itemprop="author"
+        itemscope
+        itemtype="https://schema.org/Organization"
+        style="display: none"
+      >
         <meta itemprop="name" content="L2GM" />
         <meta itemprop="url" content="https://l2gm.com" />
       </div>
 
-      <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization" style="display:none">
+      <div
+        itemprop="publisher"
+        itemscope
+        itemtype="https://schema.org/Organization"
+        style="display: none"
+      >
         <meta itemprop="name" content="L2GM" />
         <meta itemprop="url" content="https://l2gm.com" />
         <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
@@ -99,152 +125,303 @@
         </div>
       </div>
 
-      <nav
-        v-if="tableOfContents.length >= 2"
-        class="article-toc"
-        aria-labelledby="toc-title"
-      >
-        <div id="toc-title" class="article-toc__title">Содержание</div>
-        <ol class="article-toc__list">
-          <li v-for="item in tableOfContents" :key="item.id" class="article-toc__item">
-            <a :href="`#${item.id}`" class="article-toc__link">{{ item.text }}</a>
-          </li>
-        </ol>
-      </nav>
+      <!-- Двухколоночная сетка статьи с правым фиксированным TOC -->
+      <div class="reading-grid" :class="{ 'reading-grid--single': !hasToc }">
+        <figure v-if="article.image" class="hero-media">
+          <NuxtImg
+            :src="article.image"
+            :alt="article.title"
+            width="1200"
+            loading="eager"
+            fetchpriority="high"
+            format="webp"
+            quality="85"
+            sizes="sm:100vw md:100vw lg:800px"
+            class="basic-image"
+          />
+        </figure>
 
-      <div class="article__content" itemprop="articleBody">
-        <ContentRenderer :value="article" />
-      </div>
-
-      <div v-if="faqItems.length" class="article-faq-wrapper">
-        <FaqBlock :items="faqItems" />
-      </div>
-
-      <div class="article-share" aria-label="Поделиться статьёй">
-        <span class="article-share__label">Поделиться:</span>
-        <button
-          type="button"
-          class="article-share__btn article-share__btn--tg"
-          aria-label="Поделиться в Telegram"
-          @click="shareTelegram"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-          </svg>
-          Telegram
-        </button>
-        <button
-          type="button"
-          class="article-share__btn article-share__btn--vk"
-          aria-label="Поделиться во ВКонтакте"
-          @click="shareVk"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
-          </svg>
-          ВКонтакте
-        </button>
-        <button
-          type="button"
-          class="article-share__btn"
-          :aria-label="copied ? 'Ссылка скопирована' : 'Скопировать ссылку'"
-          @click="copyLink"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              v-if="!copied"
-              d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"
+        <!-- Правое липкое оглавление (TOC) -->
+        <details v-if="hasToc" class="contents" open>
+          <summary>
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
-            <path
-              v-else
-              d="M20 6L9 17l-5-5"
+            >
+              <path d="M3 5h.01" />
+              <path d="M3 12h.01" />
+              <path d="M3 19h.01" />
+              <path d="M8 5h13" />
+              <path d="M8 12h13" />
+              <path d="M8 19h13" />
+            </svg>
+            Содержание
+            <svg
+              aria-hidden="true"
+              class="summary-chevron"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
-          </svg>
-          {{ copied ? 'Скопировано' : 'Ссылка' }}
-        </button>
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <nav aria-label="Содержание статьи">
+            <a
+              v-for="item in fullTocItems"
+              :key="item.id"
+              :href="`#${item.id}`"
+              :aria-current="activeSectionId === item.id ? 'location' : undefined"
+              @click.prevent="scrollToSection(item.id)"
+            >
+              {{ item.text }}
+            </a>
+          </nav>
+        </details>
+
+        <!-- Тело статьи + FAQ + Поделиться + Навигация -->
+        <div class="story">
+          <div ref="storyBodyRef" class="story__body" itemprop="articleBody">
+            <ContentRenderer :value="article" />
+          </div>
+
+          <section
+            v-if="faqItems.length"
+            id="article-faq"
+            class="questions"
+            aria-labelledby="faq-heading"
+          >
+            <h2 id="faq-heading">Часто задаваемые вопросы</h2>
+            <details v-for="(item, index) in faqItems" :key="index">
+              <summary>
+                <span>{{ item.question }}</span>
+                <svg
+                  aria-hidden="true"
+                  class="summary-chevron"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <p>{{ item.answer }}</p>
+            </details>
+          </section>
+
+          <section class="share" aria-label="Поделиться статьёй">
+            <h2>Поделиться</h2>
+            <a
+              :href="telegramShareUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Поделиться в Telegram"
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+                <path d="M20.7 3.3 9.34 14.66" />
+              </svg>
+              Telegram
+            </a>
+            <a
+              :href="vkShareUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Поделиться во ВКонтакте"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12.7 18.5C5.2 18.5 1 13.4.8 5h3.8c.2 6.2 2.9 8.8 5.2 9.4V5h3.6v5.4c2.3-.2 4.7-2.6 5.5-5.4h3.6c-.7 3.4-3 5.7-4.6 6.7 1.7.8 4.2 2.8 5.3 6.8h-4c-.9-2.7-3-4.9-5.8-5.2v5.2z" />
+              </svg>
+              ВКонтакте
+            </a>
+            <button
+              type="button"
+              :aria-label="copied ? 'Ссылка скопирована' : 'Скопировать ссылку на статью'"
+              @click="copyLink"
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  v-if="!copied"
+                  d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13m-5 5-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11m3 4 6-6"
+                />
+                <path v-else d="M20 6 9 17l-5-5" />
+              </svg>
+              <span aria-live="polite">{{ copied ? 'Скопировано' : 'Ссылка' }}</span>
+            </button>
+          </section>
+
+          <nav
+            v-if="prevArticle || nextArticle"
+            class="neighbours"
+            aria-label="Навигация по статьям"
+          >
+            <NuxtLink
+              v-if="prevArticle"
+              :to="`/blog/${prevArticle.slug}/`"
+              class="neighbours__item"
+            >
+              <span>
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m12 19-7-7 7-7" />
+                  <path d="M19 12H5" />
+                </svg>
+                Предыдущая
+              </span>
+              <strong>{{ prevArticle.title }}</strong>
+            </NuxtLink>
+            <span v-else class="neighbours__spacer"></span>
+
+            <NuxtLink
+              v-if="nextArticle"
+              :to="`/blog/${nextArticle.slug}/`"
+              class="neighbours__item neighbours__item--next"
+            >
+              <span>
+                Следующая
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+              <strong>{{ nextArticle.title }}</strong>
+            </NuxtLink>
+          </nav>
+
+          <NuxtLink to="/blog/" class="more-all">
+            Все статьи блога
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </NuxtLink>
+        </div>
       </div>
 
-      <nav
-        v-if="prevArticle || nextArticle"
-        class="article-nav"
-        aria-label="Навигация по статьям"
+      <!-- Читайте также -->
+      <section
+        v-if="relatedArticles.length"
+        class="suggestions"
+        aria-labelledby="related-title"
       >
-        <NuxtLink
-          v-if="prevArticle"
-          :to="`/blog/${prevArticle.slug}/`"
-          class="article-nav__link article-nav__link--prev"
-        >
-          <span class="article-nav__dir">&larr; Предыдущая</span>
-          <span class="article-nav__title">{{ prevArticle.title }}</span>
-        </NuxtLink>
-        <span v-else class="article-nav__placeholder"></span>
-        <NuxtLink
-          v-if="nextArticle"
-          :to="`/blog/${nextArticle.slug}/`"
-          class="article-nav__link article-nav__link--next"
-        >
-          <span class="article-nav__dir">Следующая &rarr;</span>
-          <span class="article-nav__title">{{ nextArticle.title }}</span>
-        </NuxtLink>
-        <span v-else class="article-nav__placeholder"></span>
-      </nav>
-
-      <div class="article__footer">
-        <NuxtLink to="/blog/" class="btn-primary article__back">Все статьи блога</NuxtLink>
-      </div>
+        <h2 id="related-title">Читайте также</h2>
+        <div class="suggestions__tiles">
+          <BlogCard
+            v-for="item in relatedArticles"
+            :key="item.key"
+            :article="item"
+          />
+        </div>
+      </section>
     </article>
-
-    <section v-if="relatedArticles.length" class="related-block" aria-labelledby="related-title">
-      <h2 id="related-title" class="related-block__title">Читайте также</h2>
-      <div class="related-grid">
-        <BlogCard
-          v-for="item in relatedArticles"
-          :key="item.slug"
-          :article="item"
-        />
-      </div>
-    </section>
   </div>
 </template>
 
 <script setup>
+import { formatFullDate, normalizeBlogEntry } from '~/utils/blogHelpers.js'
+
 const props = defineProps({
   slug: { type: String, required: true },
 })
 
 const { getCategorySlug } = useBlogCategories()
+const { recordView, prefetchKeys } = useBlogMetrics()
 
 const { data: article } = await useAsyncData(`blog-${props.slug}`, () =>
-  queryCollection('blog')
-    .where('slug', '=', props.slug)
-    .first()
+  queryCollection('blog').where('slug', '=', props.slug).first()
 )
 
 if (!article.value) {
   throw createError({ statusCode: 404, message: 'Статья не найдена' })
 }
 
+const postKey = computed(() => `blog:${article.value.slug}`)
 const categorySlug = computed(() => getCategorySlug(article.value.category))
 
-// Все статьи для блока "Читайте также"
-const { data: allArticles } = await useAsyncData(
-  `blog-all-${props.slug}`,
-  () => queryCollection('blog').order('date', 'DESC').all()
+// Все статьи для навигации пред/след и блока «Читайте также»
+const { data: allArticles } = await useAsyncData(`blog-all-${props.slug}`, () =>
+  queryCollection('blog').order('date', 'DESC').all()
 )
 
 const relatedArticles = computed(() => {
   const list = (allArticles.value || []).filter((a) => a.slug !== props.slug)
   const sameCategory = list.filter((a) => a.category === article.value.category)
   const otherCategory = list.filter((a) => a.category !== article.value.category)
-  return [...sameCategory, ...otherCategory].slice(0, 3)
+  return [...sameCategory, ...otherCategory]
+    .slice(0, 3)
+    .map((a) => normalizeBlogEntry(a, 'blog'))
 })
 
 const currentIndex = computed(() =>
@@ -268,36 +445,13 @@ const fullImageUrl = computed(
   () => `https://l2gm.com${article.value.image || '/logo.svg'}`
 )
 
-const articleSchemaType = computed(() => {
-  if (article.value.category === 'Новости') return 'https://schema.org/NewsArticle'
-  return 'https://schema.org/BlogPosting'
-})
+const articleSchemaType = computed(() =>
+  article.value.category === 'Новости'
+    ? 'https://schema.org/NewsArticle'
+    : 'https://schema.org/BlogPosting'
+)
 
-const getCategoryClass = (category) => {
-  const map = {
-    'Новости': 'news',
-    'Статьи': 'articles',
-    'Гайды': 'guides',
-    'Обзоры': 'reviews',
-    'Лор': 'lore',
-  }
-  return map[category] || 'default'
-}
-
-const formatDate = (dateString) => {
-  const date = new Date(dateString)
-  const day = String(date.getDate()).padStart(2, '0')
-  const months = [
-    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-  ]
-  const month = months[date.getMonth()]
-  const year = date.getFullYear()
-  return `${day} ${month} ${year}`
-}
-
-// --- AST утилиты ---
-
+// --- AST утилиты для подсчёта слов и сборки оглавления ---
 function collectText(node, out = []) {
   if (node == null) return out
   if (typeof node === 'string' || typeof node === 'number') {
@@ -306,8 +460,7 @@ function collectText(node, out = []) {
   }
   if (Array.isArray(node)) {
     if (typeof node[0] === 'string') {
-      const children = node.slice(2)
-      for (const child of children) collectText(child, out)
+      for (const child of node.slice(2)) collectText(child, out)
     } else {
       for (const item of node) collectText(item, out)
     }
@@ -321,10 +474,12 @@ function collectText(node, out = []) {
 }
 
 const cyrMap = {
-  а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',
-  к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',
-  х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z',
+  и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+  с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh',
+  щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
 }
+
 function slugify(str) {
   return String(str)
     .toLowerCase()
@@ -337,25 +492,24 @@ function slugify(str) {
     .replace(/-+/g, '-')
 }
 
-function collectH2(node, out = []) {
+function collectHeadings(node, tag = 'h2', out = []) {
   if (!node) return out
   if (Array.isArray(node)) {
-    if (typeof node[0] === 'string' && node[0].toLowerCase() === 'h2') {
+    if (typeof node[0] === 'string' && node[0].toLowerCase() === tag) {
       const propsNode = (typeof node[1] === 'object' && node[1]) || {}
       const textParts = []
       for (const child of node.slice(2)) collectText(child, textParts)
       const text = textParts.join('').trim()
       if (text) {
-        const id = propsNode.id || slugify(text)
-        out.push({ id, text })
+        out.push({ id: propsNode.id || slugify(text), text })
       }
     }
-    for (const child of node) collectH2(child, out)
+    for (const child of node) collectHeadings(child, tag, out)
     return out
   }
   if (typeof node === 'object') {
-    if (node.value != null) collectH2(node.value, out)
-    if (node.children != null) collectH2(node.children, out)
+    if (node.value != null) collectHeadings(node.value, tag, out)
+    if (node.children != null) collectHeadings(node.children, tag, out)
   }
   return out
 }
@@ -363,66 +517,127 @@ function collectH2(node, out = []) {
 const articleText = computed(() => {
   const body = article.value?.body
   if (!body) return ''
-  const parts = []
-  collectText(body, parts)
-  return parts.join(' ')
+  return collectText(body, []).join(' ')
 })
 
-const wordCount = computed(() => {
-  return articleText.value
-    .split(/\s+/)
-    .filter((w) => w.length > 0)
-    .length
-})
+const wordCount = computed(() =>
+  articleText.value.split(/\s+/).filter((w) => w.length > 0).length
+)
 
 const readingTime = computed(() => Math.max(1, Math.ceil(wordCount.value / 200)))
 
-const tableOfContents = computed(() => {
+const faqItems = computed(() =>
+  (article.value.faq || []).map((item) => ({
+    question: item.q,
+    answer: item.a,
+  }))
+)
+
+// Если в статье нет H2, но есть H3 (как в паре новых материалов), подхватываем H3 в оглавление
+const rawTocItems = computed(() => {
   const body = article.value?.body
   if (!body) return []
-  return collectH2(body)
+  const h2 = collectHeadings(body, 'h2')
+  if (h2.length >= 2) return h2
+  const h3 = collectHeadings(body, 'h3')
+  return h2.length ? h2 : h3
 })
 
-// --- Прогресс-бар ---
+const syncedTocItems = ref([])
+const fullTocItems = computed(() => {
+  const base = syncedTocItems.value.length ? syncedTocItems.value : rawTocItems.value
+  if (faqItems.value.length && base.length > 0) {
+    return [...base, { id: 'article-faq', text: 'Часто задаваемые вопросы' }]
+  }
+  return base
+})
+
+const hasToc = computed(() => fullTocItems.value.length >= 2)
+
+// --- ScrollSpy для правого TOC и прогресс-бар чтения ---
+const storyBodyRef = ref(null)
+const activeSectionId = ref('')
 const readingProgress = ref(0)
 
-function updateReadingProgress() {
+function syncDomHeadingIds() {
+  if (!storyBodyRef.value) return
+  const h2Nodes = [...storyBodyRef.value.querySelectorAll('h2')]
+  const nodes = h2Nodes.length ? h2Nodes : [...storyBodyRef.value.querySelectorAll('h3')]
+  if (!nodes.length) return
+
+  const items = []
+  nodes.forEach((el, idx) => {
+    const text = (el.textContent || '').trim()
+    if (!text) return
+    if (!el.id) {
+      el.id = slugify(text) || `section-${idx + 1}`
+    }
+    items.push({ id: el.id, text })
+  })
+  if (items.length) {
+    syncedTocItems.value = items
+  }
+}
+
+function updateScrollState() {
   const doc = document.documentElement
   const scrollTop = doc.scrollTop || document.body.scrollTop
   const scrollHeight = doc.scrollHeight - doc.clientHeight
-  if (scrollHeight <= 0) {
-    readingProgress.value = 0
-    return
+  readingProgress.value =
+    scrollHeight <= 0 ? 0 : Math.max(0, Math.min(100, (scrollTop / scrollHeight) * 100))
+
+  if (!hasToc.value) return
+  let current = ''
+  for (const item of fullTocItems.value) {
+    const el = document.getElementById(item.id)
+    if (el && el.getBoundingClientRect().top <= 128) {
+      current = item.id
+    }
   }
-  const pct = (scrollTop / scrollHeight) * 100
-  readingProgress.value = Math.max(0, Math.min(100, pct))
+  activeSectionId.value = current || fullTocItems.value[0]?.id || ''
 }
 
-onMounted(() => {
-  updateReadingProgress()
-  window.addEventListener('scroll', updateReadingProgress, { passive: true })
-  window.addEventListener('resize', updateReadingProgress, { passive: true })
+function scrollToSection(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (import.meta.client) {
+    history.replaceState(null, '', `#${id}`)
+  }
+}
+
+onMounted(async () => {
+  await nextTick()
+  syncDomHeadingIds()
+  updateScrollState()
+  window.addEventListener('scroll', updateScrollState, { passive: true })
+  window.addEventListener('resize', updateScrollState, { passive: true })
+
+  // Фиксируем просмотр статьи и заранее грузим метрики для похожих карточек
+  recordView(postKey.value)
+  prefetchKeys(relatedArticles.value.map((a) => a.key))
 })
 
 onBeforeUnmount(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener('scroll', updateReadingProgress)
-    window.removeEventListener('resize', updateReadingProgress)
+  if (import.meta.client) {
+    window.removeEventListener('scroll', updateScrollState)
+    window.removeEventListener('resize', updateScrollState)
   }
 })
 
 // --- Шеринг ---
+const telegramShareUrl = computed(
+  () =>
+    `https://t.me/share/url?url=${encodeURIComponent(canonicalUrl.value)}&text=${encodeURIComponent(article.value.title)}`
+)
+
+const vkShareUrl = computed(
+  () =>
+    `https://vk.com/share.php?url=${encodeURIComponent(canonicalUrl.value)}&title=${encodeURIComponent(article.value.title)}&description=${encodeURIComponent(article.value.description)}`
+)
+
 const copied = ref(false)
-
-function shareTelegram() {
-  const url = `https://t.me/share/url?url=${encodeURIComponent(canonicalUrl.value)}&text=${encodeURIComponent(article.value.title)}`
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
-
-function shareVk() {
-  const url = `https://vk.com/share.php?url=${encodeURIComponent(canonicalUrl.value)}&title=${encodeURIComponent(article.value.title)}&description=${encodeURIComponent(article.value.description)}`
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
+let copyTimer = null
 
 async function copyLink() {
   try {
@@ -437,12 +652,16 @@ async function copyLink() {
       document.body.removeChild(ta)
     }
     copied.value = true
-    setTimeout(() => { copied.value = false }, 2000)
-  } catch (e) {
-    console.error('Copy failed', e)
+    clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copied.value = false
+    }, 2400)
+  } catch {
+    // Игнорируем ошибку буфера обмена
   }
 }
 
+// --- SEO и JSON-LD ---
 const { generateBreadcrumbJsonLd } = useSeo()
 
 const breadcrumbItems = computed(() => {
@@ -463,7 +682,9 @@ const breadcrumbItems = computed(() => {
   return items
 })
 
-const breadcrumbJsonLd = computed(() => generateBreadcrumbJsonLd(breadcrumbItems.value))
+const breadcrumbJsonLd = computed(() =>
+  generateBreadcrumbJsonLd(breadcrumbItems.value)
+)
 
 const schemaTypeName = computed(() =>
   article.value.category === 'Новости' ? 'NewsArticle' : 'BlogPosting'
@@ -483,7 +704,7 @@ const articleJsonLd = computed(() => ({
   timeRequired: `PT${readingTime.value}M`,
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '.article__content p'],
+    cssSelector: ['h1', '.story__body p'],
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
@@ -506,13 +727,6 @@ const articleJsonLd = computed(() => ({
     },
   },
 }))
-
-const faqItems = computed(() =>
-  (article.value.faq || []).map((item) => ({
-    question: item.q,
-    answer: item.a,
-  }))
-)
 
 const faqJsonLd = computed(() => {
   if (!faqItems.value.length) return null
@@ -595,7 +809,7 @@ useHead({
 
 .reading-progress__bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-main), #ff7a3d);
+  background: linear-gradient(90deg, #c82800, #ff7a3d);
   transition: width 0.08s linear;
   box-shadow: 0 0 8px rgba(254, 54, 0, 0.5);
   width: 0;
@@ -609,423 +823,571 @@ useHead({
 </style>
 
 <style scoped>
-.article-page {
-  padding: var(--spacing-lg);
-  min-height: 60vh;
+.blog-shell--article {
+  background: #0f1113;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
-.article-nav {
-  max-width: 800px;
-  margin: var(--spacing-xxl) auto 0;
-  padding: 0 var(--spacing-md);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-md);
-}
-
-.article-nav__link {
+.longread {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: var(--spacing-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  transition: all 0.2s;
+  gap: 24px;
   min-width: 0;
+  font-size: 18px;
+  line-height: 32px;
 }
 
-.article-nav__link:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.15);
+.longread--centered > :not(.suggestions) {
+  align-self: center;
+  width: 100%;
+  max-width: 744px;
 }
 
-.article-nav__link--next {
-  text-align: right;
-  align-items: flex-end;
-}
-
-.article-nav__dir {
-  font-size: var(--font-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--primary-main);
-  font-weight: var(--font-semibold);
-}
-
-.article-nav__title {
-  font-size: var(--font-sm);
-  color: var(--text-primary);
-  font-weight: var(--font-semibold);
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.article-nav__placeholder {
-  display: block;
-}
-
-.page-header {
-  margin: 4px 4px var(--spacing-lg);
-}
-
-.page-header h1 {
-  background: #1b1d1f;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  font-size: var(--font-h1);
-  font-weight: var(--font-bold);
-  color: var(--text-primary);
-  line-height: 1.2;
-  margin: 0;
-}
-
-.article__meta-top {
+.byline {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
-  padding: 0 4px;
-  margin-bottom: var(--spacing-sm);
+  gap: 16px;
   flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 24px;
+  color: #a5a7ad;
 }
 
-.article__category {
-  font-size: var(--font-xs);
-  font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: rgba(187, 187, 187, 0.5);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-a.article__category:hover {
-  color: var(--text-primary);
-}
-
-.article__date {
-  font-size: var(--font-sm);
-  color: var(--text-disabled);
-}
-
-.article__updated {
-  font-size: var(--font-sm);
-  color: var(--text-disabled);
-  font-style: italic;
-}
-
-.article__reading-time {
+.byline__back,
+.byline__cat,
+.byline__reading {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: var(--font-sm);
-  color: var(--text-disabled);
+  gap: 8px;
 }
 
-.article-toc {
-  max-width: 800px;
-  margin: 0 auto var(--spacing-xl);
-  padding: var(--spacing-md) var(--spacing-lg);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-sm);
+.byline__back,
+.byline__cat {
+  color: #f5f5f7;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.article-toc__title {
-  font-size: var(--font-xs);
-  font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-sm);
+.byline__back:hover,
+.byline__cat:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.article-toc__list {
-  list-style: none;
-  padding: 0;
+.longread__title {
+  max-width: 920px;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  text-wrap: balance;
+  color: #f5f5f7;
   margin: 0;
-  counter-reset: toc;
 }
 
-.article-toc__item {
-  counter-increment: toc;
-  padding: 4px 0;
+.reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 32px 40px;
+  align-items: start;
 }
 
-.article-toc__item::before {
-  content: counter(toc) '. ';
-  color: var(--text-disabled);
-  font-size: var(--font-sm);
+.reading-grid--single {
+  grid-template-columns: 100%;
 }
 
-.article-toc__link {
-  color: var(--text-primary);
+.hero-media {
+  margin: 0;
+  grid-column: 1;
+}
+
+.basic-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Правое липкое оглавление (TOC) */
+.contents {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: 104px;
+  max-height: calc(100vh - 128px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: #191b1e;
+  border-radius: 12px;
+  padding: 24px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.contents summary,
+.questions summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #f5f5f7;
+}
+
+.contents summary::-webkit-details-marker,
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-chevron {
+  margin-left: auto;
+  color: #a5a7ad;
+  flex: none;
+  transition: transform 0.18s ease;
+}
+
+details[open] > summary .summary-chevron {
+  transform: rotate(180deg);
+}
+
+.contents nav {
+  display: grid;
+  margin: 16px -8px -8px;
+}
+
+.contents nav a {
+  padding: 8px;
+  text-wrap: pretty;
+  border-radius: 8px;
+  color: #c5c6cb;
   text-decoration: none;
-  font-size: var(--font-base);
-  transition: color 0.2s;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.article-toc__link:hover {
-  color: var(--primary-main);
+.contents nav a:hover,
+.contents nav a:focus-visible,
+.contents nav a[aria-current] {
+  background: #26292c;
+  color: #fff;
+}
+
+.contents nav a[aria-current] {
+  font-weight: 600;
+}
+
+/* Тело статьи */
+.story {
+  min-width: 0;
+  grid-column: 1;
+}
+
+.story__body :deep(h2) {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin-top: 40px;
+  margin-bottom: 16px;
+  scroll-margin-top: 104px;
+}
+
+.story__body :deep(h2 a),
+.story__body :deep(h3 a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.story__body :deep(h3) {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  scroll-margin-top: 104px;
+}
+
+.story__body :deep(p) {
+  color: #d8d9de;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.story__body :deep(p:last-child),
+.story__body :deep(ul:last-child),
+.story__body :deep(ol:last-child) {
+  margin-bottom: 0;
+}
+
+.story__body :deep(strong) {
+  font-weight: 600;
+  color: #f5f5f7;
+}
+
+.story__body :deep(a) {
+  color: #fff;
   text-decoration: underline;
+  text-decoration-color: #91959c;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.16s ease;
 }
 
-.article__hero {
-  max-width: 1100px;
-  margin: var(--spacing-lg) auto var(--spacing-xl);
-  padding: 0 4px;
+.story__body :deep(a:hover) {
+  text-decoration-color: #fe3600;
 }
 
-.article__hero-img {
-  width: 100%;
-  height: auto;
-  max-height: 70vh;
-  object-fit: contain;
+.story__body :deep(p > em:only-child) {
   display: block;
-  margin: 0 auto;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a5a7ad;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-.article__content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-md);
-  color: var(--text-secondary);
-  line-height: 1.8;
-  font-size: var(--font-base);
+.story__body :deep(ul),
+.story__body :deep(ol) {
+  padding-left: 24px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 8px;
 }
 
-.article__content :deep(img:not(.image-slider__img)) {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: var(--spacing-lg) auto;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.article__content :deep(h2) {
-  font-size: var(--font-h2);
-  font-weight: var(--font-bold);
-  color: #fff;
-  margin-top: var(--spacing-xxl);
-  margin-bottom: var(--spacing-md);
-  line-height: 1.3;
-  scroll-margin-top: 100px;
-  text-decoration: none;
-  border: none;
-}
-
-.article__content :deep(h2 a),
-.article__content :deep(h2 a:hover) {
-  color: #fff;
-  text-decoration: none;
-  border: none;
-}
-
-.article__content :deep(h3) {
-  font-size: var(--font-xl);
-  font-weight: var(--font-semibold);
-  color: var(--text-primary);
-  margin-top: var(--spacing-xl);
-  margin-bottom: var(--spacing-sm);
-  line-height: 1.3;
-  scroll-margin-top: 100px;
-}
-
-.article__content :deep(p) {
-  margin-bottom: var(--spacing-md);
-}
-
-.article__content :deep(ul) {
+.story__body :deep(ul) {
   list-style: disc outside;
-  margin-bottom: var(--spacing-md);
-  padding-left: var(--spacing-xl);
 }
 
-.article__content :deep(ol) {
+.story__body :deep(ol) {
   list-style: decimal outside;
-  margin-bottom: var(--spacing-md);
-  padding-left: var(--spacing-xl);
 }
 
-.article__content :deep(li) {
-  margin-bottom: var(--spacing-xs);
-  color: var(--text-secondary);
+.story__body :deep(li) {
+  color: #d8d9de;
+  overflow-wrap: anywhere;
 }
 
-.article__content :deep(li)::marker {
-  color: var(--text-secondary);
+.story__body :deep(li::marker) {
+  color: #a5a7ad;
 }
 
-.article__content :deep(strong) {
-  color: var(--text-primary);
-  font-weight: var(--font-semibold);
+.story__body :deep(blockquote) {
+  border-left: 3px solid #c82800;
+  padding: 12px 16px;
+  margin: 24px 0;
+  background: #191b1e;
+  border-radius: 0 8px 8px 0;
+  color: #f5f5f7;
 }
 
-.article__content :deep(a) {
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.article__content :deep(a:hover) {
-  color: var(--primary-main);
-  text-decoration: underline;
-}
-
-.article__content :deep(blockquote) {
-  border-left: 3px solid var(--primary-main);
-  padding: var(--spacing-sm) var(--spacing-md);
-  margin: var(--spacing-md) 0;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.article__content :deep(code) {
+.story__body :deep(code) {
   background: rgba(255, 255, 255, 0.08);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.9em;
-  color: var(--text-primary);
+  color: #f5f5f7;
 }
 
-.article__content :deep(img) {
-  max-width: 100%;
+.story__body :deep(img:not(.image-slider__img):not(.yt-video__img)) {
+  display: block;
+  width: 100%;
   height: auto;
-  border-radius: var(--radius-sm);
-  margin: var(--spacing-lg) 0;
+  margin: 24px auto;
+  border-radius: 12px;
 }
 
-.article-share {
-  max-width: 800px;
-  margin: var(--spacing-xl) auto 0;
-  padding: var(--spacing-md);
+.story__body :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 15px;
+  line-height: 22px;
+  display: block;
+  overflow-x: auto;
+}
+
+.story__body :deep(th),
+.story__body :deep(td) {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.story__body :deep(th) {
+  color: #f5f5f7;
+  font-weight: 600;
+  background: #191b1e;
+}
+
+.story__body :deep(td) {
+  color: #d8d9de;
+}
+
+/* FAQ секция */
+.questions {
+  margin-top: 40px;
+  scroll-margin-top: 104px;
+}
+
+.questions h2 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin: 0 0 16px;
+}
+
+.questions details {
+  background: #191b1e;
+  border-radius: 12px;
+  transition: background-color 0.16s ease;
+}
+
+.questions details + details {
+  margin-top: 8px;
+}
+
+.questions summary {
+  padding: 16px 24px;
+  gap: 16px;
+  border-radius: inherit;
+}
+
+.questions details:has(summary:hover) {
+  background: #222529;
+}
+
+.questions p {
+  padding: 0 24px 24px;
+  margin: 0;
+  color: #d8d9de;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .questions details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.25s ease, content-visibility 0.25s ease allow-discrete;
+  }
+  .questions details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+/* Поделиться */
+.share {
+  margin-top: 40px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  gap: 8px;
 }
 
-.article-share__label {
-  font-size: var(--font-sm);
-  color: var(--text-secondary);
-  margin-right: var(--spacing-xs);
+.share h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin: 0 auto 0 0;
 }
 
-.article-share__btn {
+.share a,
+.share button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: none;
-  border-radius: var(--radius-full);
-  color: var(--text-primary);
-  font-size: var(--font-sm);
-  font-weight: var(--font-semibold);
+  gap: 8px;
+  padding: 8px 16px;
+  background: #191b1e;
+  color: #f5f5f7;
+  border: 0;
+  border-radius: 32px;
+  font: 600 14px/24px 'Onest', sans-serif;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
+  transition: background-color 0.18s ease;
 }
 
-.article-share__btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+.share a:hover,
+.share button:hover {
+  background: #26292c;
 }
 
-.article-share__btn--tg:hover {
-  background: rgba(42, 171, 238, 0.2);
-  color: #2aabee;
+/* Соседние статьи */
+.neighbours {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.article-share__btn--vk:hover {
-  background: rgba(0, 119, 255, 0.2);
-  color: #4a76a8;
-}
-
-.article__footer {
-  max-width: 800px;
-  margin: var(--spacing-xl) auto 0;
-  padding: var(--spacing-xl) var(--spacing-md) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+.neighbours__item {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #191b1e;
+  padding: 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #f5f5f7;
+  transition: background-color 0.18s ease;
+}
+
+.neighbours__item:hover {
+  background: #26292c;
+}
+
+.neighbours__item span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/20px 'Onest', sans-serif;
+  color: #a5a7ad;
+}
+
+.neighbours__item strong {
+  font: 600 16px/24px 'Onest', sans-serif;
+  color: #f5f5f7;
+}
+
+.neighbours__item--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.more-all {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f5f7;
+  font: 600 14px/24px 'Onest', sans-serif;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
 }
 
-.article__back {
-  min-width: 220px;
+.more-all:hover {
+  background: #26292c;
 }
 
-.article-faq-wrapper {
-  max-width: 800px;
-  margin: var(--spacing-xxl) auto 0;
-  padding: 0 4px;
+/* Читайте также */
+.suggestions {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 32px;
+  margin-top: 16px;
 }
 
-.article-faq-wrapper :deep(.faq-block) {
-  background: transparent;
-  padding: 0;
-  margin-top: 0;
+.suggestions h2 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin: 0 0 24px;
 }
 
-.related-block {
-  margin-top: var(--spacing-xxl);
-  padding: 4px;
-}
-
-.related-block__title {
-  font-size: var(--font-h2);
-  font-weight: var(--font-bold);
-  color: var(--text-primary);
-  margin: 0 0 var(--spacing-lg);
-}
-
-.related-grid {
+.suggestions__tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-sm);
+  gap: 24px;
+  align-items: stretch;
 }
 
-@media (max-width: 1024px) {
-  .related-grid {
+@media (max-width: 1100px) {
+  .reading-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    column-gap: 24px;
+  }
+  .contents,
+  .neighbours__item {
+    padding: 16px;
+  }
+  .share h2 {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 940px) {
+  .blog-shell--article {
+    padding: 16px;
+    border-radius: 0;
+  }
+  .longread {
+    max-width: 744px;
+    margin: auto;
+  }
+  .longread__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .reading-grid {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .contents {
+    grid-column: auto;
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .contents nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .story__body :deep(h2) {
+    scroll-margin-top: 80px;
   }
 }
 
-@media (max-width: 640px) {
-  .related-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 680px) {
+  .longread {
+    gap: 16px;
+    font-size: 17px;
+    line-height: 28px;
   }
-
-  .article-page {
-    padding: var(--spacing-md) var(--spacing-sm);
+  .longread__title {
+    font-size: 28px;
+    line-height: 32px;
+    text-wrap: pretty;
   }
-
-  .page-header h1 {
+  .byline {
+    font-size: 13px;
+    line-height: 20px;
+    gap: 8px 16px;
+  }
+  .contents nav,
+  .neighbours,
+  .suggestions__tiles {
+    grid-template-columns: 100%;
+  }
+  .suggestions__tiles {
+    gap: 32px;
+  }
+  .story__body :deep(h2),
+  .questions h2,
+  .suggestions h2 {
     font-size: 22px;
-    padding: 12px;
+    line-height: 28px;
   }
-
-  .article__content {
-    padding: 0 var(--spacing-xs);
+  .questions summary {
+    font-size: 16px;
+    padding: 16px;
   }
-
-  .article-toc {
-    padding: var(--spacing-sm) var(--spacing-md);
+  .questions p {
+    padding: 0 16px 16px;
   }
-
-  .article-nav {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .article-nav__link--next {
+  .neighbours__item--next {
     text-align: left;
     align-items: flex-start;
   }

@@ -38,7 +38,6 @@
           </NuxtLink>
           <span v-else class="breadcrumbs-current" itemprop="name">
             <LazyBreadcrumbsBlogTitle v-if="crumb.blogSlug" :slug="crumb.blogSlug" />
-            <LazyBreadcrumbsNewsTitle v-else-if="crumb.newsSlug" :slug="crumb.newsSlug" />
             <template v-else>{{ crumb.title }}</template>
           </span>
         </template>
@@ -53,6 +52,7 @@ const route = useRoute()
 const { getChronicles, getRates } = useFilters()
 const { getTagData } = useSeoTag()
 const { getCategoryBySlug, isCategorySlug } = useBlogCategories()
+const { getServerBySlug } = useBlogServers()
 
 // Форматирование даты для хлебных крошек
 const formatDateForBreadcrumb = (dateString) => {
@@ -94,7 +94,6 @@ const staticPages = {
   '/faq/': 'Частые вопросы',
   '/thanks/': 'Спасибо',
   '/blog/': 'Блог',
-  '/news/': 'Новости серверов',
   '/terms/': 'Пользовательское соглашение',
   '/privacy/': 'Политика конфиденциальности',
   '/cookies/': 'Файлы cookie',
@@ -118,22 +117,6 @@ const crumbs = computed(() => {
     { path: '/', title: 'Сервера Lineage\u00a02', isHome: true },
   ]
 
-  const isNewsSection = normalizedPath.startsWith('/news/')
-
-  if (isNewsSection) {
-    result.push({ path: '/news/', title: 'Новости серверов' })
-
-    if (normalizedPath !== '/news/') {
-      const slug = normalizedPath.replace(/^\/news\//, '').replace(/\/$/, '')
-      result.push({
-        path: normalizedPath,
-        title: '',
-        newsSlug: slug,
-      })
-    }
-    return result
-  }
-
   const isBlogSection = normalizedPath.startsWith('/blog/')
 
   // Секция блога:
@@ -144,6 +127,21 @@ const crumbs = computed(() => {
     result.push({ path: '/blog/', title: 'Блог' })
 
     if (normalizedPath !== '/blog/') {
+      if (normalizedPath === '/blog/wiki/') {
+        result.push({ path: '/blog/wiki/', title: 'L2 Wiki' })
+        return result
+      }
+
+      const serverMatch = normalizedPath.match(/^\/blog\/server\/([^/]+)\/$/)
+      if (serverMatch) {
+        const srv = getServerBySlug(serverMatch[1])
+        result.push({
+          path: normalizedPath,
+          title: srv ? srv.name : serverMatch[1],
+        })
+        return result
+      }
+
       const slug = normalizedPath.replace(/^\/blog\//, '').replace(/\/$/, '')
 
       if (isCategorySlug(slug)) {

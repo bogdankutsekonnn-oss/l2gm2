@@ -12,10 +12,6 @@ const blogArticleRoutes = readdirSync(resolve(__dirname, 'content/blog'))
   .filter((f) => f.endsWith('.md'))
   .map((f) => `/blog/${f.replace(/\.md$/, '')}/`)
 
-const newsArticleRoutes = readdirSync(resolve(__dirname, 'content/news'))
-  .filter((f) => f.endsWith('.md'))
-  .map((f) => `/news/${f.replace(/\.md$/, '')}/`)
-
 // Лёгкий индекс статей блога (title/slug/category/date) для блоков перелинковки
 // на лендингах хроник (RelatedArticles.vue). Генерируем при каждой сборке из
 // frontmatter, чтобы не тянуть queryCollection/sqlite-worker на нелендинговые
@@ -55,9 +51,14 @@ const chronicleRateRoutes = chronicleSlugs.flatMap((c: string) =>
   rateSlugs.map((r: string) => `/chronicle/${c}/rate/${r}/`),
 )
 
-// Категории блога (статичный список — соответствует composables/useBlogCategories.js)
-const blogCategoryRoutes = ['novosti', 'gajdy', 'obzory', 'stati'].map(
+// Категории и подборки блога (соответствует composables/useBlogCategories.js)
+const blogCategoryRoutes = ['novosti', 'gajdy', 'obzory', 'stati', 'freshi', 'klassy'].map(
   (slug) => `/blog/${slug}/`,
+)
+
+// Группы материалов по серверам (соответствует composables/useBlogServers.js)
+const blogServerRoutes = ['official', 'lu4', 'boh', 'scryde', 'reborn', 'elmorelab'].map(
+  (slug) => `/blog/server/${slug}/`,
 )
 
 export default defineNuxtConfig({
@@ -98,7 +99,8 @@ export default defineNuxtConfig({
     // /rating/ — заготовка раздела рейтинга в noindex до его запуска
     // trailing slash в URL берётся из site.trailingSlash: true
     // /consent/ — служебный текст согласия для форм, в noindex
-    exclude: ['/chronicle/*/rate/**', '/rating/', '/consent/'],
+    // /blog/wiki/ — временная заглушка L2 Wiki до запуска полноценного раздела
+    exclude: ['/chronicle/*/rate/**', '/rating/', '/consent/', '/blog/wiki/'],
     defaults: {
       changefreq: 'weekly',
       priority: 0.7,
@@ -252,13 +254,12 @@ export default defineNuxtConfig({
         '/rating/',
         '/sitemap.xml',
         '/robots.txt',
-        '/news/',
-        '/news/rss.xml',
-        ...newsArticleRoutes,
         '/blog/',
         '/blog/rss.xml',
+        '/blog/wiki/',
         ...blogArticleRoutes,
         ...blogCategoryRoutes,
+        ...blogServerRoutes,
         '/placement/',
         '/about/',
         '/add-server/',

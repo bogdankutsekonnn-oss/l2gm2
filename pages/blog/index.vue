@@ -1,42 +1,498 @@
 <template>
-  <div class="blog-page page-wrapper">
-    <Breadcrumbs />
-    <div class="page-header">
-      <h1>Блог Lineage 2 — новости, гайды и обзоры серверов</h1>
-    </div>
+  <div class="blog-shell">
+    <BlogHeaderNav
+      heading="Блог Lineage 2"
+      :is-h1="true"
+      :active-tab="isSearching ? '' : 'home'"
+      :live-search="true"
+      v-model:search="searchQuery"
+    />
 
-    <BlogCategoryNav />
+    <!-- Живой поиск по всем материалам -->
+    <section v-if="isSearching" class="blog-results">
+      <div class="section-heading">
+        <h2 aria-live="polite">Найдено материалов: {{ searchResults.length }}</h2>
+        <button type="button" class="section-heading__link" @click="clearSearch">
+          На главную блога
+        </button>
+      </div>
 
-    <div class="blog-grid">
-      <BlogCard
-        v-for="article in articles"
-        :key="article.slug"
-        :article="article"
+      <div v-if="searchResults.length" class="blog-catalog">
+        <BlogCard
+          v-for="item in searchResults"
+          :key="item.key"
+          :article="item"
+        />
+      </div>
+
+      <p v-else class="blog-empty">
+        Попробуйте другое название сервера или хроник
+      </p>
+    </section>
+
+    <!-- Редакционная витрина блога -->
+    <div v-else class="blog-front">
+      <div class="blog-opening">
+        <BlogCard
+          v-if="heroArticle"
+          :article="heroArticle"
+          variant="hero"
+        />
+
+        <div class="blog-journal">
+          <div class="blog-stack">
+            <div class="blog-lead">
+              <!-- Панель «Новости» со списком и кнопкой Показать ещё -->
+              <section ref="newsPanelRef" class="panel-news">
+                <h2>
+                  <NuxtLink to="/blog/novosti/" class="panel-news__title-link">
+                    <span class="news-bolt" aria-hidden="true"></span>
+                    <span>Новости</span>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                  </NuxtLink>
+                </h2>
+
+                <div class="briefs-list">
+                  <NuxtLink
+                    v-for="item in visibleNewsBriefs"
+                    :key="item.key"
+                    :to="item.url"
+                    class="brief-item"
+                  >
+                    <span>{{ item.title }}</span>
+                    <span class="brief-item__meta">
+                      <time v-if="item.date" :datetime="item.date">
+                        {{ formatShortDate(item.date) }}
+                      </time>
+                      <span
+                        class="brief-item__views"
+                        role="img"
+                        :aria-label="`Просмотры: ${formatViews(item.key)}`"
+                      >
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                        <span>{{ formatViews(item.key) }}</span>
+                      </span>
+                    </span>
+                  </NuxtLink>
+                </div>
+
+                <button
+                  v-if="newsBriefsAll.length > 5"
+                  type="button"
+                  class="show-more-news"
+                  :class="{ 'is-expanded': allNewsShown }"
+                  @click="toggleNewsCount"
+                >
+                  <span>{{ allNewsShown ? 'Свернуть' : 'Показать ещё' }}</span>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+                </button>
+              </section>
+
+              <!-- Две свежие карточки новостей -->
+              <div v-if="promoNews.length" class="blog-duo">
+                <BlogCard
+                  v-for="item in promoNews"
+                  :key="item.key"
+                  :article="item"
+                />
+              </div>
+            </div>
+
+            <!-- Гайды по старту -->
+            <section v-if="startGuides.length" class="blog-section">
+              <div class="section-heading">
+                <h2>Гайды по старту</h2>
+                <NuxtLink to="/blog/gajdy/" class="section-heading__link">
+                  Все гайды
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                </NuxtLink>
+              </div>
+
+              <div class="blog-duo">
+                <BlogCard
+                  v-for="item in startGuides"
+                  :key="item.key"
+                  :article="item"
+                />
+              </div>
+
+              <div class="blog-manuals">
+                <h3>Руководства Фогейма</h3>
+                <a
+                  href="https://ru.4game.ru/tutorial/lineage2/"
+                  target="_blank"
+                  rel="noopener nofollow"
+                >
+                  Lineage 2
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                </a>
+                <a
+                  href="https://ru.4game.ru/tutorial/lineage2essence/"
+                  target="_blank"
+                  rel="noopener nofollow"
+                >
+                  Lineage 2 Essence
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                </a>
+              </div>
+            </section>
+
+            <!-- Классы и профессии -->
+            <section v-if="classGuides.length" class="blog-section">
+              <div class="section-heading">
+                <h2>Классы и профессии</h2>
+                <NuxtLink to="/blog/klassy/" class="section-heading__link">
+                  Все материалы
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                </NuxtLink>
+              </div>
+              <div class="blog-listing">
+                <BlogCard
+                  v-for="item in classGuides"
+                  :key="item.key"
+                  :article="item"
+                  variant="compact"
+                />
+              </div>
+            </section>
+
+            <!-- Обзоры серверов -->
+            <section v-if="reviewCards.length" class="blog-section">
+              <div class="section-heading">
+                <h2>Обзоры серверов</h2>
+                <NuxtLink to="/blog/obzory/" class="section-heading__link">
+                  Все обзоры
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                </NuxtLink>
+              </div>
+              <div class="blog-duo">
+                <BlogCard
+                  v-for="item in reviewCards"
+                  :key="item.key"
+                  :article="item"
+                />
+              </div>
+            </section>
+          </div>
+
+          <!-- Правый липкий сайдбар -->
+          <BlogSidebar
+            mode="home"
+            :articles-list="sidebarArticles"
+            :beginner-list="sidebarBeginners"
+            :archive-list="sidebarArchive"
+          />
+        </div>
+      </div>
+
+      <!-- Полноширинные тематические секции внизу -->
+      <div class="blog-continuation">
+        <section v-if="onStartCards.length" class="blog-spread">
+          <div class="section-heading">
+            <h2>На старте сервера</h2>
+          </div>
+          <div class="blog-tiles">
+            <BlogCard
+              v-for="item in onStartCards"
+              :key="item.key"
+              :article="item"
+            />
+          </div>
+        </section>
+
+        <section v-if="chooseServerMain" class="blog-spread">
+          <div class="section-heading">
+            <h2>Как выбрать сервер</h2>
+          </div>
+          <div class="blog-duo blog-split">
+            <BlogCard :article="chooseServerMain" class="blog-split__lead" />
+            <div class="blog-listing">
+              <BlogCard
+                v-for="item in chooseServerSide"
+                :key="item.key"
+                :article="item"
+                variant="split-compact"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section v-if="worldsCards.length" class="blog-spread">
+          <div class="section-heading">
+            <h2>Миры Lineage 2</h2>
+          </div>
+          <div class="blog-tiles">
+            <BlogCard
+              v-for="item in worldsCards"
+              :key="item.key"
+              :article="item"
+            />
+          </div>
+        </section>
+
+        <section v-if="serverLifeMain" class="blog-spread">
+          <div class="section-heading">
+            <h2>Жизнь серверов</h2>
+          </div>
+          <div class="blog-duo blog-split">
+            <BlogCard :article="serverLifeMain" class="blog-split__lead" />
+            <div class="blog-listing">
+              <BlogCard
+                v-for="item in serverLifeSide"
+                :key="item.key"
+                :article="item"
+                variant="split-compact"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section v-if="calendarCards.length" class="blog-spread">
+          <div class="section-heading">
+            <h2>Календарь открытий</h2>
+          </div>
+          <div class="blog-tiles">
+            <BlogCard
+              v-for="item in calendarCards"
+              :key="item.key"
+              :article="item"
+            />
+          </div>
+        </section>
+      </div>
+
+      <SeoSection
+        :title="seoTitle"
+        :text="seoText"
+        :links="seoLinks"
+        :combo-links="seoComboLinks"
+        combo-links-title="Популярные разделы"
       />
     </div>
-
-    <div v-if="!articles?.length" class="blog-empty">
-      Статьи скоро появятся
-    </div>
-
-    <SeoSection
-      :title="seoTitle"
-      :text="seoText"
-      :links="seoLinks"
-      :combo-links="seoComboLinks"
-      combo-links-title="Популярные разделы"
-    />
   </div>
 </template>
 
 <script setup>
-const { data: articles } = await useAsyncData('blog-articles', () =>
-  queryCollection('blog')
-    .order('date', 'DESC')
-    .all()
+import {
+  mergeAndSortEntries,
+  formatShortDate,
+  normalizeSearchText,
+} from '~/utils/blogHelpers.js'
+
+const route = useRoute()
+const router = useRouter()
+
+const { data: rawData } = await useAsyncData('blog-home-combined', async () => {
+  const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
+  return { blogDocs: blogDocs || [] }
+})
+
+const allEntries = computed(() =>
+  mergeAndSortEntries(rawData.value?.blogDocs, [])
 )
 
-// SEO-блок
+const bySlug = computed(() => {
+  const map = new Map()
+  for (const item of allEntries.value) {
+    if (!map.has(item.slug)) map.set(item.slug, item)
+  }
+  return map
+})
+
+const pickBySlugs = (slugs) =>
+  slugs.map((s) => bySlug.value.get(s)).filter(Boolean)
+
+// Главный материал (Hero) — приоритетно флагманский анонс или самая свежая новость
+const allNews = computed(() =>
+  allEntries.value.filter((a) => a.category === 'Новости')
+)
+
+const heroArticle = computed(() => {
+  return (
+    bySlug.value.get('lineage-2-lite-v-rossii') ||
+    allNews.value[0] ||
+    allEntries.value[0] ||
+    null
+  )
+})
+
+// Список новостей в панели «Новости» (без дублирования Hero)
+const newsBriefsAll = computed(() =>
+  allNews.value.filter((a) => a.slug !== heroArticle.value?.slug)
+)
+
+const shownNewsCount = ref(5)
+const visibleNewsBriefs = computed(() =>
+  newsBriefsAll.value.slice(0, shownNewsCount.value)
+)
+const allNewsShown = computed(
+  () => shownNewsCount.value >= newsBriefsAll.value.length
+)
+const newsPanelRef = ref(null)
+
+const toggleNewsCount = () => {
+  if (allNewsShown.value) {
+    shownNewsCount.value = 5
+    newsPanelRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  } else {
+    shownNewsCount.value = Math.min(
+      newsBriefsAll.value.length,
+      shownNewsCount.value + 5
+    )
+  }
+}
+
+// Две свежие промо-карточки новостей под панелью
+const promoNews = computed(() => {
+  const picked = pickBySlugs([
+    'scryde-x-probuzhdenie-obt-start',
+    'l2reborn-legacy-rozhdestvenskiy-ivent',
+  ])
+  if (picked.length === 2) return picked
+  return newsBriefsAll.value.slice(0, 2)
+})
+
+// Гайды по старту (реальные статьи вместо заглушек макета)
+const startGuides = computed(() =>
+  pickBySlugs([
+    'gajd-dlya-novichka-lineage-2-2026',
+    'lu4-talanty-ochki-sab-klassy',
+  ])
+)
+
+// Классы и профессии (4 компактные карточки)
+const classGuides = computed(() =>
+  pickBySlugs([
+    'kvesty-na-professii-lineage-2',
+    'luchshie-klassy-dlya-gruppovoj-igry-lineage-2',
+    'luchshie-klassy-dlya-solo-igry-lineage-2',
+    'luchshie-klassy-interlude-dlya-pvp',
+  ])
+)
+
+// Обзоры серверов
+const reviewCards = computed(() =>
+  pickBySlugs([
+    'masterwork-lineage-2-obzor',
+    'skrayd-scryde-lineage-2-obzor',
+  ])
+)
+
+// Списки правого сайдбара
+const sidebarArticles = computed(() =>
+  pickBySlugs([
+    'interlude-vs-high-five',
+    'chto-takoe-low-rate-server-lineage-2',
+    'hroniki-lineage-2-ot-gracia-do-essence',
+    'top-5-bagov-v-lineage-2',
+  ])
+)
+
+const sidebarBeginners = computed(() =>
+  pickBySlugs([
+    'gajd-dlya-novichka-lineage-2-2026',
+    'vse-klassy-i-professii-lineage-2',
+    'multiprofa-i-multicraft-v-lineage-2',
+    'top-serverov-lineage-2-2026',
+  ])
+)
+
+const sidebarArchive = computed(() =>
+  pickBySlugs([
+    'elmorelab-prodan-gukachu',
+    'l2reborn-legacy-server-ot-c1-do-high-five',
+    'elmorelab-startuet-erica-x3-interlude',
+    'lineage-2-basic-anons-server-gludin',
+  ])
+)
+
+// Полноширинные секции внизу
+const onStartCards = computed(() =>
+  pickBySlugs([
+    'gajd-na-start-boh-pts-x7',
+    'lu4-kak-zarabotat-pervuyu-adenu',
+    'kak-zarabotat-adenu-v-lineage-2',
+  ])
+)
+
+const chooseServerMain = computed(() =>
+  bySlug.value.get('kak-vybrat-server-lineage-2-2026')
+)
+const chooseServerSide = computed(() =>
+  pickBySlugs([
+    'kak-vybrat-rejt-servera',
+    'chto-takoe-pvp-server-lineage-2',
+    'chto-takoe-low-rate-server-lineage-2',
+  ])
+)
+
+const worldsCards = computed(() =>
+  pickBySlugs([
+    'essence-lineage-2-otlichiya-ot-klassiki',
+    'high-five-lineage-2-polnyj-gajd',
+    'hroniki-lineage-2-istoriya-c1-c4-interlude',
+  ])
+)
+
+const serverLifeMain = computed(() =>
+  bySlug.value.get('lu4-masterwork-bolshoe-obnovlenie-alpha-1')
+)
+const serverLifeSide = computed(() =>
+  pickBySlugs([
+    'rybalka-na-boh-pts-x7',
+    'pochemu-umer-scryde-x-razbor-essence',
+    'l2reborn-legacy-server-ot-c1-do-high-five',
+  ])
+)
+
+const calendarCards = computed(() =>
+  pickBySlugs([
+    'novye-servera-lineage-2-iyul-2026',
+    'novye-servera-lineage-2-maj-2026',
+    'novye-servera-lineage-2-aprel-2026',
+  ])
+)
+
+// Живой поиск по статьям (поддерживает ?q=... в URL)
+const searchQuery = ref(typeof route.query.q === 'string' ? route.query.q : '')
+const isSearching = computed(() => searchQuery.value.trim().length > 0)
+
+watch(
+  () => route.query.q,
+  (val) => {
+    const str = typeof val === 'string' ? val : ''
+    if (str !== searchQuery.value) searchQuery.value = str
+  }
+)
+
+const searchResults = computed(() => {
+  const q = normalizeSearchText(searchQuery.value)
+  if (!q) return []
+  const terms = q.split(' ').filter(Boolean)
+  return allEntries.value.filter((item) => {
+    const haystack = normalizeSearchText(
+      `${item.title} ${item.description} ${item.category} ${item.slug}`
+    )
+    return terms.every((t) => haystack.includes(t))
+  })
+})
+
+const clearSearch = () => {
+  searchQuery.value = ''
+  if (route.query.q) {
+    router.replace({ path: '/blog/' })
+  }
+}
+
+// Просмотры для строк новостей
+const { getStats, prefetchKeys } = useBlogMetrics()
+const formatViews = (key) => (getStats(key).views || 0).toLocaleString('ru-RU')
+
+onMounted(() => {
+  prefetchKeys(allEntries.value.map((a) => a.key))
+})
+
+// SEO-блок и микроразметка
 const seoTitle = 'О блоге L2GM — всё о серверах Lineage 2'
 const seoText = `Блог L2GM — это центр полезной информации для всех, кто играет в Lineage 2. Здесь собраны актуальные новости о выходе новых серверов, подробные гайды по прокачке персонажей, обзоры популярных проектов и статьи о лоре вселенной Л2. Мы следим за анонсами на всех популярных хрониках — Interlude, High Five, Essence, Classic — и помогаем игрокам не пропустить интересные старты.
 
@@ -75,8 +531,8 @@ const itemListJsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Blog',
   '@id': 'https://l2gm.com/blog/#blog',
-  name: 'Блог L2GM',
-  description: 'Новости, гайды и обзоры серверов Lineage 2',
+  name: 'Блог Lineage 2',
+  description: 'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов и статьи.',
   url: 'https://l2gm.com/blog/',
   inLanguage: 'ru-RU',
   publisher: {
@@ -88,37 +544,31 @@ const itemListJsonLd = computed(() => ({
       url: 'https://l2gm.com/logo.svg',
     },
   },
-  blogPost: (articles.value || []).map((a) => ({
+  blogPost: allEntries.value.map((a) => ({
     '@type': 'BlogPosting',
     headline: a.title,
     description: a.description,
     datePublished: a.date,
-    dateModified: a.date,
-    url: `https://l2gm.com/blog/${a.slug}/`,
+    dateModified: a.updated || a.date,
+    url: `https://l2gm.com${a.url}`,
     articleSection: a.category,
-    image: `https://l2gm.com${a.image}`,
+    image: a.image ? `https://l2gm.com${a.image}` : 'https://l2gm.com/logo.svg',
     inLanguage: 'ru-RU',
-    author: {
-      '@type': 'Organization',
-      name: 'L2GM',
-    },
+    author: { '@type': 'Organization', name: 'L2GM' },
     publisher: {
       '@type': 'Organization',
       name: 'L2GM',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://l2gm.com/logo.svg',
-      },
+      logo: { '@type': 'ImageObject', url: 'https://l2gm.com/logo.svg' },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://l2gm.com/blog/${a.slug}/`,
+      '@id': `https://l2gm.com${a.url}`,
     },
   })),
 }))
 
 useHead({
-  title: 'Блог Lineage 2 — новости, гайды и обзоры серверов Л2 | L2GM',
+  title: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов | L2GM',
   link: [
     { rel: 'canonical', href: 'https://l2gm.com/blog/' },
     {
@@ -131,7 +581,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Блог L2GM о Lineage 2: свежие анонсы серверов, гайды по прокачке, обзоры проектов Interlude, High Five и Essence, статьи о хрониках и PvP.',
+      content: 'Новости Lineage 2, гайды по старту на фрешах и официальных серверах, обзоры проектов Interlude, High Five, Essence и статьи о хрониках Л2.',
     },
     {
       name: 'keywords',
@@ -139,17 +589,17 @@ useHead({
     },
     { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
     { name: 'author', content: 'L2GM' },
-    { property: 'og:title', content: 'Блог Lineage 2 — новости, гайды и обзоры серверов Л2' },
-    { property: 'og:description', content: 'Свежие анонсы серверов Lineage 2, гайды, обзоры и статьи о хрониках Interlude, High Five, Essence, Classic.' },
+    { property: 'og:title', content: 'Блог Lineage 2 — новости, гайды по старту и обзоры серверов' },
+    { property: 'og:description', content: 'Свежие новости Lineage 2, гайды, обзоры проектов и статьи о хрониках Interlude, High Five, Essence, Classic.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://l2gm.com/blog/' },
-    { property: 'og:image', content: 'https://l2gm.com/logo.svg' },
+    { property: 'og:image', content: 'https://l2gm.com/og-image.jpg' },
     { property: 'og:site_name', content: 'L2GM' },
     { property: 'og:locale', content: 'ru_RU' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: 'Блог Lineage 2 — новости и гайды | L2GM' },
-    { name: 'twitter:description', content: 'Свежие анонсы серверов Lineage 2, гайды, обзоры и статьи о хрониках.' },
-    { name: 'twitter:image', content: 'https://l2gm.com/logo.svg' },
+    { name: 'twitter:description', content: 'Свежие новости Lineage 2, гайды, обзоры и статьи о хрониках.' },
+    { name: 'twitter:image', content: 'https://l2gm.com/og-image.jpg' },
   ],
   script: [
     { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
@@ -159,45 +609,370 @@ useHead({
 </script>
 
 <style scoped>
-.blog-page {
-  padding: var(--spacing-lg);
+.blog-shell {
+  background: #0f1113;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
-.blog-grid {
+.blog-front,
+.blog-results {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.blog-results {
+  gap: 24px;
+}
+
+.blog-opening {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--spacing-sm);
-  padding: 4px;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.blog-journal {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr);
+}
+
+.blog-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.blog-lead,
+.blog-listing {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.blog-duo {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.blog-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.blog-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: stretch;
+}
+
+.blog-continuation {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.blog-split {
+  column-gap: 40px;
+}
+
+.blog-split .blog-listing {
+  justify-content: space-between;
+}
+
+@media (min-width: 941px) {
+  .blog-split__lead :deep(.ed-card__frame) {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 280px;
+  }
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.blog-results .section-heading {
+  margin-bottom: 0;
+}
+
+.section-heading h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin: 0;
+}
+
+.section-heading__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a5a7ad;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.section-heading__link:hover {
+  color: #fff;
+}
+
+/* Панель «Новости» */
+.panel-news {
+  --gutter: 16px;
+  padding: 24px;
+  background: #191b1e;
+  border-radius: 12px;
+  scroll-margin-top: 104px;
+}
+
+.panel-news h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.panel-news__title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f5f7;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.panel-news__title-link:hover {
+  color: #fe3600;
+}
+
+.news-bolt {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background-image: url('/images/blog/icons-sprite.webp');
+  background-size: 200% 200%;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+}
+
+.briefs-list {
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.brief-item {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  padding: 16px var(--gutter);
+  border-radius: 8px;
+  color: #f5f5f7;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.brief-item::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border-radius: 8px;
+  background: #26292c;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  z-index: -1;
+}
+
+.brief-item::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.brief-item:hover::before,
+.brief-item:focus-visible::before {
+  opacity: 1;
+}
+
+.brief-item:hover {
+  color: #fff;
+}
+
+.brief-item__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  vertical-align: middle;
+  white-space: nowrap;
+  margin-left: 8px;
+  color: #a5a7ad;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.brief-item__views {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.show-more-news {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f5f5f7;
+  font: 500 14px/24px 'Onest', sans-serif;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.show-more-news:hover {
+  color: #fe3600;
+}
+
+.show-more-news.is-expanded svg {
+  transform: rotate(180deg);
+}
+
+/* Блок «Руководства Фогейма» */
+.blog-manuals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  background: #191b1e;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.blog-manuals h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #f5f5f7;
+  margin: 0 auto 0 0;
+}
+
+.blog-manuals a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/24px 'Onest', sans-serif;
+  border-radius: 32px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f5f7;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.blog-manuals a:hover {
+  background: #26292c;
 }
 
 .blog-empty {
-  text-align: center;
-  color: var(--text-secondary);
-  padding: var(--spacing-xxl) 0;
-  font-size: var(--font-lg);
+  color: #a5a7ad;
+  font-size: 16px;
+  padding: 24px 0;
 }
 
-@media (max-width: 1024px) {
-  .blog-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.blog-shell :deep(.seo-section) {
+  padding: 24px 0 0;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .blog-journal {
+    grid-template-columns: minmax(0, 1fr) 304px;
   }
-}
-
-@media (max-width: 768px) {
-  .blog-grid {
+  .panel-news {
+    --gutter: 8px;
+    padding: 16px;
+  }
+  .blog-catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@media (max-width: 480px) {
-  .blog-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .blog-split {
+    column-gap: 24px;
   }
 }
 
-.blog-page :deep(.seo-section) {
-  padding: 0;
-  background: transparent;
-  margin-top: var(--spacing-xl);
+@media (max-width: 940px) {
+  .blog-shell {
+    padding: 16px;
+    border-radius: 0;
+  }
+  .blog-journal {
+    grid-template-columns: 100%;
+  }
+  .blog-split {
+    grid-template-columns: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .blog-duo,
+  .blog-tiles,
+  .blog-catalog {
+    grid-template-columns: 100%;
+  }
+  .section-heading {
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .section-heading h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .panel-news {
+    border-radius: 8px;
+  }
+  .brief-item {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .brief-item__meta {
+    display: flex;
+    margin: 6px 0 0;
+    gap: 16px;
+  }
+  .blog-manuals h3 {
+    width: 100%;
+  }
 }
 </style>

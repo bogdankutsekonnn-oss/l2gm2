@@ -10,7 +10,6 @@
         <div>
           <nav class="nav-links">
             <NuxtLink to="/">Сервера Л2</NuxtLink>
-            <NuxtLink to="/news/">Новости</NuxtLink>
             <NuxtLink to="/blog/">Блог</NuxtLink>
             <NuxtLink to="/placement/">Размещение</NuxtLink>
             <NuxtLink to="/faq/">FAQ</NuxtLink>
@@ -50,7 +49,6 @@
           </div>
           <nav class="mobile-menu__nav">
             <NuxtLink to="/" @click="menuOpen = false">Сервера Л2</NuxtLink>
-            <NuxtLink to="/news/" @click="menuOpen = false">Новости</NuxtLink>
             <NuxtLink to="/blog/" @click="menuOpen = false">Блог</NuxtLink>
             <NuxtLink to="/placement/" @click="menuOpen = false">Размещение</NuxtLink>
             <NuxtLink to="/faq/" @click="menuOpen = false">FAQ</NuxtLink>

@@ -1,25 +1,36 @@
 <template>
-  <div class="blog-category-page page-wrapper">
-    <Breadcrumbs />
-    <div class="page-header">
-      <h1>{{ category.h1 }}</h1>
-    </div>
+  <div class="blog-shell">
+    <BlogHeaderNav
+      heading="Блог Lineage 2"
+      :is-h1="false"
+      :active-tab="category.slug"
+      :live-search="true"
+      v-model:search="searchQuery"
+    />
 
-    <BlogCategoryNav :active-slug="category.slug" />
+    <section class="blog-results">
+      <div class="section-heading">
+        <h1>{{ headingText }}</h1>
+        <NuxtLink to="/blog/" class="section-heading__link">
+          На главную блога
+        </NuxtLink>
+      </div>
 
-    <div v-if="articles.length" class="blog-grid">
-      <BlogCard
-        v-for="article in articles"
-        :key="article.slug"
-        :article="article"
-      />
-    </div>
+      <div v-if="filteredArticles.length" class="blog-catalog">
+        <BlogCard
+          v-for="article in filteredArticles"
+          :key="article.key"
+          :article="article"
+        />
+      </div>
 
-    <div v-else class="blog-empty">
-      Статьи в этой категории скоро появятся
-    </div>
+      <p v-else class="blog-empty">
+        {{ searchQuery.trim() ? 'Попробуйте другое название сервера или хроник' : 'Статьи в этой категории скоро появятся' }}
+      </p>
+    </section>
 
     <SeoSection
+      v-if="!searchQuery.trim()"
       :title="category.seoTitle || `О разделе «${category.name}» — блог L2GM`"
       :text="seoText"
       :links="seoLinks"
@@ -30,6 +41,12 @@
 </template>
 
 <script setup>
+import {
+  mergeAndSortEntries,
+  normalizeBlogEntry,
+  normalizeSearchText,
+} from '~/utils/blogHelpers.js'
+
 const props = defineProps({
   category: { type: Object, required: true },
 })
@@ -38,14 +55,50 @@ const { getCategories } = useBlogCategories()
 
 const { data: articlesRaw } = await useAsyncData(
   `blog-cat-${props.category.slug}`,
-  () =>
-    queryCollection('blog')
+  async () => {
+    if (props.category.isCollection) {
+      const blogDocs = await queryCollection('blog').order('date', 'DESC').all()
+      const all = mergeAndSortEntries(blogDocs, [])
+      const order = props.category.includeSlugs || []
+      const orderMap = new Map(order.map((s, i) => [s, i]))
+      return all
+        .filter((a) => orderMap.has(a.slug))
+        .sort((a, b) => orderMap.get(a.slug) - orderMap.get(b.slug))
+    }
+
+    const blogDocs = await queryCollection('blog')
       .where('category', '=', props.category.name)
       .order('date', 'DESC')
       .all()
+    return (blogDocs || []).map((d) => normalizeBlogEntry(d, 'blog'))
+  }
 )
 
 const articles = computed(() => articlesRaw.value || [])
+const searchQuery = ref('')
+
+const filteredArticles = computed(() => {
+  const q = normalizeSearchText(searchQuery.value)
+  if (!q) return articles.value
+  const terms = q.split(' ').filter(Boolean)
+  return articles.value.filter((item) => {
+    const haystack = normalizeSearchText(
+      `${item.title} ${item.description} ${item.category} ${item.slug}`
+    )
+    return terms.every((t) => haystack.includes(t))
+  })
+})
+
+const headingText = computed(() =>
+  searchQuery.value.trim()
+    ? `Найдено материалов: ${filteredArticles.value.length}`
+    : props.category.name
+)
+
+const { prefetchKeys } = useBlogMetrics()
+onMounted(() => {
+  prefetchKeys(articles.value.map((a) => a.key))
+})
 
 const canonicalUrl = computed(
   () => `https://l2gm.com/blog/${props.category.slug}/`
@@ -55,7 +108,7 @@ const seoText = computed(() => {
   const paragraphs = [...(props.category.seoParagraphs || [])]
   if (articles.value.length) {
     paragraphs.push(
-      `Сейчас в разделе ${articles.value.length} ${pluralize(articles.value.length, ['материал', 'материала', 'материалов'])} — переключайтесь между категориями через навигацию вверху страницы или возвращайтесь к общему списку блога.`
+      `Сейчас в разделе ${articles.value.length} ${pluralize(articles.value.length, ['материал', 'материала', 'материалов'])} — переключайтесь между рубриками через навигацию вверху страницы или возвращайтесь к главной ленте блога.`
     )
   }
   return paragraphs.join('\n\n')
@@ -79,7 +132,7 @@ const seoLinks = [
 
 const seoComboLinks = computed(() =>
   getCategories()
-    .filter((c) => c.slug !== props.category.slug)
+    .filter((c) => !c.isCollection && c.slug !== props.category.slug)
     .map((c) => ({ to: `/blog/${c.slug}/`, text: c.name }))
     .concat([
       { to: '/blog/', text: 'Все статьи' },
@@ -114,8 +167,8 @@ const collectionJsonLd = computed(() => ({
     headline: a.title,
     description: a.description,
     datePublished: a.date,
-    url: `https://l2gm.com/blog/${a.slug}/`,
-    image: `https://l2gm.com${a.image}`,
+    url: `https://l2gm.com${a.url}`,
+    image: a.image ? `https://l2gm.com${a.image}` : 'https://l2gm.com/logo.svg',
     inLanguage: 'ru-RU',
     author: { '@type': 'Organization', name: 'L2GM' },
   })),
@@ -141,13 +194,13 @@ useHead({
     { property: 'og:description', content: props.category.description },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: canonicalUrl.value },
-    { property: 'og:image', content: 'https://l2gm.com/logo.svg' },
+    { property: 'og:image', content: 'https://l2gm.com/og-image.jpg' },
     { property: 'og:site_name', content: 'L2GM' },
     { property: 'og:locale', content: 'ru_RU' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: props.category.h1 },
     { name: 'twitter:description', content: props.category.description },
-    { name: 'twitter:image', content: 'https://l2gm.com/logo.svg' },
+    { name: 'twitter:image', content: 'https://l2gm.com/og-image.jpg' },
   ],
   script: [
     { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd) },
@@ -157,45 +210,92 @@ useHead({
 </script>
 
 <style scoped>
-.blog-category-page {
-  padding: var(--spacing-lg);
+.blog-shell {
+  background: #0f1113;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
-.blog-grid {
+.blog-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #f5f5f7;
+  margin: 0;
+}
+
+.section-heading__link {
+  color: #a5a7ad;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.section-heading__link:hover {
+  color: #fff;
+}
+
+.blog-catalog {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--spacing-sm);
-  padding: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: stretch;
 }
 
 .blog-empty {
-  text-align: center;
-  color: var(--text-secondary);
-  padding: var(--spacing-xxl) 0;
-  font-size: var(--font-lg);
+  color: #a5a7ad;
+  font-size: 16px;
+  padding: 24px 0;
 }
 
-@media (max-width: 1024px) {
-  .blog-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.blog-shell :deep(.seo-section) {
+  padding: 32px 0 0;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  margin-top: 40px;
 }
 
-@media (max-width: 768px) {
-  .blog-grid {
+@media (max-width: 1100px) {
+  .blog-catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
-  .blog-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 940px) {
+  .blog-shell {
+    padding: 16px;
+    border-radius: 0;
   }
 }
 
-.blog-category-page :deep(.seo-section) {
-  padding: 0;
-  background: transparent;
-  margin-top: var(--spacing-xl);
+@media (max-width: 680px) {
+  .blog-catalog {
+    grid-template-columns: 100%;
+  }
+  .section-heading {
+    flex-wrap: wrap;
+  }
+  .section-heading h1 {
+    font-size: 22px;
+    line-height: 28px;
+  }
 }
 </style>

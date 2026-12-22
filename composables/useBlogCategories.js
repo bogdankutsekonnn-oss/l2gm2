@@ -67,6 +67,54 @@ const CATEGORIES = [
       'Если вы играете в Lineage 2 больше пары лет и хотите аналитики, а не очередного «топ-10 классов» — этот раздел для вас. Если только знакомитесь с игрой — начните с гайдов и обзоров, а сюда возвращайтесь, когда захочется понимать игру системно.',
     ],
   },
+  {
+    name: 'Фреши',
+    slug: 'freshi',
+    cssClass: 'fresh',
+    isCollection: true,
+    includeSlugs: [
+      'gajd-dlya-novichka-lineage-2-2026',
+      'gajd-na-start-boh-pts-x7',
+      'lu4-kak-zarabotat-pervuyu-adenu',
+      'scryde-x-probuzhdenie-obt-start',
+      'kak-vybrat-server-lineage-2-2026',
+      'kak-vybrat-rejt-servera',
+      'lineage-2-lite-v-rossii',
+      'lineage-2-origin-data-starta',
+    ],
+    h1: 'Фреши Lineage 2 — стартовые гайды и свежие открытия',
+    title: 'Фреши Lineage 2 — как подготовиться к старту и свежие серверы | L2GM',
+    description:
+      'Подборка материалов по старту на новых серверах Lineage 2: выбор рейтов, первые шаги, фарм стартовой адены и свежие анонсы фрешей.',
+    keywords: 'фреши lineage 2, старт сервера л2, гайд на старт lineage 2, новые сервера л2',
+    seoTitle: 'Старт на новом сервере Lineage 2 — с чего начать',
+    seoParagraphs: [
+      'В подборке «Фреши» собраны главные материалы для игроков, которые заходят на новый сервер Lineage 2 с первого дня открытия: выбор рейтов, стартовая экономика, заработок первой адены и актуальные анонсы крупных стартов.',
+    ],
+  },
+  {
+    name: 'Классы и профессии',
+    slug: 'klassy',
+    cssClass: 'classes',
+    isCollection: true,
+    includeSlugs: [
+      'kvesty-na-professii-lineage-2',
+      'luchshie-klassy-dlya-gruppovoj-igry-lineage-2',
+      'luchshie-klassy-dlya-solo-igry-lineage-2',
+      'vse-klassy-i-professii-lineage-2',
+      'luchshie-klassy-interlude-dlya-pvp',
+      'lu4-talanty-ochki-sab-klassy',
+    ],
+    h1: 'Классы и профессии Lineage 2 — выбор персонажа и квесты',
+    title: 'Классы и профессии Lineage 2 — гайды по выбору и профам | L2GM',
+    description:
+      'Все гайды L2GM по классам и профессиям в Lineage 2: квесты на 1, 2 и 3 профу, лучшие классы для соло, пати и PvP.',
+    keywords: 'классы lineage 2, профессии л2, квесты на профу л2, лучшие классы l2',
+    seoTitle: 'Классы и профессии в Lineage 2',
+    seoParagraphs: [
+      'Подборка руководств по выбору класса и прохождению профессий в Lineage 2: кого взять в соло или в конст-пати, кто сильнее в PvP на Interlude и как без ошибок пройти квесты на 1, 2 и 3 профессии.',
+    ],
+  },
 ]
 
 const NAME_TO_CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.name, c]))

@@ -5,14 +5,11 @@ import ratesData from '~/data/rates.json'
 import serversData from '~/data/servers.json'
 import { activeChronicleNames } from '~/utils/chronicleCoverage.js'
 
-const BLOG_CATEGORY_SLUGS = ['novosti', 'gajdy', 'obzory', 'stati']
+const BLOG_CATEGORY_SLUGS = ['novosti', 'gajdy', 'obzory', 'stati', 'freshi', 'klassy']
+const BLOG_SERVER_SLUGS = ['official', 'lu4', 'boh', 'scryde', 'reborn', 'elmorelab']
 
 export default defineSitemapEventHandler(async (event) => {
   const articles = await queryCollection(event, 'blog')
-    .order('date', 'DESC')
-    .all()
-
-  const newsArticles = await queryCollection(event, 'news')
     .order('date', 'DESC')
     .all()
 
@@ -24,15 +21,14 @@ export default defineSitemapEventHandler(async (event) => {
     _i18nTransform: true,
   }))
 
-  const newsUrls = newsArticles.map((a: any) => ({
-    loc: `/news/${a.slug}/`,
-    lastmod: a.updated || a.date,
-    changefreq: 'weekly',
-    priority: 0.8,
-  }))
-
   const categoryUrls = BLOG_CATEGORY_SLUGS.map((slug) => ({
     loc: `/blog/${slug}/`,
+    changefreq: 'weekly',
+    priority: 0.7,
+  }))
+
+  const serverUrls = BLOG_SERVER_SLUGS.map((slug) => ({
+    loc: `/blog/server/${slug}/`,
     changefreq: 'weekly',
     priority: 0.7,
   }))
@@ -68,10 +64,9 @@ export default defineSitemapEventHandler(async (event) => {
     ...tagUrls,
     ...chronicleUrls,
     ...rateUrls,
-    { loc: '/news/', changefreq: 'daily', priority: 0.9 },
-    ...newsUrls,
     { loc: '/blog/', changefreq: 'daily', priority: 0.9 },
     ...categoryUrls,
+    ...serverUrls,
     ...blogUrls,
     { loc: '/placement/', changefreq: 'monthly', priority: 0.6 },
     { loc: '/about/', changefreq: 'monthly', priority: 0.4 },

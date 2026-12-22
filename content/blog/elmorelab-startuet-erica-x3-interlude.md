@@ -3,6 +3,8 @@ title: 'Erica x3 от ElmoreLab — новый Interlude-сервер Lineage 2 
 description: 'ElmoreLab запускает новый сервер Lineage 2 (л2) Erica x3 на хронике Interlude. Старт 22 мая 2026 в 19:00 GMT+2. Rates x3, No P2W, offline shop и поэтапная система прогрессии — разбираем параметры.'
 date: 2026-05-21
 slug: 'elmorelab-startuet-erica-x3-interlude'
+category: 'Новости'
+server: 'elmorelab'
 image: '/images/news/ericax3.jpg'
 ---
 
@@ -60,4 +62,4 @@ Stage progression — один из ключевых элементов конц
 
 Erica подойдёт тем, кто устал от ускоренных проектов с быстрым доступом к S-grade и хочет классический [Interlude x3](/chronicle/interlude/rate/x3/) с честными правилами и долгой жизнью сервера. Если же вам ближе динамичные форматы и быстрый прогресс, стоит сначала оценить, готовы ли вы к размеренному темпу, на который рассчитана Erica.
 
-Если вы искали свежий [Interlude x3](/chronicle/interlude/rate/x3/) с расчётом на долгую игру, Erica от ElmoreLab — кандидат, за которым стоит понаблюдать на старте. Больше актуальных проектов — в каталоге [анонсов серверов L2GM](/) и в разделе [новостей](/news/).
+Если вы искали свежий [Interlude x3](/chronicle/interlude/rate/x3/) с расчётом на долгую игру, Erica от ElmoreLab — кандидат, за которым стоит понаблюдать на старте. Больше актуальных проектов — в каталоге [анонсов серверов L2GM](/) и в разделе [новостей](/blog/novosti/).

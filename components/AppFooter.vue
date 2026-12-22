@@ -29,7 +29,6 @@
               <div class="footer-column-title">ИНФОРМАЦИЯ</div>
               <nav class="footer-column-links">
                 <NuxtLink to="/">Сервера Л2</NuxtLink>
-                <NuxtLink to="/news/">Новости серверов</NuxtLink>
                 <NuxtLink to="/blog/">Блог</NuxtLink>
                 <NuxtLink to="/about/">О нас</NuxtLink>
                 <NuxtLink to="/cookies/">Файлы Cookie</NuxtLink>

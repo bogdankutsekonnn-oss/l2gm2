@@ -1,16 +1,21 @@
 <template>
-  <div class="app-layout">
+  <div class="app-layout" :class="{ 'app-layout--blog': isBlogRoute }">
     <AppHeader />
-    <div class="banner-wrapper">
+    <div v-if="!isBlogRoute" class="banner-wrapper">
       <TopBanner />
     </div>
-    <main class="main-content">
+    <main class="main-content" :class="{ 'main-content--blog': isBlogRoute }">
       <slot />
     </main>
     <AppFooter />
     <CookieBanner />
   </div>
 </template>
+
+<script setup>
+const route = useRoute()
+const isBlogRoute = computed(() => route.path.startsWith('/blog'))
+</script>
 
 <style>
 /* ── Global utilities (inlined via inlineStyles: true) ── */
@@ -340,11 +345,27 @@ body {
   z-index: 2;
 }
 
+.main-content--blog {
+  margin-top: 0;
+  padding-top: 94px;
+  padding-bottom: 24px;
+}
+
+.app-layout--blog {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 @media (max-width: 1024px) {
   .main-content {
     padding: 0;
     margin-top: 0;
     padding-top: 64px;
+  }
+
+  .main-content--blog {
+    padding-top: 64px;
+    padding-bottom: 16px;
   }
 
   .banner-wrapper {

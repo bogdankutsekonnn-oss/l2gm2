@@ -396,7 +396,6 @@ export const useSeo = () => {
   const generateSiteNavigationJsonLd = () => {
     const items = [
       { name: 'Сервера Л2', url: '/' },
-      { name: 'Новости', url: '/news/' },
       { name: 'Блог', url: '/blog/' },
       { name: 'Размещение', url: '/placement/' },
       { name: 'FAQ', url: '/faq/' },

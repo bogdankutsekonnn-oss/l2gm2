@@ -9,6 +9,11 @@ ErrorDocument 404 /404.html
 # убрали адрес из индекса, а не считали его временной ошибкой.
 RewriteRule ^news/pochemu-igroki-uhodyat-s-offa-a-frishardy-zhivy/?$ - [G,L]
 
+# 301: перенос старого раздела /news/ в единый блог /blog/
+RewriteRule ^news/rss\.xml$ https://%{HTTP_HOST}/blog/rss.xml [R=301,L]
+RewriteRule ^news/(elmorelab-prodan-gukachu|elmorelab-startuet-erica-x3-interlude|l2reborn-legacy-server-ot-c1-do-high-five|lu4-masterwork-bolshoe-obnovlenie-alpha-1|pochemu-umer-scryde-x-razbor-essence|rybalka-na-boh-pts-x7)/?$ https://%{HTTP_HOST}/blog/$1/ [R=301,L]
+RewriteRule ^news/?$ https://%{HTTP_HOST}/blog/novosti/ [R=301,L]
+
 # 301: legacy tag slug /l2top/ → /top/ (renamed for SEO intent match)
 RewriteRule ^l2top/?$ https://%{HTTP_HOST}/top/ [R=301,L]
 

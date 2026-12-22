@@ -13,6 +13,7 @@ export default defineContentConfig({
         date: z.string(),
         updated: z.string().optional(),
         slug: z.string(),
+        server: z.string().optional(),
         faq: z
           .array(
             z.object({
@@ -21,19 +22,6 @@ export default defineContentConfig({
             })
           )
           .optional(),
-      }),
-    }),
-    news: defineCollection({
-      type: 'page',
-      source: 'news/**',
-      schema: z.object({
-        title: z.string(),
-        description: z.string(),
-        date: z.string(),
-        updated: z.string().optional(),
-        slug: z.string(),
-        image: z.string().optional(),
-        videoUrl: z.string().optional(),
       }),
     }),
   },
