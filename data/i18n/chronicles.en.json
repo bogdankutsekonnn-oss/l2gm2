@@ -151,48 +151,168 @@
     "h1": "Lineage 2 Crusade Private Servers",
     "title": "Lineage 2 Crusade Private Servers 2026 | L2GM",
     "description": "Lineage 2 Crusade private servers and launch calendar on L2GM.",
-    "seoText": "Lineage 2 Crusade private servers offer late-era Goddess of Destruction gameplay with updated Awakening classes, new hunting zones, and high-level raid content."
+    "seoText": "Lineage 2 Crusade private servers offer late-era Goddess of Destruction gameplay with updated Awakening classes, new hunting zones, and high-level raid content.",
+    "faq": [
+      {
+        "question": "What is the Crusade chronicle in Lineage 2?",
+        "answer": "Crusade belongs to the late-era Goddess of Destruction family: Awakening classes, modern hunting zones, and high-level raid content. It is a niche pick for players who prefer the updated skill sets of late L2 over the classic Interlude pacing."
+      },
+      {
+        "question": "Which rates are common on Crusade servers?",
+        "answer": "Usually mid to high rates—x10 to x100+. The chronicle is built around fast modern progression, so low-rate Crusade projects are rare. Launches are infrequent, so check the current announcements."
+      },
+      {
+        "question": "Is Crusade a good choice for a beginner?",
+        "answer": "Only if you want modern mechanics. Crusade assumes familiarity with Awakening classes and late-game systems. For a first server, Interlude or Essence is an easier start; choose Crusade deliberately for its up-to-date classes and zones."
+      }
+    ]
   },
   "gracia-final": {
     "h1": "Lineage 2 Gracia Final Private Servers",
     "title": "Lineage 2 Gracia Final Private Servers 2026 | L2GM",
     "description": "Lineage 2 Gracia Final private servers with launch dates. Airships, Seed of Destruction, Kamael, and Territory Wars on L2GM.",
-    "seoText": "Gracia Final introduced the floating Gracia continent, clan airships, Seed of Destruction, Seed of Infinity, and Territory Wars. It remains a beloved milestone between Interlude and High Five."
+    "seoText": "Gracia Final introduced the floating Gracia continent, clan airships, Seed of Destruction, Seed of Infinity, and Territory Wars. It remains a beloved milestone between Interlude and High Five.",
+    "faq": [
+      {
+        "question": "What is the Gracia Final chronicle in Lineage 2?",
+        "answer": "Gracia Final is the later part of the classic Gracia saga, released just before Gracia Epilogue. It brought the Kamaloka instances, the Hot Springs area, an updated Olympiad, and new Noblesse mechanics—a transitional era between Interlude and High Five."
+      },
+      {
+        "question": "How is Gracia Final different from Gracia Epilogue?",
+        "answer": "Gracia Final came first. Epilogue added the Hellbound territory, new raid bosses, and finished the Gracia storyline, while Gracia Final is the base without Hellbound and the later quests. The two feel similar, but Epilogue has more content."
+      },
+      {
+        "question": "Which rates are common on Gracia Final servers?",
+        "answer": "Usually mid rates—x5 to x50. It is a niche chronicle whose audience values thoughtful progression, so extreme high-rate projects and hardcore x1 servers are rare."
+      }
+    ]
   },
   "freya": {
     "h1": "Lineage 2 Freya Private Servers",
     "title": "Lineage 2 Freya Private Servers 2026 | L2GM",
     "description": "Lineage 2 Freya private servers with launch dates on L2GM.",
-    "seoText": "Lineage 2 Freya brought the Ice Queen raid instance, revamped hunting zones, and refined Territory Wars as the immediate predecessor to High Five."
+    "seoText": "Lineage 2 Freya brought the Ice Queen raid instance, revamped hunting zones, and refined Territory Wars as the immediate predecessor to High Five.",
+    "faq": [
+      {
+        "question": "What is the Freya chronicle in Lineage 2?",
+        "answer": "Freya is the update between Gracia Epilogue and High Five, named after its signature raid boss. It introduced the large-scale Freya raid in several difficulty modes, reworked instances, and balance tweaks—a short transitional step before High Five."
+      },
+      {
+        "question": "How is Freya different from High Five?",
+        "answer": "Freya came first and is considered High Five's predecessor. High Five added certification skills, an expanded Territory War, and far more content, becoming the canonical late-classic version. Freya is lighter but has a unique raid boss."
+      },
+      {
+        "question": "Which rates are common on Freya servers?",
+        "answer": "Usually mid rates—x5 to x50. Hardcore x1 and extreme high-rate projects are rare, and Freya launches are infrequent in general, so the rate choice is limited to current announcements."
+      }
+    ]
   },
   "god": {
     "h1": "Lineage 2 Goddess of Destruction Private Servers",
     "title": "Lineage 2 Goddess of Destruction (GoD) Private Servers 2026 | L2GM",
     "description": "Lineage 2 Goddess of Destruction private servers with Awakening classes and revamped progression on L2GM.",
-    "seoText": "Goddess of Destruction (GoD) overhauled Lineage 2 with 4th-class Awakening, R-Grade gear, redesigned skills, and dynamic modern PvE encounters."
+    "seoText": "Goddess of Destruction (GoD) overhauled Lineage 2 with 4th-class Awakening, R-Grade gear, redesigned skills, and dynamic modern PvE encounters.",
+    "faq": [
+      {
+        "question": "What is Lineage 2 GoD and how does it differ from the classic chronicles?",
+        "answer": "GoD (Goddess of Destruction) is the 2011 update that radically changed the game. It introduced Awakening at level 85, removed classic subclasses, simplified the economy and PvE, and shifted the focus to PvP. Interlude and High Five remain a separate branch for old-school fans."
+      },
+      {
+        "question": "What is Awakening on GoD servers?",
+        "answer": "Awakening transforms a classic class into its awakened version at level 85. The character receives a new skill set, an updated role, and access to GoD endgame content—it replaces the classic third profession in late chronicles."
+      },
+      {
+        "question": "Which GoD sub-versions exist?",
+        "answer": "GoD is an umbrella term for a family of updates: Goddess of Destruction, Tauti, Lindvior, Infinite Odyssey, and Helios. Always check the sub-version before choosing a server—it affects available classes, zones, and content. L2GM has separate pages for Lindvior and Helios."
+      },
+      {
+        "question": "Which rates should I pick on a GoD server?",
+        "answer": "GoD suits mid and high rates: x10–x100 is a comfortable pace, and x100+ is for players who want a fast PvP endgame. Low-rate GoD is rare because the chronicle was designed to be faster and simpler than the classics."
+      }
+    ]
   },
   "lindvior": {
     "h1": "Lineage 2 Lindvior Private Servers",
     "title": "Lineage 2 Lindvior Private Servers 2026 | L2GM",
     "description": "Lineage 2 Lindvior private servers with restored class diversity and the Wind Dragon raid on L2GM.",
-    "seoText": "Lineage 2 Lindvior expanded Awakening from 8 base archetypes back into 34 distinct classes and introduced the epic Wind Dragon Lindvior raid."
+    "seoText": "Lineage 2 Lindvior expanded Awakening from 8 base archetypes back into 34 distinct classes and introduced the epic Wind Dragon Lindvior raid.",
+    "faq": [
+      {
+        "question": "What is the Lindvior chronicle in Lineage 2?",
+        "answer": "Lindvior is a 2013 update in the Goddess of Destruction era, following Tauti and named after the epic Wind Dragon. It restored class diversity within Awakening and brought updated PvP balance, new mechanics, and the eponymous dragon raid."
+      },
+      {
+        "question": "How is Lindvior different from other GoD updates?",
+        "answer": "Lindvior comes after Tauti and before Infinite Odyssey and Helios. Each GoD sub-version adds its own mechanics and bosses; Lindvior is valued for its mature Awakening balance and the epic dragon raid. Helios is a later, more content-rich update of the era."
+      },
+      {
+        "question": "Which rates are common on Lindvior servers?",
+        "answer": "Usually mid to high rates—x10 to x100. GoD chronicles are accelerated by design, so low-rate projects are extremely rare. Lindvior launches are infrequent, so the choice is limited to current announcements."
+      }
+    ]
   },
   "helios": {
     "h1": "Lineage 2 Helios Private Servers",
     "title": "Lineage 2 Helios Private Servers 2026 | L2GM",
     "description": "Lineage 2 Helios private servers and launch dates on L2GM.",
-    "seoText": "Lineage 2 Helios features the Superion fortress raid against Emperor Helios, expanded level caps, and advanced late-era endgame systems."
+    "seoText": "Lineage 2 Helios features the Superion fortress raid against Emperor Helios, expanded level caps, and advanced late-era endgame systems.",
+    "faq": [
+      {
+        "question": "What is Helios in Lineage 2?",
+        "answer": "Helios is the late Goddess of Destruction era update and the final iteration of the GoD line before Grand Crusade. It brought Awakening to a mature balance, added new gear sets, and expanded PvP content—the most content-rich version of GoD."
+      },
+      {
+        "question": "How is Helios different from Lindvior and other GoD updates?",
+        "answer": "Helios comes after Lindvior and Infinite Odyssey and closes the GoD era. Compared with earlier sub-versions it offers mature balance, reworked classes, new gear sets, and more content. If you want GoD, Helios is almost always the best pick."
+      },
+      {
+        "question": "Which rates should I pick on a Helios server?",
+        "answer": "The chronicle supports a wide range. x3–x30 feels close to official pacing for the hardcore GoD audience, while x100+ leads to a fast PvP endgame. x1 is rare: GoD was conceived as an accelerated era."
+      },
+      {
+        "question": "Should I choose Helios or Grand Crusade?",
+        "answer": "Helios is the finale of the GoD era and feels closer to High Five + GoD. Grand Crusade is the next major iteration with an updated Aden continent and interface. Pick Helios for GoD balance, or Grand Crusade for a more modern experience."
+      }
+    ]
   },
   "grand-crusade": {
     "h1": "Lineage 2 Grand Crusade Private Servers",
     "title": "Lineage 2 Grand Crusade Private Servers 2026 | L2GM",
     "description": "Lineage 2 Grand Crusade private servers and launch calendar on L2GM.",
-    "seoText": "Grand Crusade expands late-era Lineage 2 with new hunting grounds, enhanced clan systems, and high-tier PvE and PvP content."
+    "seoText": "Grand Crusade expands late-era Lineage 2 with new hunting grounds, enhanced clan systems, and high-tier PvE and PvP content.",
+    "faq": [
+      {
+        "question": "What is the Grand Crusade chronicle in Lineage 2?",
+        "answer": "Grand Crusade is the major update that opened the post-GoD era. It brought a reworked Aden continent, an updated interface, new PvP mechanics, and class refinements—a modern iteration of the post-classic era."
+      },
+      {
+        "question": "How is Grand Crusade different from Helios and GoD?",
+        "answer": "Grand Crusade comes after Helios as the next major era. The core Awakening system is preserved, but visuals, interface, and balance were substantially updated. Helios is the finale of the GoD line; Grand Crusade is its more modern successor."
+      },
+      {
+        "question": "Grand Crusade or Essence—which should I choose?",
+        "answer": "Grand Crusade is closer to familiar Lineage 2: classic structure, updated visuals, no auto-farming. Essence is a far more modern chronicle with built-in auto-hunting and simplified leveling. Choose Essence for minimal routine; choose Grand Crusade for classic pacing in a modern wrapper."
+      }
+    ]
   },
   "master-class": {
     "h1": "Lineage 2 Master Class Private Servers",
     "title": "Lineage 2 Master Class Private Servers 2026 | L2GM",
     "description": "Lineage 2 Master Class private servers with modern Main-branch updates on L2GM.",
-    "seoText": "Lineage 2 Master Class represents modern Main-branch Lineage 2 with updated classes, Death Knight and Sylph options, and streamlined progression."
+    "seoText": "Lineage 2 Master Class represents modern Main-branch Lineage 2 with updated classes, Death Knight and Sylph options, and streamlined progression.",
+    "faq": [
+      {
+        "question": "What is Master Class in Lineage 2?",
+        "answer": "Master Class is a modern chronicle built around the master-class progression system: a character advances into a specialized master form with a new skill set and role. It is a late-era iteration focused on the endgame and flexible builds."
+      },
+      {
+        "question": "How does the master-class system work?",
+        "answer": "Instead of a traditional class transfer, a high-level character unlocks a master class—a specialized version of the base archetype with unique skills. Each master class has its own role, so the choice defines your endgame build."
+      },
+      {
+        "question": "Which rates should I pick on a Master Class server?",
+        "answer": "Usually high rates: projects on Master Class focus on the PvP endgame and quick access to master classes. Low-rate servers on this chronicle are rare, since the concept is built around a fast pace."
+      }
+    ]
   }
 }

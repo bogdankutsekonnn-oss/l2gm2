@@ -23,6 +23,29 @@ const DATA_DIR = resolve(__dirname, '..', 'data')
 const SITE_ORIGIN = 'https://l2gm.com'
 const CYRILLIC = /[\u0400-\u04FF]/
 
+// Названия серверов — имена собственные из базы, и кириллица в них («…— БЕЗ ДОНАТА»)
+// не непереведённый текст. Перед проверкой EN-страниц такие названия маскируются,
+// иначе анонс с русским именем сервера ронял бы деплой.
+const CYRILLIC_SERVER_NAMES = JSON.parse(readFileSync(join(DATA_DIR, 'servers.json'), 'utf8'))
+  .map((server) => String(server?.name ?? '').trim())
+  .filter((name) => CYRILLIC.test(name))
+const escapeHtml = (str) =>
+  str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+const maskServerNames = (html) => {
+  let masked = html
+  for (const name of CYRILLIC_SERVER_NAMES) {
+    for (const variant of new Set([name, escapeHtml(name), JSON.stringify(name).slice(1, -1)])) {
+      masked = masked.split(variant).join('Server')
+    }
+  }
+  return masked
+}
+
 // Статические PHP-админки из public/api — не страницы Nuxt, у них нет
 // ни canonical, ни SEO-меты, и в индексе им делать нечего.
 const EXEMPT_PREFIXES = ['api/', 'comments-api/']
@@ -193,7 +216,7 @@ for (const p of pages) {
   if (isExempt(p) || isErrorPage(p)) continue
   const path = urlPathOf(p)
   if (!isEnPath(path)) continue
-  const html = read(p)
+  const html = maskServerNames(read(p))
   if (robotsOf(html).some((r) => r.includes('noindex'))) continue
 
   const leaks = []
