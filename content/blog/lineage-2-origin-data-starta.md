@@ -2,6 +2,7 @@
 title: "Lineage 2 Origin: старт 26 января, 47 классов и прокачка"
 description: "NC America запустит Lineage 2 Origin 26 января 2027 года. Что известно о 47 классах, новом дагере Bartz, экипировке no grade–C-grade, крафте и осадах."
 category: 'Новости'
+server: 'official'
 image: '/images/blog/lineage-2-origin-data-starta.jpg'
 date: 2026-12-21
 slug: 'lineage-2-origin-data-starta'

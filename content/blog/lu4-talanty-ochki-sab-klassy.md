@@ -2,6 +2,7 @@
 title: "Таланты Lu4 в Lineage 2: 32 очка, саб-классы и пресеты билда"
 description: "Гайд по талантам Lu4 в Lineage 2: как открыть систему, рассчитать 32 очка с основы и сабов, собрать пресеты для фарма и PvP, сменить билд без лишней адены."
 category: 'Гайды'
+server: 'lu4'
 image: '/images/blog/lu4-talanty-ochki-sab-klassy.jpg'
 date: 2026-12-21
 slug: 'lu4-talanty-ochki-sab-klassy'

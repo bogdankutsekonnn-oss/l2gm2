@@ -2,6 +2,7 @@
 title: "L2Reborn Legacy (Lineage 2): рождественский ивент и награды"
 description: "На L2Reborn Legacy до 30 декабря 2026 идёт рождественский ивент Lineage 2. Где найти украшения, собрать ёлку и обменять её на шапку, нос или шанс на рога."
 category: 'Новости'
+server: 'reborn'
 image: '/images/blog/l2reborn-legacy-rozhdestvenskiy-ivent-v2.jpg'
 date: 2026-12-21
 slug: 'l2reborn-legacy-rozhdestvenskiy-ivent'

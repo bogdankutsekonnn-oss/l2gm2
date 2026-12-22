@@ -2,6 +2,7 @@
 title: "Lineage 2 Lite в России: старт серверов 17 февраля 2027"
 description: "Фогейм запустит Lineage 2 Lite в России 17 февраля 2027 года. Экипировка no grade и D-grade, крафт, торговля за адену и что известно о предрегистрации."
 category: 'Новости'
+server: 'official'
 image: '/images/blog/lineage-2-lite-v-rossii.jpg'
 date: 2026-12-21
 slug: 'lineage-2-lite-v-rossii'

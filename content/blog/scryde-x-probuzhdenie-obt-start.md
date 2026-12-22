@@ -2,6 +2,7 @@
 title: "Скрайд X (Scryde) в Л2: ОБТ 25 декабря, старт 8 января 2027"
 description: "Скрайд X (Scryde) x1 откроется 8 января 2027 года в 20:00 МСК. Два этапа ОБТ с 25 декабря, капы уровней, тестовый магазин, задания и награды за участие."
 category: 'Новости'
+server: 'scryde'
 image: '/images/blog/scryde-x-probuzhdenie-obt-start-v2.jpg'
 date: 2026-12-21
 slug: 'scryde-x-probuzhdenie-obt-start'

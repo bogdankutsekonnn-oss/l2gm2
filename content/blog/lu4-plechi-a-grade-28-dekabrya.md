@@ -2,6 +2,7 @@
 title: "Lu4 (Lineage 2): плечи для A-grade, обновление 28 декабря"
 description: "В Lu4 планируют плечи для A-grade 28 декабря. Какие сеты можно усилить, как открыть систему, зачем завершить квест на саб-класс и приготовить Augment Stone."
 category: 'Новости'
+server: 'lu4'
 image: '/images/blog/lu4-plechi-a-grade-28-dekabrya.jpg'
 date: 2026-12-22
 slug: 'lu4-plechi-a-grade-28-dekabrya'

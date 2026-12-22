@@ -2,6 +2,7 @@
 title: "ElmoreLab Bartz x3 в Lineage 2: переход на Gracia Part 1"
 description: "18 декабря ElmoreLab Bartz x3 перешёл на Gracia Part 1. Что известно о развитии сервера Л2, новом патче от 19 декабря и респауне боссов для саба и ноблесс."
 category: 'Новости'
+server: 'elmorelab'
 image: '/images/blog/elmorelab-bartz-x3-gracia-part-1.jpg'
 date: 2026-12-22
 slug: 'elmorelab-bartz-x3-gracia-part-1'

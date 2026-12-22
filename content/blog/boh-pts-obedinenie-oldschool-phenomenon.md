@@ -2,6 +2,7 @@
 title: "BOH PTS в Л2: OldSchool x7 и Phenomenon x20 объединят 24 декабря"
 description: "На BOH PTS 24 декабря 2026 года OldSchool x7 присоединится к Phenomenon x20. Что будет с персонажами, никами, вещами и кланами, время работ и расписание осад."
 category: 'Новости'
+server: 'boh'
 image: '/images/blog/boh-pts-obedinenie-oldschool-phenomenon.jpg'
 date: 2026-12-22
 slug: 'boh-pts-obedinenie-oldschool-phenomenon'

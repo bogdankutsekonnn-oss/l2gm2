@@ -2,6 +2,7 @@
 title: "Lineage 2 BASIC: Кратер Башни Слоновой Кости в Корее с 80 уровня"
 description: "16 декабря NCSoft добавила в Lineage 2 BASIC Кратер Башни Слоновой Кости. Вход с 80 уровня, мобы 83, время охоты, создание книг и связь с российским Lite."
 category: 'Новости'
+server: 'official'
 image: '/images/blog/lineage-2-basic-krater-bashni-slonovoy-kosti.jpg'
 date: 2026-12-22
 slug: 'lineage-2-basic-krater-bashni-slonovoy-kosti'

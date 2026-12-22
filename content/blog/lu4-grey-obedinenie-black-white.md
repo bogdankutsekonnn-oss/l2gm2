@@ -2,6 +2,7 @@
 title: "Lu4 Grey (Lineage 2): объединение Black и White 21 декабря"
 description: "21 декабря в Lu4 объединили серверы Black и White в Grey. Как найти персонажей, перенести лишних в личном кабинете, проверить таланты и вернуть лоты в Таверну."
 category: 'Новости'
+server: 'lu4'
 image: '/images/blog/lu4-grey-obedinenie-black-white-v2.jpg'
 date: 2026-12-21
 slug: 'lu4-grey-obedinenie-black-white'
