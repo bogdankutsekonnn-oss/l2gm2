@@ -142,7 +142,7 @@
         </figure>
 
         <!-- Правое липкое оглавление (TOC) -->
-        <details v-if="hasToc" class="contents" open>
+        <details v-if="hasToc" class="toc-box" open>
           <summary>
             <svg
               aria-hidden="true"
@@ -912,7 +912,8 @@ useHead({
 }
 
 /* Правое липкое оглавление (TOC) */
-.contents {
+.toc-box {
+  display: block;
   grid-column: 2;
   grid-row: 1 / 3;
   position: sticky;
@@ -927,7 +928,7 @@ useHead({
   line-height: 22px;
 }
 
-.contents summary,
+.toc-box summary,
 .questions summary {
   display: flex;
   align-items: center;
@@ -940,7 +941,7 @@ useHead({
   color: #f5f5f7;
 }
 
-.contents summary::-webkit-details-marker,
+.toc-box summary::-webkit-details-marker,
 .questions summary::-webkit-details-marker {
   display: none;
 }
@@ -956,12 +957,12 @@ details[open] > summary .summary-chevron {
   transform: rotate(180deg);
 }
 
-.contents nav {
+.toc-box nav {
   display: grid;
   margin: 16px -8px -8px;
 }
 
-.contents nav a {
+.toc-box nav a {
   padding: 8px;
   text-wrap: pretty;
   border-radius: 8px;
@@ -970,14 +971,14 @@ details[open] > summary .summary-chevron {
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.contents nav a:hover,
-.contents nav a:focus-visible,
-.contents nav a[aria-current] {
+.toc-box nav a:hover,
+.toc-box nav a:focus-visible,
+.toc-box nav a[aria-current] {
   background: #26292c;
   color: #fff;
 }
 
-.contents nav a[aria-current] {
+.toc-box nav a[aria-current] {
   font-weight: 600;
 }
 
@@ -1307,7 +1308,7 @@ details[open] > summary .summary-chevron {
     grid-template-columns: minmax(0, 1fr) 280px;
     column-gap: 24px;
   }
-  .contents,
+  .toc-box,
   .neighbours__item {
     padding: 16px;
   }
@@ -1334,14 +1335,14 @@ details[open] > summary .summary-chevron {
     grid-template-columns: 100%;
     gap: 24px;
   }
-  .contents {
+  .toc-box {
     grid-column: auto;
     grid-row: auto;
     position: static;
     max-height: none;
     overflow: visible;
   }
-  .contents nav {
+  .toc-box nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
   }
@@ -1366,7 +1367,7 @@ details[open] > summary .summary-chevron {
     line-height: 20px;
     gap: 8px 16px;
   }
-  .contents nav,
+  .toc-box nav,
   .neighbours,
   .suggestions__tiles {
     grid-template-columns: 100%;
