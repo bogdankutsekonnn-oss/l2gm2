@@ -2017,6 +2017,24 @@
     "expiresAt": null
   },
   {
+    "id": 724,
+    "name": "L2DURIA",
+    "url": "https://l2duria.com",
+    "chronicle": "Interlude",
+    "rate": null,
+    "startDate": "2026-12-25",
+    "cardType": "basic",
+    "icons": [
+      "obt"
+    ],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-23",
+    "expiresAt": null,
+    "category": "pvp"
+  },
+  {
     "id": 689,
     "name": "L2WARFRONT.COM",
     "url": "https://l2warfront.com",
