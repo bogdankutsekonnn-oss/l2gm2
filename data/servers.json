@@ -1955,6 +1955,21 @@
     "expiresAt": null
   },
   {
+    "id": 723,
+    "name": "L2-DOTA.ONLINE",
+    "url": "https://l2-dota.online",
+    "chronicle": "Interlude",
+    "rate": 1000,
+    "startDate": "2026-12-22",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-23",
+    "expiresAt": null
+  },
+  {
     "id": 471,
     "name": "GRAND-WARS.COM",
     "url": "https://grand-wars.com",
