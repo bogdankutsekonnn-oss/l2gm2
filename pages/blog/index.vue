@@ -275,6 +275,7 @@
 <script setup>
 import {
   mergeAndSortEntries,
+  pickBlogOpening,
   formatShortDate,
   normalizeSearchText,
 } from '~/utils/blogHelpers.js'
@@ -319,9 +320,7 @@ const bySlug = computed(() => {
 const pickBySlugs = (slugs) =>
   slugs.map((s) => bySlug.value.get(s)).filter(Boolean)
 
-const allNews = computed(() =>
-  allEntries.value.filter((a) => isNewsCategory(a.category))
-)
+const opening = computed(() => pickBlogOpening(allEntries.value))
 
 // EN-витрина строится по категориям: переводов пока немного, ручной
 // кураторской раскладки по слагам для неё нет. Каждый материал попадает
@@ -356,12 +355,11 @@ const enPicks = computed(() => {
   const classes = inCollection(EN_CLASS_KEYS)
   const serverNews = news.filter((a) => getServerSlugForArticle(a))
 
-  const heroArticle = entries[0] || null
+  const { heroArticle, promoNews } = opening.value
   if (heroArticle) used.add(heroArticle.key)
+  for (const article of promoNews) used.add(article.key)
 
   return {
-    heroArticle,
-    promoNews: take(news, 2),
     startGuides: take(guides, 2),
     classGuides: take(classes, 4),
     reviewCards: take(reviews, 2),
@@ -378,21 +376,11 @@ const enPicks = computed(() => {
   }
 })
 
-// Главный материал (Hero) — приоритетно флагманский анонс или самая свежая новость
-const heroArticle = computed(() => {
-  if (isEn.value) return enPicks.value.heroArticle
-  return (
-    bySlug.value.get('lineage-2-lite-v-rossii') ||
-    allNews.value[0] ||
-    allEntries.value[0] ||
-    null
-  )
-})
+// Главный материал и новости в RU/EN всегда следуют моменту публикации.
+const heroArticle = computed(() => opening.value.heroArticle)
 
 // Список новостей в панели «Новости» (без дублирования Hero)
-const newsBriefsAll = computed(() =>
-  allNews.value.filter((a) => a.slug !== heroArticle.value?.slug)
-)
+const newsBriefsAll = computed(() => opening.value.remainingNews)
 
 const shownNewsCount = ref(5)
 const visibleNewsBriefs = computed(() =>
@@ -416,15 +404,7 @@ const toggleNewsCount = () => {
 }
 
 // Две свежие промо-карточки новостей под панелью
-const promoNews = computed(() => {
-  if (isEn.value) return enPicks.value.promoNews
-  const picked = pickBySlugs([
-    'scryde-x-probuzhdenie-obt-start',
-    'l2reborn-legacy-rozhdestvenskiy-ivent',
-  ])
-  if (picked.length === 2) return picked
-  return newsBriefsAll.value.slice(0, 2)
-})
+const promoNews = computed(() => opening.value.promoNews)
 
 // Гайды по старту (реальные статьи вместо заглушек макета)
 const startGuides = computed(() =>

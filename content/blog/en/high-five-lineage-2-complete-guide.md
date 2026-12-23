@@ -2,6 +2,7 @@
 title: 'High Five Lineage 2 — A Complete Guide to the Chronicle'
 description: 'What the High Five chronicle in Lineage 2 is, how it differs from Interlude, which classes to choose, and how the endgame, instances, and Territory Wars work. Current for 2026.'
 category: 'Guides'
+chronicles: ['high-five']
 image: '/images/blog/high-five-guide-v2.jpg'
 date: 2026-05-03
 slug: 'high-five-lineage-2-complete-guide'

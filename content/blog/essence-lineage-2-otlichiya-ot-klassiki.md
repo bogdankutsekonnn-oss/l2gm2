@@ -2,6 +2,7 @@
 title: 'Essence Lineage 2 — полный гайд и отличия от классических хроник'
 description: 'Что такое Lineage 2 Essence, чем отличается от Interlude и High Five, какие классы выбрать, как устроена экономика и кому подходит хроника. Актуально на 2026 год.'
 category: 'Гайды'
+chronicles: ['essence', 'interlude']
 image: '/images/blog/essense-guide-v2.jpg'
 date: 2026-04-30
 slug: 'essence-lineage-2-otlichiya-ot-klassiki'

@@ -2,6 +2,7 @@
 title: 'Scryde L2 — Review of the x2, x5, x50, and x1000 Servers in 2026'
 description: 'Scryde in Lineage 2: which servers are running in fall 2026 — X2, X5 Classic, X50 without wipes, X1000. Rates, online, donations, and whether it is worth playing.'
 category: 'Reviews'
+chronicles: ['high-five']
 image: '/images/blog/scryde-obzor-v2.jpg'
 date: 2026-06-04
 updated: 2026-10-21

@@ -5,6 +5,7 @@ date: 2026-05-20
 slug: 'why-scryde-x-died-essence-analysis'
 translationKey: 'pochemu-umer-scryde-x-razbor-essence'
 category: 'News'
+chronicles: ['essence']
 server: 'scryde'
 image: '/images/blog/pochemu-umer-scryde-x-razbor-essence-v2.jpg'
 ---

@@ -2,9 +2,11 @@
 title: 'L2Reborn Guardian: Legendary Skills in Lineage 2 from December 23'
 description: 'On December 23, L2Reborn Guardian plans to update legendary skills and L2 class balance. How to get the books and what will change for Adventurer and Titan in PvP.'
 category: 'News'
+chronicles: ['essence']
 server: 'reborn'
 image: '/images/blog/l2reborn-guardian-legendarnye-umeniya.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T12:55:42+03:00'
 slug: 'l2reborn-guardian-legendary-skills'
 translationKey: 'l2reborn-guardian-legendarnye-umeniya'
 faq:

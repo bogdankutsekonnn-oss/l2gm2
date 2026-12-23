@@ -2,9 +2,11 @@
 title: 'Scryde X in L2: OBT on December 25, Launch on January 8, 2027'
 description: 'Scryde X x1 opens on January 8, 2027, at 20:00 MSK (UTC+3). Two OBT stages from December 25, level caps, a test shop, quests, and rewards for taking part.'
 category: 'News'
+chronicles: ['high-five']
 server: 'scryde'
 image: '/images/blog/scryde-x-probuzhdenie-obt-start-v2.jpg'
 date: 2026-12-21
+publishedAt: '2026-12-21T18:50:00+03:00'
 slug: 'scryde-x-awakening-obt-start'
 translationKey: 'scryde-x-probuzhdenie-obt-start'
 updated: 2026-12-22

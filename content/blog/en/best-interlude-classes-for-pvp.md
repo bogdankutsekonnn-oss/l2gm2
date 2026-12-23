@@ -2,6 +2,7 @@
 title: 'Best Interlude Classes for PvP — Top PvP Classes of 2026'
 description: 'A detailed breakdown of the best PvP classes in Lineage 2 Interlude: Olympiad, mass PvP, sieges, and 1v1. Strengths and weaknesses of every class, builds, and matchups. Current for 2026.'
 category: 'Guides'
+chronicles: ['interlude']
 image: '/images/blog/pvp-interlude-v2.jpg'
 date: 2026-04-30
 slug: 'best-interlude-classes-for-pvp'

@@ -30,7 +30,7 @@ export const EN_BLOG_LISTING_MIN = 3
 const EN_CATEGORY_TO_RU = Object.fromEntries(
   Object.entries(BLOG_CATEGORY_SLUGS_EN).map(([ru, en]) => [en, ru]),
 )
-const SERVER_PATH_RE = /^\/blog\/server\/([^/]+)\/$/
+const SERVER_PATH_RE = /^\/blog\/(server|chronicle)\/([^/]+)\/$/
 const ONE_SEGMENT_RE = /^\/blog\/([^/]+)\/$/
 
 export const isBlogPath = (path) => path === '/blog/' || String(path || '').startsWith('/blog/')
@@ -48,7 +48,7 @@ export const isBlogCategorySlug = (slug) =>
 export function ruBlogPathToEn(ruPath, ruToEn = {}) {
   if (ruPath === '/blog/') return '/en/blog/'
   const server = ruPath.match(SERVER_PATH_RE)
-  if (server) return `/en/blog/server/${server[1]}/`
+  if (server) return `/en/blog/${server[1]}/${server[2]}/`
   const match = ruPath.match(ONE_SEGMENT_RE)
   if (!match) return null
   const slug = match[1]

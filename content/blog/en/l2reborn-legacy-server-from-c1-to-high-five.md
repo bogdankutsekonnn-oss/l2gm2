@@ -2,6 +2,7 @@
 title: 'L2Reborn Legacy — a New Lineage 2 Server from C1 to High Five'
 description: 'L2Reborn is preparing Legacy — a long-term Lineage 2 (L2) server from C1 to High Five: a subscription model, a fight against drivers and 24/7 CP, a fatigue system, and a possible Classic replacement.'
 category: 'News'
+chronicles: ['interlude', 'high-five', 'classic']
 server: 'reborn'
 image: '/images/blog/l2reborn-legacy-server-ot-c1-do-high-five-v2.jpg'
 date: 2026-06-03

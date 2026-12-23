@@ -5,6 +5,7 @@ category: 'News'
 server: 'lu4'
 image: '/images/blog/lu4-plechi-a-grade-28-dekabrya.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T11:40:41+03:00'
 slug: 'lu4-a-grade-shoulders-december-28'
 translationKey: 'lu4-plechi-a-grade-28-dekabrya'
 faq:

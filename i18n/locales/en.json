@@ -223,6 +223,8 @@
     "articleNotFound": "Article not found",
     "serverFound": "{name}: {count} found",
     "guidesAndReviews": "Guides & Reviews",
+    "chronicleEmpty": "Articles for this chronicle are coming soon",
+    "chronicleNotFound": "Chronicle section not found",
     "serverEmpty": "Articles for this server are coming soon",
     "tryAnotherQuery": "Try another search query",
     "viewsAria": "Views: {n}",

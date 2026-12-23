@@ -4,6 +4,7 @@ description: 'Vanya Balaklava выпустил ролик о судьбе сер
 date: 2026-05-20
 slug: 'pochemu-umer-scryde-x-razbor-essence'
 category: 'Новости'
+chronicles: ['essence']
 server: 'scryde'
 image: '/images/blog/pochemu-umer-scryde-x-razbor-essence-v2.jpg'
 ---

@@ -2,6 +2,7 @@
 title: 'High Five Lineage 2 — полный гайд по хронике'
 description: 'Что такое хроника High Five в Lineage 2, чем отличается от Interlude, какие классы выбрать, как устроен эндгейм, инстансы и территориальные войны. Актуально на 2026 год.'
 category: 'Гайды'
+chronicles: ['high-five']
 image: '/images/blog/high-five-guide-v2.jpg'
 date: 2026-05-03
 slug: 'high-five-lineage-2-polnyj-gajd'

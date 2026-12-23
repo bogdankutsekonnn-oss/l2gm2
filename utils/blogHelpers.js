@@ -1,4 +1,5 @@
 // Утилиты для объединения и отображения материалов блога (RU + EN).
+import { isNewsCategory } from './blogLocale.js'
 
 const MONTHS_GEN_RU = [
   'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
@@ -35,8 +36,10 @@ export function normalizeBlogEntry(doc, source = 'blog', locale = 'ru') {
     category: isNews ? (locale === 'en' ? 'News' : 'Новости') : doc.category || (locale === 'en' ? 'Articles' : 'Статьи'),
     image: doc.image || '',
     date: doc.date || '',
+    publishedAt: doc.publishedAt || '',
     updated: doc.updated || '',
     server: doc.server || '',
+    chronicles: doc.chronicles || [],
     readingMinutes: estimateReadingMinutes(doc),
   }
 }
@@ -110,5 +113,27 @@ export function mergeAndSortEntries(blogDocs = [], newsDocs = [], locale = 'ru')
     ...(blogDocs || []).map((d) => normalizeBlogEntry(d, 'blog', locale)),
     ...(newsDocs || []).map((d) => normalizeBlogEntry(d, 'news', locale)),
   ]
-  return combined.sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  return combined.sort(compareBlogEntries)
+}
+
+// date остаётся календарной датой; updated не влияет на порядок публикаций.
+export function compareBlogEntries(a, b) {
+  const dateOrder = (b.date || '').localeCompare(a.date || '')
+  if (dateOrder) return dateOrder
+  const time = (entry) => {
+    const parsed = Date.parse(entry.publishedAt || '')
+    return Number.isFinite(parsed) ? parsed : 0
+  }
+  const timeOrder = time(b) - time(a)
+  if (timeOrder) return timeOrder
+  // У материалов одной партии или без времени один и тот же порядок в RU и EN.
+  return (a.translationKey || a.slug || '').localeCompare(b.translationKey || b.slug || '')
+}
+
+/** Главная карточка и две следующие новости в едином порядке для RU и EN. */
+export function pickBlogOpening(entries = []) {
+  const news = entries.filter((entry) => isNewsCategory(entry.category))
+  const heroArticle = news[0] || entries[0] || null
+  const remainingNews = news.filter((entry) => entry.key !== heroArticle?.key)
+  return { heroArticle, promoNews: remainingNews.slice(0, 2), remainingNews }
 }

@@ -2,6 +2,7 @@
 title: 'Как выбрать сервер Lineage 2 в 2026 году — полный гайд по Л2'
 description: 'Полный гайд по выбору сервера Lineage 2 в 2026: хроника, рейт, тип сервера, проверка проекта и подбор под стиль игры. Пошаговый алгоритм для новичков и ветеранов.'
 category: 'Гайды'
+chronicles: ['interlude', 'high-five', 'essence', 'classic']
 image: '/images/blog/choose-server-v2.jpg'
 date: 2026-05-17
 slug: 'kak-vybrat-server-lineage-2-2026'

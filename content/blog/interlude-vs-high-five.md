@@ -2,6 +2,7 @@
 title: 'Interlude vs High Five — какую хронику выбрать в 2026 году'
 description: 'Подробное сравнение Interlude и High Five в Lineage 2: баланс классов, PvP, PvE, экипировка, подклассы, осады и территориальные войны. Помогаем выбрать хронику.'
 category: 'Статьи'
+chronicles: ['interlude', 'high-five']
 image: '/images/blog/interlude-vs-hf-v2.jpg'
 date: 2026-04-15
 slug: 'interlude-vs-high-five'

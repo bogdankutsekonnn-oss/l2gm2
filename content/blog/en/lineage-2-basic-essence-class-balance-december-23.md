@@ -2,9 +2,11 @@
 title: 'Lineage 2 BASIC and Essence: Korean Class Balance Patch, Dec 23'
 description: 'The December 23 Korean Lineage 2 patch adjusts eight classes, raises EXP and SP rewards in BASIC activities, and adds a 100 Adena cube and holiday rewards.'
 category: 'News'
+chronicles: ['essence']
 server: 'official'
 image: '/images/blog/lineage-2-basic-essence-balans-klassov-23-dekabrya.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T08:43:42+03:00'
 slug: 'lineage-2-basic-essence-class-balance-december-23'
 translationKey: 'lineage-2-basic-essence-balans-klassov-23-dekabrya'
 updated: 2026-12-23

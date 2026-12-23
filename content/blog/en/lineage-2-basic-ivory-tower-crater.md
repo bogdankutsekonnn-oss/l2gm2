@@ -5,6 +5,7 @@ category: 'News'
 server: 'official'
 image: '/images/blog/lineage-2-basic-krater-bashni-slonovoy-kosti.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T08:18:56+03:00'
 slug: 'lineage-2-basic-ivory-tower-crater'
 translationKey: 'lineage-2-basic-krater-bashni-slonovoy-kosti'
 updated: 2026-12-22

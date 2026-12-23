@@ -2,9 +2,11 @@
 title: "Lineage 2 в России: 18 лет с запуска официальных серверов"
 description: "Официальные серверы Lineage 2 в России открылись 15 декабря 2008 года. История Main, Legacy и Essence, новые версии и календарь обновлений на начало 2027."
 category: 'Новости'
+chronicles: ['essence', 'classic']
 server: 'official'
 image: '/images/blog/lineage-2-v-rossii-18-let-v2.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T08:18:56+03:00'
 slug: 'lineage-2-v-rossii-18-let'
 updated: 2026-12-22
 faq:

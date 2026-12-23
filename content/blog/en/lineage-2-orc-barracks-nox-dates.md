@@ -2,9 +2,11 @@
 title: 'Lineage 2: Orc Barracks Dates for Legacy and Nox for Main in Russia'
 description: '4game will release Orc Barracks for Lineage 2 Legacy on January 27 and Nox for Main on February 3, 2027. New zones, the Nox class, leveling, and the update calendar.'
 category: 'News'
+chronicles: ['classic']
 server: 'official'
 image: '/images/blog/lineage-2-orc-barracks-nox-daty-v2.jpg'
 date: 2026-12-21
+publishedAt: '2026-12-21T18:50:00+03:00'
 slug: 'lineage-2-orc-barracks-nox-dates'
 translationKey: 'lineage-2-orc-barracks-nox-daty'
 updated: 2026-12-22

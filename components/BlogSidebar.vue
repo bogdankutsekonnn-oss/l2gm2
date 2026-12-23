@@ -87,14 +87,15 @@
       </NuxtLink>
     </section>
 
-    <template v-if="mode === 'home'">
+    <template v-if="mode === 'home' || mode === 'chronicle'">
       <!-- 4. По хроникам -->
       <section class="rail-panel rail-panel--chronicles">
         <h2>{{ $t('blog.sidebarByChronicles') }}</h2>
         <NuxtLink
           v-for="ch in chronicles"
           :key="ch.slug"
-          :to="lp(`/chronicle/${ch.slug}/`)"
+          :to="lp(`/blog/chronicle/${ch.slug}/`)"
+          :aria-current="activeChronicle === ch.slug ? 'page' : undefined"
           class="rail-row rail-row--tight"
         >
           <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path opacity="0.3" d="M11.5 9C11.5 7.93333 9.16667 7.22222 8 7C11.7333 7 14.2222 8.77778 15 9.66667V25C15 26.0667 10.3333 26.7778 8 27C10.8 26.4667 11.5 25.4444 11.5 25V9Z" fill="white" /><path opacity="0.3" d="M20.5 6.02941C20.5 4.94706 22.8333 4.22549 24 4C20.2667 4 17.7778 5.80392 17 6.70588V24.9706C17 26.0529 21.6667 26.7745 24 27C21.2 26.4588 20.5 25.4216 20.5 24.9706V6.02941Z" fill="white" /></svg>
@@ -103,6 +104,9 @@
         </NuxtLink>
       </section>
 
+    </template>
+
+    <template v-if="mode === 'home'">
       <!-- 5. Статьи -->
       <section v-if="articlesList.length" class="rail-panel rail-panel--articles">
         <div class="rail-heading">
@@ -154,10 +158,12 @@
 
 <script setup>
 import { formatShortDate } from '~/utils/blogHelpers.js'
+import { BLOG_CHRONICLES } from '~/utils/blogChronicles.js'
 
 defineProps({
   mode: { type: String, default: 'home' }, // 'home' | 'server'
   activeServer: { type: String, default: '' },
+  activeChronicle: { type: String, default: '' },
   articlesList: { type: Array, default: () => [] },
   beginnerList: { type: Array, default: () => [] },
   archiveList: { type: Array, default: () => [] },
@@ -167,12 +173,7 @@ const { lp, isEn, locale } = useSiteLocale()
 const { getServers, getServerTexts } = useBlogServers()
 const servers = getServers()
 
-const chronicles = [
-  { slug: 'interlude', name: 'Interlude' },
-  { slug: 'high-five', name: 'High Five' },
-  { slug: 'essence', name: 'Essence' },
-  { slug: 'classic', name: 'Classic' },
-]
+const chronicles = BLOG_CHRONICLES
 
 // Вычисляем высоту длинного сайдбара, чтобы он прилипал по нижнему краю при прокрутке
 const railRef = ref(null)

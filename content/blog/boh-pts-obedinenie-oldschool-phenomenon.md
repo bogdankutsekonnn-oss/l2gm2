@@ -5,6 +5,7 @@ category: 'Новости'
 server: 'boh'
 image: '/images/blog/boh-pts-obedinenie-oldschool-phenomenon.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T11:40:41+03:00'
 slug: 'boh-pts-obedinenie-oldschool-phenomenon'
 faq:
   - q: "Когда объединят OldSchool x7 и Phenomenon x20?"

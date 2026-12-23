@@ -5,6 +5,7 @@ category: 'Новости'
 server: 'reborn'
 image: '/images/blog/l2reborn-legacy-rozhdestvenskiy-ivent-v2.jpg'
 date: 2026-12-21
+publishedAt: '2026-12-21T18:50:00+03:00'
 slug: 'l2reborn-legacy-rozhdestvenskiy-ivent'
 updated: 2026-12-22
 faq:

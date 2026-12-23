@@ -10,6 +10,7 @@ import {
   EN_BLOG_LISTING_MIN,
 } from '~/utils/blogLocale.js'
 import { BLOG_CATEGORIES } from '~/composables/useBlogCategories.js'
+import { BLOG_CHRONICLES, filterArticlesByChronicle } from '~/utils/blogChronicles.js'
 import { BLOG_SERVERS } from '~/composables/useBlogServers.js'
 
 type SitemapOptions = {
@@ -26,6 +27,7 @@ type Article = {
   date?: string
   updated?: string
   server?: string
+  chronicles?: string[]
   translationKey?: string
 }
 
@@ -119,6 +121,15 @@ export default defineSitemapEventHandler(async (event) => {
     )
   })
 
+  const blogChronicleUrls = BLOG_CHRONICLES.flatMap(({ slug }) => {
+    const enCount = filterArticlesByChronicle(enArticles, slug).length
+    return localizedUrls(
+      `/blog/chronicle/${slug}/`,
+      enCount >= EN_BLOG_LISTING_MIN ? `/en/blog/chronicle/${slug}/` : null,
+      { changefreq: 'weekly', priority: 0.7 },
+    )
+  })
+
   // Статьи: перевод связывается с оригиналом через translationKey
   const articleOptions = (a: Article) => ({
     lastmod: a.updated || a.date,
@@ -150,6 +161,7 @@ export default defineSitemapEventHandler(async (event) => {
     ...localizedUrls('/blog/', hasEnBlog ? '/en/blog/' : null, { changefreq: 'daily', priority: 0.9 }),
     ...categoryUrls,
     ...serverUrls,
+    ...blogChronicleUrls,
     ...articleUrls,
     ...enOnlyUrls,
     ...localizedUrls('/placement/', '/en/placement/', { changefreq: 'monthly', priority: 0.6 }),

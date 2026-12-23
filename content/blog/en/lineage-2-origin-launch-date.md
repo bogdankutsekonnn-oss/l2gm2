@@ -5,6 +5,7 @@ category: 'News'
 server: 'official'
 image: '/images/blog/lineage-2-origin-data-starta.jpg'
 date: 2026-12-21
+publishedAt: '2026-12-21T22:12:33+03:00'
 slug: 'lineage-2-origin-launch-date'
 translationKey: 'lineage-2-origin-data-starta'
 updated: 2026-12-22

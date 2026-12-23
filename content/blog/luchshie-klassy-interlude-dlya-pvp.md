@@ -2,6 +2,7 @@
 title: 'Лучшие классы Interlude для PvP — топ PvP-классов 2026'
 description: 'Подробный разбор лучших PvP-классов в Lineage 2 Interlude: Олимпиада, масс-PvP, осады и 1v1. Сильные и слабые стороны каждого класса, билды и матчапы. Актуально на 2026 год.'
 category: 'Гайды'
+chronicles: ['interlude']
 image: '/images/blog/pvp-interlude-v2.jpg'
 date: 2026-04-30
 slug: 'luchshie-klassy-interlude-dlya-pvp'

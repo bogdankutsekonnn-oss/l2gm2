@@ -5,6 +5,7 @@ category: 'Новости'
 server: 'elmorelab'
 image: '/images/blog/elmorelab-bartz-x3-gracia-part-1.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T11:40:41+03:00'
 slug: 'elmorelab-bartz-x3-gracia-part-1'
 faq:
   - q: "Когда ElmoreLab Bartz перешёл на Gracia Part 1?"

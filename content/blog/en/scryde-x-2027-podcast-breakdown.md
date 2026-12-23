@@ -2,9 +2,11 @@
 title: "Scryde X 2027 in Lineage 2: Developer Podcast Ahead of OBT"
 description: "Scryde X 2027 podcast with TaHaToC: new classes, Olympiad talents, rare crafting, champion schedules, hunting grounds, economy and plans for the client."
 category: 'News'
+chronicles: ['high-five']
 server: 'scryde'
 image: '/images/blog/scryde-x-2027-podcast.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T08:48:28+03:00'
 slug: 'scryde-x-2027-podcast-breakdown'
 translationKey: 'scryde-x-2027-razbor-podkasta'
 faq:

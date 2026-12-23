@@ -2,6 +2,7 @@
 title: 'Lineage 2 Chronicles: The History from C1 to Interlude'
 description: 'How Lineage 2 evolved from the first C1 chronicles to the gold standard of Interlude. The history of updates, key innovations, and why Interlude became iconic.'
 category: 'Articles'
+chronicles: ['interlude']
 image: '/images/blog/chronicles-history-v2.jpg'
 date: 2026-05-03
 slug: 'lineage-2-chronicles-history-c1-c4-interlude'

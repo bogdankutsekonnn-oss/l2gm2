@@ -5,6 +5,7 @@ category: 'News'
 server: 'official'
 image: '/images/blog/lineage-2-lite-v-rossii.jpg'
 date: 2026-12-21
+publishedAt: '2026-12-21T18:34:46+03:00'
 slug: 'lineage-2-lite-in-russia'
 translationKey: 'lineage-2-lite-v-rossii'
 updated: 2026-12-22

@@ -223,6 +223,8 @@
     "articleNotFound": "Статья не найдена",
     "serverFound": "{name}: найдено {count}",
     "guidesAndReviews": "Гайды и обзоры",
+    "chronicleEmpty": "Материалы по этой хронике скоро появятся",
+    "chronicleNotFound": "Раздел хроники не найден",
     "serverEmpty": "Материалы по этому серверу скоро появятся",
     "tryAnotherQuery": "Попробуйте другой запрос",
     "viewsAria": "Просмотры: {n}",

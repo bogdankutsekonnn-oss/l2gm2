@@ -2,8 +2,10 @@
 title: "Dark Dragon Bahamut Interlude x2 в Lineage 2: старт 12 февраля"
 description: "Dark Dragon анонсировал открытие Bahamut Interlude x2 12 февраля 2027: ОБТ 8–11 февраля, полный контент с первого дня, будущий мерж со Smaug x1 и VIP."
 category: 'Новости'
+chronicles: ['interlude']
 image: '/images/blog/dark-dragon-bahamut-interlude-x2.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T09:21:11+03:00'
 slug: 'dark-dragon-bahamut-interlude-x2-start'
 faq:
   - q: "Когда открывается Dark Dragon Bahamut Interlude x2?"

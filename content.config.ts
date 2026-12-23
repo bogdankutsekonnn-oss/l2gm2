@@ -6,9 +6,12 @@ const blogSchema = z.object({
   category: z.string(),
   image: z.string(),
   date: z.string(),
+  // ISO 8601: время первой публикации для сортировки за один день.
+  publishedAt: z.string().optional(),
   updated: z.string().optional(),
   slug: z.string(),
   server: z.string().optional(),
+  chronicles: z.array(z.enum(['interlude', 'high-five', 'essence', 'classic'])).optional(),
   // Слаг соответствующей русской статьи — связывает переводы для hreflang и переключателя языка
   translationKey: z.string().optional(),
   faq: z

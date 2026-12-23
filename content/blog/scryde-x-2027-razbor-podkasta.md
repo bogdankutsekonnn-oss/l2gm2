@@ -2,9 +2,11 @@
 title: "Scryde X 2027 в Lineage 2: подробный разбор подкаста перед ОБТ"
 description: "Разбор подкаста с Танатосом о Скрайд X 2027: новые классы, Олимпиада, rare-крафт, чемпионы, экономика, прокачка и планы на клиент перед стартом 8 января."
 category: 'Новости'
+chronicles: ['high-five']
 server: 'scryde'
 image: '/images/blog/scryde-x-2027-podcast.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T08:48:28+03:00'
 slug: 'scryde-x-2027-razbor-podkasta'
 faq:
   - q: "Когда стартует Скрайд X 2027 и его ОБТ?"

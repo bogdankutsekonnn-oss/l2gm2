@@ -5,6 +5,7 @@ category: 'Новости'
 server: 'boh'
 image: '/images/blog/boh-pts-light-dark-x20-frintezza.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T09:08:48+03:00'
 slug: 'boh-pts-light-dark-x20-frintezza-atribut'
 faq:
   - q: "Когда начинается этап 5.1 на BOH PTS Light и Dark x20?"

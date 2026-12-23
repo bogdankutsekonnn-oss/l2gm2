@@ -101,6 +101,10 @@ for (const f of enFiles) {
     const ruDate = ruText.match(/^date: (.+)$/m)?.[1];
     const enDate = fmText.match(/^date: (.+)$/m)?.[1];
     if (ruDate && enDate && ruDate.trim() !== enDate.trim()) errors.push(`${f}: date mismatch with RU (${enDate} != ${ruDate})`);
+    const ruPublishedAt = ruText.match(/^publishedAt: (.+)$/m)?.[1]?.trim();
+    const enPublishedAt = fmText.match(/^publishedAt: (.+)$/m)?.[1]?.trim();
+    if (ruPublishedAt !== enPublishedAt) errors.push(`${f}: publishedAt mismatch with RU`);
+    if (enPublishedAt && !Number.isFinite(Date.parse(enPublishedAt.replace(/^['"]|['"]$/g, '')))) errors.push(`${f}: invalid publishedAt`);
   }
 }
 

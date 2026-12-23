@@ -2,6 +2,7 @@
 title: 'Скрайд (Scryde) Л2 — обзор серверов x2, x5, x50, x1000 в 2026'
 description: 'Скрайд (Scryde) в Lineage 2: какие серверы работают осенью 2026 — X2, X5 Классик, X50 без вайпов, X1000. Рейты, онлайн, донат, стоит ли играть.'
 category: 'Обзоры'
+chronicles: ['high-five']
 image: '/images/blog/scryde-obzor-v2.jpg'
 date: 2026-06-04
 updated: 2026-10-21

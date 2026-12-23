@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
+import { BLOG_CHRONICLES } from './utils/blogChronicles.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -105,6 +106,7 @@ const staticPageRoutes = [
   '/blog/wiki/',
   ...blogCategoryRoutes,
   ...blogServerRoutes,
+  ...BLOG_CHRONICLES.map(({ slug }) => `/blog/chronicle/${slug}/`),
   '/placement/',
   '/about/',
   '/add-server/',

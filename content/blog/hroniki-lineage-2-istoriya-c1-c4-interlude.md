@@ -2,6 +2,7 @@
 title: 'Хроники Lineage 2: история от C1 до Interlude'
 description: 'Как развивалась Lineage 2 от первых хроник C1 до золотого стандарта Interlude. История обновлений, ключевые нововведения и почему именно Interlude стал культовым.'
 category: 'Статьи'
+chronicles: ['interlude']
 image: '/images/blog/chronicles-history-v2.jpg'
 date: 2026-05-03
 slug: 'hroniki-lineage-2-istoriya-c1-c4-interlude'

@@ -4,6 +4,7 @@ description: 'L2Reborn готовит Legacy — долгосрочный сер
 date: 2026-06-03
 slug: 'l2reborn-legacy-server-ot-c1-do-high-five'
 category: 'Новости'
+chronicles: ['interlude', 'high-five', 'classic']
 server: 'reborn'
 image: '/images/blog/l2reborn-legacy-server-ot-c1-do-high-five-v2.jpg'
 ---

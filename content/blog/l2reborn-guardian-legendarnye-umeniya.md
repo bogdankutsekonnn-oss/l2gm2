@@ -2,9 +2,11 @@
 title: "L2Reborn Guardian: легендарные умения в Lineage 2 с 23 декабря"
 description: "На L2Reborn Guardian 23 декабря планируют обновить легендарные умения и баланс классов Л2. Как получить книги и что изменится у Adventurer и Titan в PvP."
 category: 'Новости'
+chronicles: ['essence']
 server: 'reborn'
 image: '/images/blog/l2reborn-guardian-legendarnye-umeniya.jpg'
 date: 2026-12-22
+publishedAt: '2026-12-22T12:55:42+03:00'
 slug: 'l2reborn-guardian-legendarnye-umeniya'
 faq:
   - q: "Когда обновление Guardian?"

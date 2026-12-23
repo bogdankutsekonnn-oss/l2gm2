@@ -5,6 +5,7 @@ date: 2026-05-21
 slug: 'elmorelab-launches-erica-x3-interlude'
 translationKey: 'elmorelab-startuet-erica-x3-interlude'
 category: 'News'
+chronicles: ['interlude']
 server: 'elmorelab'
 image: '/images/blog/elmorelab-startuet-erica-x3-interlude-v2.jpg'
 ---

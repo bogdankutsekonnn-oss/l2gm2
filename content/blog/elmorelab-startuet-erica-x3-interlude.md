@@ -4,6 +4,7 @@ description: 'ElmoreLab запускает новый сервер Lineage 2 (л
 date: 2026-05-21
 slug: 'elmorelab-startuet-erica-x3-interlude'
 category: 'Новости'
+chronicles: ['interlude']
 server: 'elmorelab'
 image: '/images/blog/elmorelab-startuet-erica-x3-interlude-v2.jpg'
 ---

@@ -2,9 +2,11 @@
 title: "Lineage 2 BASIC и Essence: баланс классов в Корее 23 декабря"
 description: "Патч Lineage 2 в Корее от 23 декабря: изменения восьми классов, больше EXP и SP в активностях BASIC, куб за 100 адены и праздничные награды до 20 января."
 category: 'Новости'
+chronicles: ['essence']
 server: 'official'
 image: '/images/blog/lineage-2-basic-essence-balans-klassov-23-dekabrya.jpg'
 date: 2026-12-23
+publishedAt: '2026-12-23T08:43:42+03:00'
 slug: 'lineage-2-basic-essence-balans-klassov-23-dekabrya'
 updated: 2026-12-23
 faq:
