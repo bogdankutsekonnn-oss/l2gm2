@@ -1,31 +1,34 @@
 ---
 title: 'BOH PTS x7 (VON PTS): Start Guide — Lineage 2 Spots and Classes'
-description: 'A start guide for BOH PTS (VON PTS) x7 in Lineage 2: where to farm solo, reagents in Blazing Swamp, which classes to take for solo farming, and how to earn adena passively.'
+description: 'Archived BOH PTS OldSchool x7 Lineage 2 start guide: hunting spots, classes and farming before the December 24, 2026 merger with Phenomenon x20.'
 category: 'Guides'
 image: '/images/blog/gajd-na-start-boh-pts-x7-v2.jpg'
 date: 2026-06-03
+updated: 2026-12-24
 slug: 'boh-pts-x7-start-guide'
 translationKey: 'gajd-na-start-boh-pts-x7'
 faq:
   - q: 'What is BOH PTS and why is it called "VON PTS"?'
-    a: 'BOH PTS is a project on a PTS build with x7 rates. In the Russian-speaking community the name is read by ear as "VON PTS", and that is the spelling most often typed into search engines. They are two spellings of the same server, and both appear in guides and discussions.'
+    a: 'OldSchool was a BOH PTS world on a PTS build with x7 rates; it merged into Phenomenon x20 on December 24. In the Russian-speaking community the name is read by ear as "VON PTS", and that is the spelling most often typed into search engines. They are two spellings of the same project, and both appear in guides and discussions.'
   - q: 'Which classes are best for solo play on BOH PTS x7?'
-    a: 'The most comfortable for a solo start: Necromancer and Shillien Knight (SK) — top tier thanks to their autonomy and reworked AoE skills. Next come the bards (SWS/BD), Bishop/Prophet for offline buff selling, Eva''s Saint / Shillien Saint, the Paladin for Might of Heroes, and the archers Hawkeye and Phantom Ranger. Summoners, Sorcerer, MM, and tanks (except BD/SK) are not worth taking into solo play.'
+    a: 'The June guide considered Necromancer, bards, Bishop/Prophet, Eva''s Saint / Shillien Saint and archers. Skills have changed after the merger; do not treat this old list as a current x20 tier list.'
   - q: 'Where do you farm reagents on BOH PTS x7?'
-    a: 'The main reagent spot is Blazing Swamp. Lunargent and Quicksilver drop there — what SAP classes need. The alternative (Tower of Insolence) will be constantly occupied by the big war clans, so the demand of the entire server for reagents goes through Blazing Swamp. It is a gold mine for the first 2–3 weeks after launch.'
+    a: 'Blazing Swamp was a suggested reagent spot at the June launch; the guide considered competition at Tower of Insolence. The current x20 drop and farming conditions are unverified.'
   - q: 'Why do melee classes compete harder than mages and archers at the start?'
     a: 'At a spot, the mob goes to whoever deals more damage faster. Mages kill mobs in one or two casts, archers finish them off with crits before a melee class even gets there. The melee arrives — the mob is already dead. That does not mean you should not play melee, but leveling a melee class solo at the start is a separate task.'
   - q: 'How do you earn adena passively through traders?'
-    a: 'Two working scenarios. First — a trader with adena at the Kamaloka entrance: players come out of the instance out of adena, flying to Giran is too much hassle, and with a 20–30% markup the adena sells in a flash. Second — 2–3 traders buying up and selling resources, especially if you have a second-window crafter to upgrade low grade into top grade.'
+    a: 'The June guide described two trading scenarios; margins and demand after the merger are unverified. First — a trader with adena at the Kamaloka entrance: players come out of the instance out of adena, flying to Giran is too much hassle, and with a 20–30% markup the adena sells in a flash. Second — 2–3 traders buying up and selling resources, especially if you have a second-window crafter to upgrade low grade into top grade.'
   - q: 'Is it worth joining BOH PTS x7 if you only play solo?'
-    a: 'Yes, provided you understand: all the juicy spots after level 40 will be taken by the big war clans, and you will need to farm at alternative points along the perimeter. There is enough content for solo — half-HP mobs (Tanor Canyon, SkyShadow, ABG), Forest of Mirrors, Field of Massacre, Blazing Swamp, and the catacombs. The main things are choosing the right class and taking every available adena quest.'
+    a: 'OldSchool x7 is no longer a separate world. See the merger news for the current Old x20 world; the June class and location recommendations remain historical.'
 ---
 
-If you have landed on this page, OBT on **BOH PTS** has most likely already ended and the server is preparing for launch — or has already launched. This guide is written for those who play solo or in a small group of 2–3 people on [x7 rates](/en/rate/x7/). The big clans already know where they will go at launch; what matters more to us is **what they will leave to the solo players** and where an ordinary player has a real chance to settle in and farm.
+**Updated December 24, 2026.** OldSchool x7 has [merged into Phenomenon x20](/en/blog/boh-pts-oldschool-phenomenon-merger/). [BOH PTS confirmed](https://t.me/bohpts/7082) that players should update their client and select Old x20. The June x7 launch guide below is retained as a historical reference; its spots, class advice and economy have not been verified on the merged x20 world.
+
+This guide was written for the June launch of **BOH PTS OldSchool x7**. This guide is written for those who play solo or in a small group of 2–3 people on [x7 rates](/en/rate/x7/). The big clans already know where they will go at launch; what matters more to us is **what they will leave to the solo players** and where an ordinary player has a real chance to settle in and farm.
 
 BOH PTS (in the Russian-speaking community it is more often searched as **"VON PTS"** — that is how the name sounds to a Russian ear) is a project on a PTS build with reworked content for the early stages. In this guide we will go over the layout by location after level 40, talk separately about **Blazing Swamp** as the main earner of the first weeks, and break down the classes for [solo play in Lineage 2](/en/blog/best-solo-classes-lineage-2/).
 
-## The Main Principle: Where the Big War Will Be and Where the Solo Players Will Farm
+## June Launch: Where the Big War Will Be and Where the Solo Players Will Farm
 
 Given the expected online and the number of clans, **all the popular spots after level 40 will be occupied by the big war clans**. That is no reason to be upset — at these locations, out of an hour of playtime **50 minutes is PvP and 10 minutes is farming**. For a solo player or a small group that is the worst scenario: you farm nothing, and you die regularly.
 
@@ -120,7 +123,7 @@ At every location you settle in, **take the extra adena quest**:
 
 An extra **100–300k adena per hour** from the same farming — that is the difference between "rough" and "fine" at launch.
 
-## Which Classes Actually Work Solo
+## Historical Class Advice for x7
 
 The main rule to keep in mind: **melee classes at launch compete with stun classes and mages for mobs and almost always lose**. That does not mean "do not play melee", but leveling a melee class solo is a separate task, and at launch it is harder than it is for ranged/mages.
 
@@ -129,8 +132,7 @@ We did a detailed breakdown of all classes in the [best classes for solo play gu
 ### Top Tier for Solo Farming at Launch
 
 - **Necromancer** — top tier. His summon lets him run instances with both melee and mage groups. A universal unit for solo content.
-- **Shillien Knight (SK)** — on the same level as the Necromancer. The reworked Poison Cloud is now a full-fledged AoE, and farming single-target spots is a joy.
-- **Spellhowler / Eva's Saint (ES) / Shillien Saint (ShS)** — rated highly for their damage, nukes, and heals. For solo, Eva's Saint is even better than a Bishop.
+- **Eva's Saint (ES) / Shillien Saint (ShS)** — rated highly for their damage, nukes, and heals. For solo, Eva's Saint is even better than a Bishop.
 - **Bishop / Prophet (PP)** — a must-have in any party. You can park one on offline trade selling buffs — a parallel income.
 - **Sword Singer / Blade Dancer** — one bard or the other, both perform fine.
 - **Gladiator / Paladin** — the Gladiator is very strong in PvP, but leveling one is a task with an asterisk. A Paladin buffed with Might of Heroes and wielding a two-handed blunt puts out numbers **no worse than a Destroyer under the limits** — the GVG tournament has already shown it.
@@ -143,7 +145,7 @@ We did a detailed breakdown of all classes in the [best classes for solo play gu
 - **Sorcerer** — great in PvP thanks to cancel, but in solo farming it is a pain: not enough mana, and the execution is hard.
 - **Spell Singer** — lots of casting and magic crit chance, but the mana cost is nightmarish and the first AoE comes at level 55–58. Only for the vibes.
 - **Mystic Muse** — the same thing; without a party it never opens up.
-- **Tanks (except BD/SK)** — you will run into the problem of "instances done, where next". Solo farming as a tank at mid levels is painful.
+- **Tanks** — you will run into the problem of "instances done, where next". Solo farming as a tank at mid levels is painful.
 
 **Dwarves** (Spoiler, Crafter) — a category of their own. They bring in money and it is fun, but there is melee leveling plus the tedium of the spoiler profession quests. They come into their own closer to level 70. If you are a dwarf at heart, take one without hesitation — the farming income will be there.
 
@@ -153,6 +155,6 @@ We did a detailed breakdown of all classes in the [best classes for solo play gu
 - **Blazing Swamp + reagents** — the main earner of the first 2–3 weeks.
 - Take **every available quest** at each location you stand at — that is +100–300k adena per hour on top.
 - **A trader selling adena at Kamaloka + traders on resources** — parallel income without taking time away from farming.
-- For solo, go with **Necro, SK, ES, ShS, Bishop/PP, a bard, Paladin/Gladiator, or an archer (Hawk/PR)**. Do not consider Summoners, Sorcerer, or MM for solo play.
+- For solo, go with **Necro, ES, ShS, Bishop/PP, a bard, Paladin/Gladiator, or an archer (Hawk/PR)**. Do not consider Summoners, Sorcerer, or MM for solo play.
 
 If you are looking for alternative [Lineage 2 x7 servers](/en/rate/x7/) or want to compare BOH PTS with other fresh launches — visit the [main L2GM server catalog](/en/) and the [server choice blog](/en/blog/how-to-choose-a-lineage-2-server-2026/).

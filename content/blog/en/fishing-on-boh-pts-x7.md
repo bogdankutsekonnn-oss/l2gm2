@@ -1,17 +1,22 @@
 ---
 title: 'BOH PTS x7 — Fishing as Auto-Farming of Adena and EXP in Lineage 2'
-description: 'We break down fishing on the BOH PTS x7 Lineage 2 server: auto-fishing from level 61, up to 4 hours of 100% EXP, A/S-grade gems, and ultimate buffs. An L2 fishing guide.'
+description: 'Archived BOH PTS OldSchool x7 fishing guide before the Phenomenon x20 merger. What the operator retained, where to check current settings and limits.'
 category: 'News'
 server: 'boh'
 image: '/images/blog/rybalka-na-boh-pts-x7-v2.jpg'
 date: 2026-06-03
+updated: 2026-12-24
 slug: 'fishing-on-boh-pts-x7'
 translationKey: 'rybalka-na-boh-pts-x7'
 ---
 
-The **BOH PTS** server has fully automated fishing — and unlike most [Lineage 2](/en/) projects, here it is not a "checkbox for atmosphere" but a real source of adena, EXP, and resources. Mechanically it is close to Scryde, but with extended content: higher-grade rods, ultimate buffs, a daily quest, and a teleport hat to the NPC. We go through it in order — why you need it, how to start, and how much it actually brings on [x7 rates](/en/rate/x7/).
+**Updated December 24, 2026.** OldSchool x7 has [merged into Phenomenon x20](/en/blog/boh-pts-oldschool-phenomenon-merger/). [BOH PTS confirmed](https://t.me/bohpts/7082) that OldSchool fishing settings are retained initially but will be adjusted later. The June figures and instructions below are not verified for Old x20.
 
-## How to Start Fishing
+The November [official OldSchool wiki](https://bpwiki.com/en/x7-oldschool/articles/offline-fishing) already lists NPC Monakan, Fishing and Fishing Expertise, and the Giran Harbor waterfront. Floats are optional for offline fishing via the app. Check the fishing card for limits and rates. In the November description, the C-grade Pelican takes 125 seconds and the no grade Baby Duck takes 135 seconds. Those are historical x7 figures, not verified merged x20 values.
+
+The June **BOH PTS OldSchool x7** world had fully automated fishing — and unlike most [Lineage 2](/en/) projects, here it is not a "checkbox for atmosphere" but a real source of adena, EXP, and resources. Mechanically it is close to Scryde, but with extended content: higher-grade rods, ultimate buffs, a daily quest, and a teleport hat to the NPC. We go through it in order — why you need it, how to start, and how much it actually brings on [x7 rates](/en/rate/x7/).
+
+## How to Start Fishing — June Version
 
 The entry point is the **NPC Santiago in Giran Harbour**. He teaches the **Fishing** skill and the **Fishing Experience** passive, which raises the chance of catching better fish.
 
@@ -49,7 +54,7 @@ What becomes available:
 - **Ultimate buffs.** The most interesting part: +1 to STR, INT, CON, and MEN, plus a separate buff for EXP and SP. They last **20 minutes** and do not cost a fortune. You can pop them right before PvP at a farming spot — a small but fair advantage.
 - **A daily quest for 70 fish.** The reward is element stones, mem coins, and other consumables that most builds need.
 
-## The Numbers: What Fishing Actually Brings
+## Historical June Figures: Fishing Rewards
 
 Now to the figures announced on the project's forum.
 
