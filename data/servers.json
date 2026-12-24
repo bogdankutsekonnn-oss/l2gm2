@@ -2115,6 +2115,21 @@
     "region": "foreign"
   },
   {
+    "id": 725,
+    "name": "L2CHRONOS.COM",
+    "url": "https://l2chronos.com",
+    "chronicle": "Interlude",
+    "rate": 10,
+    "startDate": "2027-01-15",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-24",
+    "expiresAt": null
+  },
+  {
     "id": 719,
     "name": "L2BONUS.COM",
     "url": "https://l2bonus.com",
