@@ -43,52 +43,8 @@
       </NuxtLink>
     </section>
 
-    <!-- 3. L2 Wiki (заглушка-словарь до запуска полноценной Wiki; пока только на русском) -->
-    <section v-if="!isEn" class="rail-panel rail-panel--book">
-      <div class="rail-heading">
-        <h2>
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>
-          L2 Wiki
-        </h2>
-        <NuxtLink to="/blog/wiki/" class="rail-heading__all">
-          Все темы
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </NuxtLink>
-      </div>
-      <NuxtLink to="/blog/wiki/#term-0" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
-        <span>Хроники</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-      <NuxtLink to="/blog/wiki/#term-1" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6" /><path d="M12 21V3" /><path d="M19 21V9" /></svg>
-        <span>Рейты</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-      <NuxtLink to="/blog/wiki/#term-2" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6" /><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /><path d="m16 16 4 4" /><path d="m19 21 2-2" /><path d="m5 14 4 4" /><path d="m5 21-2-2" /><path d="M7.5 16.5 4 20" /></svg>
-        <span>Классы</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-      <NuxtLink to="/blog/wiki/#term-3" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg>
-        <span>Профессии</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-      <NuxtLink to="/blog/wiki/#term-4" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg>
-        <span>Адена</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-      <NuxtLink to="/blog/wiki/#term-5" class="rail-row">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /><path d="M2 9h20" /></svg>
-        <span>Заряды Души и Духа</span>
-        <svg class="rail-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-      </NuxtLink>
-    </section>
-
     <template v-if="mode === 'home' || mode === 'chronicle'">
-      <!-- 4. По хроникам -->
+      <!-- 3. По хроникам -->
       <section class="rail-panel rail-panel--chronicles">
         <h2>{{ $t('blog.sidebarByChronicles') }}</h2>
         <NuxtLink
@@ -107,7 +63,7 @@
     </template>
 
     <template v-if="mode === 'home'">
-      <!-- 5. Статьи -->
+      <!-- 4. Статьи -->
       <section v-if="articlesList.length" class="rail-panel rail-panel--articles">
         <div class="rail-heading">
           <h2>{{ $t('blog.sidebarArticles') }}</h2>
@@ -126,7 +82,7 @@
         </NuxtLink>
       </section>
 
-      <!-- 6. Для новичков -->
+      <!-- 5. Для новичков -->
       <section v-if="beginnerList.length" class="rail-panel">
         <h2>{{ $t('blog.sidebarBeginners') }}</h2>
         <NuxtLink
@@ -139,7 +95,7 @@
         </NuxtLink>
       </section>
 
-      <!-- 7. Из архива -->
+      <!-- 6. Из архива -->
       <section v-if="archiveList.length" class="rail-panel">
         <h2>{{ $t('blog.sidebarArchive') }}</h2>
         <NuxtLink
@@ -169,7 +125,7 @@ defineProps({
   archiveList: { type: Array, default: () => [] },
 })
 
-const { lp, isEn, locale } = useSiteLocale()
+const { lp, locale } = useSiteLocale()
 const { getServers, getServerTexts } = useBlogServers()
 const servers = getServers()
 

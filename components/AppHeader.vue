@@ -17,38 +17,15 @@
           </nav>
         </div>
         <div class="header-right">
-          <div class="lang-switch" role="group" :aria-label="$t('nav.switchLanguage')">
-            <NuxtLink
-              :to="ruSwitchUrl"
-              class="lang-switch__btn"
-              :class="{ 'is-active': locale === 'ru' }"
-              :aria-current="locale === 'ru' ? 'true' : undefined"
-            >
-              RU
-            </NuxtLink>
-            <NuxtLink
-              :to="enSwitchUrl"
-              class="lang-switch__btn"
-              :class="{ 'is-active': locale === 'en' }"
-              :aria-current="locale === 'en' ? 'true' : undefined"
-            >
-              EN
-            </NuxtLink>
-          </div>
+          <LanguageDropdown />
           <NuxtLink :to="lp('/add-server/')" class="btn-primary">
             {{ $t('nav.addServer') }}
           </NuxtLink>
         </div>
 
-        <!-- Мобильный переключатель языка + бургер -->
+        <!-- Мобильный выбор языка + бургер -->
         <div class="mobile-actions">
-          <NuxtLink
-            :to="locale === 'ru' ? enSwitchUrl : ruSwitchUrl"
-            class="mobile-lang-btn"
-            :aria-label="$t('nav.switchLanguage')"
-          >
-            {{ locale === 'ru' ? 'EN' : 'RU' }}
-          </NuxtLink>
+          <LanguageDropdown />
           <button class="burger-btn" @click="menuOpen = true" :aria-label="$t('nav.openMenu')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M21 16H3V14H21V16ZM21 10H3V8H21V10Z" fill="white"/>
@@ -191,17 +168,7 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
-/* Переключатель языка RU / EN */
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-button);
-  padding: 2px;
-  gap: 2px;
-}
-
+/* Ссылки выбора языка в мобильном меню */
 .lang-switch__btn {
   display: inline-flex;
   align-items: center;
@@ -360,19 +327,6 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 10px;
-  }
-
-  .mobile-lang-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 10px;
-    border-radius: var(--radius-button);
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-primary);
-    font-size: var(--font-sm);
-    font-weight: var(--font-semibold);
-    text-decoration: none;
   }
 
   .burger-btn {
