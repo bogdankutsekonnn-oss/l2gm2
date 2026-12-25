@@ -1,10 +1,11 @@
 ---
-title: "BOH PTS Light and Dark x20: Epic Results, December 22–23"
-description: "BOH PTS Light and Dark x20 epic results for December 22–23: first Frintezza, Baium and Zaken winners, clan results and a guide to the post-epic interview."
+title: "BOH PTS Light and Dark x20: Epic Results, December 22–24"
+description: "BOH PTS Light and Dark x20 year-end epic results for December 22–24: first Frintezza, Baium and Orfen winners, clan standings by boss and interview timestamps."
 category: 'News'
 server: 'boh'
 image: '/images/blog/boh-pts-x20-epics-december-22-23.jpg'
 date: 2026-12-24
+updated: 2026-12-25
 publishedAt: '2026-12-24T10:12:40+03:00'
 slug: 'boh-pts-x20-epic-results-december-22-23'
 translationKey: 'boh-pts-x20-itogi-epikov-22-23-dekabrya'
@@ -13,15 +14,17 @@ faq:
     a: "According to the December 22 results, spidersense won Frintezza on Dark and Op2 won it on Light."
   - q: "Who won Baium on December 23?"
     a: "The Dark results list spidersense and FragMe together, while zero is listed on Light."
-  - q: "Where can I listen to the post-epic BOH PTS interview?"
-    a: "The December 23 recording is available in the official BOH PTS Telegram channel, post 7079. This article links to it and lists the main topics with timestamps."
+  - q: "Who won Orfen on BOH PTS x20 on December 24?"
+    a: "The Dark results list spidersense and FragMe together, while SunRise is listed on Light."
+  - q: "Where can I listen to the post-epic BOH PTS interviews?"
+    a: "The December 23 and 24 recordings are available in the official BOH PTS Telegram channel, posts 7079 and 7097. This article links to them and provides timestamps."
   - q: "When is the New Year break for epic bosses?"
     a: "The project announced no epic boss respawns from December 28, 2026 through January 3, 2027. Olympiad and sieges remain on the calendar."
 ---
 
-Two nights of epic boss competition have concluded on **BOH PTS Light and Dark x20** following the transition to stage 5.1. Clans fought the season's first Frintezza and returned to Zaken and Baium the following evening. The two realms produced notably different results: recurring names appeared beside major bosses on Dark, while the Light wins were spread among different clans.
+Three nights of epic boss competition have concluded on **BOH PTS Light and Dark x20** following the transition to stage 5.1. Clans fought the season's first Frintezza and returned to Zaken and Baium the following evening. The two realms produced notably different results: recurring names appeared beside major bosses on Dark, while the Light wins were spread among different clans.
 
-On December 23, the project released a Radio BOH PTS interview featuring clan players. We have collected the official results for both days alongside a listening guide to the broadcast, so you can see who won each encounter and locate the topics you want to hear.
+December 24 marked the final epic encounters of the year. We have collected the official results for all three evenings with a listening guide to the Radio BOH PTS interviews from December 22–24.
 
 ## First Frintezza results on December 22
 
@@ -61,6 +64,23 @@ These results show which clans performed well at this week's individual encounte
 
 Source: [official BOH PTS December 23 results](https://t.me/bohpts/7073).
 
+## The final epics of the year: December 24
+
+On Dark, spidersense and FragMe were again listed together for three bosses: Ant Queen, Core and Orfen. On Light, those results went to zero, KISQ and SunRise respectively. Welcome2Ukraine took Varkaron and Taklacan on Dark, while Octavis went to different clans in each realm.
+
+| Boss | Dark x20 | Light x20 |
+| --- | --- | --- |
+| Ant Queen | spidersense + FragMe | zero |
+| Core | spidersense + FragMe | KISQ |
+| Orfen | spidersense + FragMe | SunRise |
+| Varkaron | Welcome2Ukraine | Op2 |
+| Taklacan | Welcome2Ukraine | BoyoviGusi |
+| Octavis | NightRiders | ZavodTeam |
+
+Across December 22–24, spidersense and FragMe appear together in eight rows of the Dark result reports. All six December 24 results on Light list different clans. These are individual encounter results, not a population ranking or confirmation of jewelry drops.
+
+Source: [official December 24 results](https://t.me/bohpts/7086).
+
 ## Post-epic clan interview: where to listen
 
 On December 23, the project's official channel posted an audio recording of Jeka BoHa speaking with clan-war participants. The listed topics include epic results, clan relationships, rivalries and preparations for future encounters, familiar subjects to followers of Big War, Mid War and Low War.
@@ -85,6 +105,24 @@ Below is a listening guide to the chapters published by Radio BOH PTS. A full tr
 [Listen to the complete December 23 interview on Telegram](https://t.me/bohpts/7079).
 
 The [December 22 episode](https://t.me/bohpts/7068) can also provide context for the first evening. Published after the first Frintezza, its program lists representatives of Welcome2Ukraine, spidersense, FragMe, MVP, zero, 3nF, Op2, Marihuana and SunRise.
+
+### Interviews following the final epics on December 24
+
+Radio BOH PTS released another episode, nearly 41 minutes long, after the last epic fights of the year. The published timestamps list nine guests from Big War, Mid War and Low War across both realms. This is a navigation guide, not a transcript or a summary of their statements.
+
+| Timestamp | Guest | Division |
+| --- | --- | --- |
+| 00:18 | ARG (Welcome2Ukraine) | Mid War Dark |
+| 02:08 | Aferist (FragMe) | Big War Dark |
+| 04:05 | DieCasT (Op2) | Mid War Light |
+| 12:21 | MrZaxar (ZavodTeam) | Low War Light |
+| 15:55 | Pencil (KISQ) | Big War Light |
+| 18:28 | Marsh (NightRiders) | Low War Dark |
+| 21:18 | Wizard (SunRise) | Big War Light |
+| 25:51 | ifraerOK (spidersense) | Big War Dark |
+| 28:32 | cmdshka (zero) | Big War Light |
+
+[Listen to the December 24 episode on Telegram](https://t.me/bohpts/7097).
 
 ## What to expect next week
 
