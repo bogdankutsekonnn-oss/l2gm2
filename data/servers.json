@@ -1,5 +1,20 @@
 [
   {
+    "id": 726,
+    "name": "L2PIT",
+    "url": "https://l2pit.ru",
+    "chronicle": "C4",
+    "rate": 10,
+    "startDate": "2026-11-05",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-26",
+    "expiresAt": null
+  },
+  {
     "id": 610,
     "name": "LA2GAME.NET",
     "url": "https://la2game.net",
