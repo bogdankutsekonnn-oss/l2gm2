@@ -54,13 +54,13 @@
 
     <div class="filter-section">
       <a
-        href="https://menaris.net/ru?ref=DD3D6PDD"
+        href="https://l2pit.ru/"
         class="promo-banner"
         target="_blank"
         rel="sponsored nofollow noopener"
       >
         <img
-          src="/images/promo-menaris.webp"
+          src="/images/promo-l2pit.png"
           :alt="$t('common.promoBannerAlt')"
           class="promo-image"
           width="240"

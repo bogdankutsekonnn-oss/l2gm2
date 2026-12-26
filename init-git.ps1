@@ -15,7 +15,7 @@ Write-Host "Создание первого коммита..." -ForegroundColor 
 git commit -m "Initial commit: MVP L2Oops-clone SEO Platform
 
 - Базовая структура Nuxt 3 проекта
-- Компоненты (Header, Footer, ServerCard, FiltersPanel, TopBanner)
+- Компоненты (Header, Footer, ServerCard, FiltersPanel)
 - Динамические SEO-страницы для фильтров
 - Автогенерация страниц на основе данных
 - Интеграция дизайн-системы

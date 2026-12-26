@@ -18,8 +18,7 @@ l2gm2/
 │   ├── AppHeader.vue   # Шапка сайта (sticky)
 │   ├── AppFooter.vue   # Футер
 │   ├── ServerCard.vue  # Карточка сервера
-│   ├── FiltersPanel.vue # Панель фильтров
-│   └── TopBanner.vue   # Рекламный баннер
+│   └── FiltersPanel.vue # Панель фильтров
 ├── composables/        # Композаблы Nuxt
 │   ├── useFilters.js   # Логика фильтрации
 │   ├── useSeo.js       # Генерация SEO-метаданных

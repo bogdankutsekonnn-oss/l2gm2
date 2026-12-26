@@ -1,9 +1,6 @@
 <template>
   <div class="app-layout" :class="{ 'app-layout--blog': isBlogRoute }">
     <AppHeader />
-    <div v-if="!isBlogRoute" class="banner-wrapper">
-      <TopBanner />
-    </div>
     <main class="main-content" :class="{ 'main-content--blog': isBlogRoute }">
       <slot />
     </main>
@@ -346,26 +343,17 @@ body {
   overflow: hidden;
 }
 
-.banner-wrapper {
-  position: relative;
-  width: 100%;
-  z-index: 0;
-}
-
 .main-content {
   flex: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--spacing-lg);
-  margin-top: -200px;
+  padding: 94px var(--spacing-lg) 0;
   position: relative;
   z-index: 2;
 }
 
 .main-content--blog {
-  margin-top: 0;
-  padding-top: 94px;
   padding-bottom: 24px;
 }
 
@@ -376,18 +364,12 @@ body {
 
 @media (max-width: 1024px) {
   .main-content {
-    padding: 0;
-    margin-top: 0;
-    padding-top: 64px;
+    padding: 64px 0 0;
   }
 
   .main-content--blog {
     padding-top: 64px;
     padding-bottom: 16px;
-  }
-
-  .banner-wrapper {
-    display: none;
   }
 }
 </style>
