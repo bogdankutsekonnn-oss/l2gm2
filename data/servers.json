@@ -1,5 +1,20 @@
 [
   {
+    "id": 727,
+    "name": "L2PIT",
+    "url": "https://l2pit.ru",
+    "chronicle": "C4",
+    "rate": 10,
+    "startDate": "2026-11-05",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-26",
+    "expiresAt": null
+  },
+  {
     "id": 445,
     "name": "SCRYDE X5",
     "url": "https://scryde.game",
@@ -1713,23 +1728,6 @@
     "description": null,
     "createdAt": "2026-12-26",
     "expiresAt": null
-  },
-  {
-    "id": 727,
-    "name": "L2PIT",
-    "url": "https://l2pit.ru",
-    "chronicle": "C4",
-    "rate": 10,
-    "startDate": "2026-12-30",
-    "cardType": "premium",
-    "icons": [
-      "hot-start"
-    ],
-    "avatarUrl": null,
-    "ownerId": null,
-    "description": null,
-    "createdAt": "2026-12-26",
-    "expiresAt": "2027-01-10"
   },
   {
     "id": 739,
