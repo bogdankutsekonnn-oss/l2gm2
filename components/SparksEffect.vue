@@ -8,6 +8,7 @@ import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 const canvasRef = ref(null)
 let animationId = null
 let resizeHandler = null
+let resizeObserver = null
 
 onMounted(async () => {
   await nextTick()
@@ -34,12 +35,22 @@ onMounted(async () => {
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect()
-    w = canvas.width = rect.width
-    h = canvas.height = rect.height
+    const width = Math.round(rect.width)
+    const height = Math.round(rect.height)
+    if (width === w && height === h) return
+    w = canvas.width = width
+    h = canvas.height = height
+    // Искры, созданные для старого размера, могут оказаться вне карточки.
+    for (const s of sparks) Object.assign(s, createSpark())
   }
 
   resizeHandler = resize
   window.addEventListener('resize', resizeHandler)
+  // Карточка может сменить размер после монтирования (например, после обновления данных).
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(canvas)
+  }
   // Defer initial sizing to after first paint so layout is already committed
   requestAnimationFrame(resize)
 
@@ -94,6 +105,9 @@ onUnmounted(() => {
   }
   if (resizeHandler) {
     window.removeEventListener('resize', resizeHandler)
+  }
+  if (resizeObserver) {
+    resizeObserver.disconnect()
   }
 })
 </script>

@@ -56,6 +56,21 @@ function hasActivePlacement(s) {
   return new Date(s.expiresAt) >= today
 }
 
+// Старый сервер без активного размещения: синк не должен ни возвращать его в json,
+// ни затирать им актуальную запись из того же ключа.
+function isStale(s) {
+  return !!s.startDate && isOlderThanOneMonth(s.startDate) && !hasActivePlacement(s)
+}
+
+// В API может быть несколько записей одного сервера (например, старая и новая).
+// Для ключа выбираем одну: с активным платным размещением, затем с более свежим стартом.
+function isPreferred(candidate, current) {
+  const candPaid = hasActivePlacement(candidate)
+  const currPaid = hasActivePlacement(current)
+  if (candPaid !== currPaid) return candPaid
+  return new Date(candidate.startDate) > new Date(current.startDate)
+}
+
 async function fetchApproved() {
   const res = await fetch(API_URL, { headers: { Accept: 'application/json' } })
   if (!res.ok) throw new Error(`API ${res.status} ${res.statusText}`)
@@ -82,9 +97,8 @@ const byKey = new Map(existing.map((s) => [serverKey(s), s]))
 let maxId = existing.reduce((m, s) => Math.max(m, s.id || 0), 0)
 const todayStr = new Date().toISOString().split('T')[0]
 
-let added = 0
-let updated = 0
-
+// Группируем ответ API по ключу до применения, чтобы старая запись не затирала новую.
+const dbByKey = new Map()
 for (const db of dbServers) {
   const entry = {
     name: (db.name || '').toUpperCase(),
@@ -99,6 +113,19 @@ for (const db of dbServers) {
     expiresAt: db.expiresAt ?? null,
     ...(db.category ? { category: db.category } : {}),
   }
+
+  const key = serverKey(db)
+  const prev = dbByKey.get(key)
+  if (!prev || isPreferred(entry, prev.entry)) {
+    dbByKey.set(key, { db, entry })
+  }
+}
+
+let added = 0
+let updated = 0
+
+for (const { db, entry } of dbByKey.values()) {
+  if (isStale(entry)) continue
 
   const key = serverKey(db)
   const found = byKey.get(key)
@@ -126,9 +153,6 @@ for (const db of dbServers) {
   } else {
     // Устаревший сервер без активного размещения — не возвращаем в json,
     // его только что вычистил update-servers.js.
-    if (db.startDate && isOlderThanOneMonth(db.startDate) && !hasActivePlacement(entry)) {
-      continue
-    }
     maxId++
     const fresh = {
       id: maxId,
