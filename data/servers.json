@@ -1996,6 +1996,21 @@
     "expiresAt": null
   },
   {
+    "id": 756,
+    "name": "PLAYNEWDAWN",
+    "url": "https://playnewdawn.online",
+    "chronicle": "Interlude",
+    "rate": 1,
+    "startDate": "2027-01-08",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-28",
+    "expiresAt": null
+  },
+  {
     "id": 749,
     "name": "LEGENDARY & MOBA",
     "url": "https://legendary.town",
