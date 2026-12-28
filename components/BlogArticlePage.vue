@@ -449,6 +449,29 @@ if (!article.value) {
   throw createError({ statusCode: 404, message: t('blog.articleNotFound') })
 }
 
+// На клиенте статья приходит из локальной WASM-копии контент-базы.
+// Если она устарела и в строке нет тела, один раз перезагружаем страницу —
+// после перезагрузки сработает запечённый в HTML article из payload.
+if (import.meta.client) {
+  const body = article.value.body
+  const hasBody = Array.isArray(body?.value)
+    ? body.value.length > 0
+    : Array.isArray(body?.children) && body.children.length > 0
+  const reloadKey = `blog-body-reload:${locale.value}:${props.slug}`
+  try {
+    if (!hasBody) {
+      if (!sessionStorage.getItem(reloadKey)) {
+        sessionStorage.setItem(reloadKey, '1')
+        window.location.reload()
+      }
+    } else {
+      sessionStorage.removeItem(reloadKey)
+    }
+  } catch {
+    // sessionStorage может быть недоступен в приватном режиме или политиках браузера
+  }
+}
+
 // Просмотры и реакции общие у перевода и оригинала
 const postKey = computed(() => `blog:${article.value.translationKey || article.value.slug}`)
 const categorySlug = computed(() => getCategorySlug(article.value.category))
