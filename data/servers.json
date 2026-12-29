@@ -1747,6 +1747,21 @@
     "expiresAt": null
   },
   {
+    "id": 757,
+    "name": "REXO",
+    "url": "https://rexo.uk/",
+    "chronicle": "Interlude",
+    "rate": 3,
+    "startDate": "2027-01-01",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-29",
+    "expiresAt": null
+  },
+  {
     "id": 564,
     "name": "L2MID.NET",
     "url": "https://l2mid.net",
