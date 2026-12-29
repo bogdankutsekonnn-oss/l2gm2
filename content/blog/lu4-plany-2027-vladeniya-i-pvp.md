@@ -3,7 +3,7 @@ title: "Lu4 в Lineage 2: планы на 2027 год, владения и PvP"
 description: "MasterWork раскрыл планы Lu4 на 2027 год: дома для семей, форты, доход с территорий, более продолжительные PvP-бои и новые эпические боссы."
 category: 'Новости'
 server: 'lu4'
-image: '/images/blog/lu4-2027-roadmap.jpg'
+image: '/images/blog/lu4-2027-roadmap-v2.jpg'
 date: 2026-12-29
 publishedAt: '2026-12-29T10:43:30+03:00'
 slug: 'lu4-plany-2027-vladeniya-i-pvp'

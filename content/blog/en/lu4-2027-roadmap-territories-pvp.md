@@ -3,7 +3,7 @@ title: "Lu4 Lineage 2 Roadmap for 2027: Territories and PvP"
 description: "MasterWork outlines Lu4's 2027 plans: family homes, clan forts, territory income, longer PvP encounters, upcoming epic bosses and the Grand Olympiad."
 category: 'News'
 server: 'lu4'
-image: '/images/blog/lu4-2027-roadmap.jpg'
+image: '/images/blog/lu4-2027-roadmap-v2.jpg'
 date: 2026-12-29
 publishedAt: '2026-12-29T10:43:30+03:00'
 slug: 'lu4-2027-roadmap-territories-pvp'
