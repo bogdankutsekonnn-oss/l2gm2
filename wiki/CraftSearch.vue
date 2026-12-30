@@ -9,7 +9,7 @@
       <p v-if="!results.length" class="w-muted">{{w.t('Ничего не найдено','No results')}}</p>
       <button v-for="({item,recipes,selected},i) of results" :key="item.id" type="button" class="w-option wc-option" role="option" :aria-selected="cursor===i" :id="'wc-option-'+i" :data-recipe-search="item.id" @click="select(item)" @mousedown.prevent>
         <GameIcon :name="item.icon" lazy/>
-        <span class="wc-name"><strong>{{w.name(item)}}</strong><small v-if="!w.en&&item.en!==w.name(item)">{{item.en}}</small><small v-else>ID {{item.id}}</small></span>
+        <span class="wc-name"><strong>{{w.name(item)}}<template v-if="item.extraEn"> ({{w.t(item.extra||item.extraEn,item.extraEn)}})</template></strong><small v-if="!w.en&&item.en!==w.name(item)">{{item.en}}</small><small v-else>ID {{item.id}}</small></span>
         <GradeChip :value="item.grade"/>
         <span class="wc-choice-info">
           <template v-if="selected">{{w.t('В расчёте','In plan')}}</template>

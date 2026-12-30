@@ -15,7 +15,8 @@ const item=computed(()=>w.db.items[props.id])
 const value=computed(()=>props.qty?b.goals.find(g=>g.id===props.id)?.qty:(props.price?b.prices:b.stock)[props.id]??'')
 function enter(e){b.held=props.id;e.target.select()}
 function input(e){
- const raw=e.target.value.replace(/\D/g,'').slice(0,props.qty?7:8)
+ let raw=e.target.value.replace(/\D/g,'').slice(0,props.qty?7:8)
+ if(props.qty&&raw==='0')raw='1'
  if(raw!==e.target.value)e.target.value=raw
  ctx.change(props.id,raw,props.qty?'qty':props.price?'price':'stock')
 }

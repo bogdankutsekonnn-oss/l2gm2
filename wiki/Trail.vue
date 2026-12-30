@@ -53,7 +53,7 @@ const chain=computed(()=>{
   const c=w.db.classes[p.params.get('prof')]
   const lv=w.rec?.by?.[c.id]?.find(s=>s[1]===+p.params.get('rank'))?.[0]
   add('classes',w.t('Классы и профессии','Classes and professions'))
-  add(c.path+(lv?'?lvl='+lv:''),c.en)
+  add(c.path+(lv?'?lvl='+lv:''),w.name(c))
  }else{
   const origin=from?.group===g&&!from.id?from:null
   const label=origin&&filtered(origin)

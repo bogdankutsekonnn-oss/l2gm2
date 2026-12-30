@@ -31,7 +31,7 @@ async function load(v){
     }
   }
   if(db.world!==v||db.format!==1)throw Error('Unexpected game version')
-  const all=[],books={},makers={},byCode=Object.create(null),byNum=Object.create(null)
+  const all=[],books={},makers={},byCode=Object.create(null),byNum=Object.create(null),bySkillNum=Object.create(null)
   const lists=Object.create(null)
   const groups={}
   for(const key of sections){
@@ -43,13 +43,14 @@ async function load(v){
       all.push(entry)
       if(key==='items'&&entry.code)byCode[entry.code]=entry
       if(key==='npcs'&&entry.num)byNum[entry.num]=entry
+      if(key==='skills'&&entry.num&&!bySkillNum[entry.num])bySkillNum[entry.num]=entry
     }
   }
   for(const rec of Object.values(db.recipes)){
     ;(makers[rec.product]??=[]).push(rec)
     for(const [id] of rec.materials)(books[id]??=[]).push(rec)
   }
-  return markRaw({...db,lists,all,byCode,byNum,makers,usedBy:books,groups})
+  return markRaw({...db,lists,all,byCode,byNum,bySkillNum,makers,usedBy:books,groups})
 }
 export function database(v) {
   if(!Object.hasOwn(byWorld,v))throw Error('Unknown world')
@@ -71,6 +72,7 @@ export function record(db,path){
   if(numLead){
     if(Object.hasOwn(db[group],numLead))return db[group][numLead]
     if(group==='npcs'&&db.byNum?.[numLead])return db.byNum[numLead]
+    if(group==='skills'&&db.bySkillNum?.[numLead])return db.bySkillNum[numLead]
   }
   return null
 }
@@ -84,7 +86,10 @@ export function headline(db,state,en){
   if(!group)return en?'Lineage 2 Wiki':'Вики Lineage 2'
   const item=record(db,path)
   if(item)return label(item,en)
-  if(group==='craft'&&id&&Object.hasOwn(db.recipes,id))return label(db.items[db.recipes[id].product],en)
+  if(group==='craft'){
+    if(state.params?.has('more'))return en?'Multiple items — Crafting calculator':'Несколько предметов — Калькулятор крафта'
+    if(id&&Object.hasOwn(db.recipes,id))return label(db.items[db.recipes[id].product],en)
+  }
   if(group==='map'&&id&&Object.hasOwn(db.locs,id))return label(db.locs[id],en)
   const topic=topics[group==='guide'?path:group]
   return topic?.[Number(en)]||(en?'Page not found':'Страница не найдена')

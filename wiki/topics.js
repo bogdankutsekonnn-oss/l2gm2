@@ -2,7 +2,7 @@ import seoSlugs from './seo-slugs.json'
 
 // Locale-independent keys are also used by the static generator and old bookmarks.
 export const versions = [
-  ['il','','Interlude','The Chaotic Throne'],
+  ['il','','Interlude','The Chaotic Chronicle'],
   ['h5','high-five','High Five','The Chaotic Throne'],
 ].map(([key,slug,title,subtitle])=>({key,slug,title,subtitle}))
 export const byWorld = Object.fromEntries(versions.map(e=>[e.key,e]))

@@ -2,7 +2,7 @@
   <section v-if="list.length" class="w-panel wd-related">
     <h2><a v-if="to" :href="w.href(to)" class="w-title">{{title}}<UiIcon name="chevron-right" :size="20"/></a><template v-else>{{title}}</template></h2>
     <a v-for="e of shown" :key="e.path" class="w-row" :href="w.href(e.path)" :data-tip="e.path">
-      <GameIcon :name="e.icon" :size="24" lazy/><span class="wd-record-name">{{w.name(e,full)}}</span>
+      <GameIcon :name="e.icon" :size="24" lazy/><span class="wd-record-name">{{w.name(e,full)}}<small v-if="e.extraEn" class="w-note"> {{w.t(e.extra||e.extraEn,e.extraEn)}}</small></span>
       <span v-if="e.level" class="w-right wd-related-level">{{w.clock(w.levels(e))}}</span>
       <GradeChip v-else-if="e.grade" class="w-right" :value="e.grade"/>
       <UiIcon name="chevron-right" :size="16"/>

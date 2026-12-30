@@ -71,7 +71,7 @@
             <Rewards :q="e" compact/>
             <UiIcon class="w-list-arrow" name="chevron-right" :size="16"/>
           </div>
-          <a v-else class="w-tr" :href="w.href(e.path)" :data-tip="e.path">
+          <a v-else class="w-tr" :href="entryLink(e)" :data-tip="e.path">
             <span class="w-entity">
               <GameIcon :name="e.icon" :size="32" lazy/>
               <span><strong>{{w.name(e)}}</strong>
@@ -200,8 +200,21 @@ const sortOptions=computed(()=>{
  return list
 })
 function set(field,value){w.go(w.to({[field]:value}))}
-function applyRange(e){w.go(w.to(Object.fromEntries(new FormData(e.target))))}
-function setRange(e){if(e.target.validity.valid)set(e.target.name,e.target.value)}
+const clampLevel=val=>{if(val===''||val==null)return '';const n=Math.trunc(Number(val));if(!Number.isFinite(n))return '';return String(Math.max(1,Math.min(99,n)))}
+function applyRange(e){
+ const raw=Object.fromEntries(new FormData(e.target))
+ let lo=clampLevel(raw.min),hi=clampLevel(raw.max)
+ if(lo&&hi&&+lo>+hi)[lo,hi]=[hi,lo]
+ w.go(w.to({min:lo||null,max:hi||null}))
+}
+function setRange(e){
+ const next={[e.target.name]:clampLevel(e.target.value)}
+ let lo=e.target.name==='min'?next.min:clampLevel(param('min'))
+ let hi=e.target.name==='max'?next.max:clampLevel(param('max'))
+ if(lo&&hi&&+lo>+hi)[lo,hi]=[hi,lo]
+ w.go(w.to({min:lo||null,max:hi||null}))
+}
+const entryLink=e=>w.href(group.value==='skills'&&param('prof')?e.path+'?prof='+encodeURIComponent(param('prof')):e.path)
 function reset(){w.go(joinQuery(group.value,{q:param('q'),view:param('view')}))}
 const list=computed(()=>{
  const g=group.value
@@ -213,7 +226,12 @@ const list=computed(()=>{
   if(kind&&String(e.kind)!==kind||grade&&e.grade!==grade||loc&&e.loc!==loc||region&&e.region!==region)return false
   if(race&&g==='classes'&&e.race!==race&&w.race(e.race)!==race)return false
   if(race&&g==='quests'&&e.races?.length&&!e.races.includes(race))return false
-  if(repeat&&Number(e.repeat)!==+repeat||prof&&!e.by?.[prof]||min&&!(e.level>=+min)||max&&!(e.level<=+max))return false
+  if(repeat&&Number(e.repeat)!==+repeat||prof&&!e.by?.[prof])return false
+  if(min||max){
+   const lo=e.level||0,hi=e.high||lo
+   if(min&&!(hi>=+min))return false
+   if(max&&!(lo&&lo<=+max))return false
+  }
   if(loot==='drop'&&!e.drops?.length||loot==='spoil'&&!e.spoil?.length)return false
   return true
  })

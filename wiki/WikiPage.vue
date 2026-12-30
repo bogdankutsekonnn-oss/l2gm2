@@ -25,9 +25,10 @@ const { isEn, stripLocale } = useSiteLocale()
 const failed = ref(false)
 const normalize = (url) => parseWiki(url.split('#')[0])
 
-// On static SSR, render without query params; client query filters apply on hydration.
-const initialUrl = import.meta.server ? route.path : route.fullPath
-const page = shallowRef(normalize(initialUrl))
+// On static SSR, pages are pre-rendered without query params. Keep the initial
+// client render identical to route.path so Vue hydration never mismatches hrefs,
+// then apply route.fullPath (filters, ?id=, ?more=) cleanly in onMounted().
+const page = shallowRef(normalize(route.path))
 const catalog = shallowRef(null)
 
 let revision = 0
@@ -98,7 +99,7 @@ function isValidWikiState(db, st) {
   if (st.group === 'guide') return Object.hasOwn(topics, st.path)
   if (!st.id) return Object.hasOwn(topics, st.group)
   if (sections.includes(st.group)) return Boolean(record(db, st.path))
-  if (st.group === 'craft') return Object.hasOwn(db.recipes, st.id)
+  if (st.group === 'craft') return st.params?.has('more') || Object.hasOwn(db.recipes, st.id) || /^i\d+$/.test(st.id)
   if (st.group === 'map') return Object.hasOwn(db.locs, st.id)
   return false
 }

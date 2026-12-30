@@ -75,7 +75,7 @@ label.wd-step-text{cursor:pointer}
 .wd-path .w-course[aria-current]{color:var(--choice-focus)}
 .wd-guide .folio-accordion summary{padding:16px 0}
 .wd-training-filters .w-line{justify-content:flex-start;gap:16px}
-.wd-levels .folio-chip{min-width:40px;padding-inline:8px}
+.wd-levels .folio-chip{min-width:40px;height:40px;padding-inline:8px}
 .wd-descriptions{cursor:pointer}
 .wd-descriptions input{width:20px;height:20px;accent-color:var(--choice-check)}
 .wd-training,.wd-loot,.wd-ability{container:stats / inline-size}
@@ -177,6 +177,7 @@ a.wd-mat{min-height:48px;box-shadow:inset 0 1px var(--hairline)}
   .wd-loot .w-drop>span:empty{display:none}
   .wd-training [data-field],.wd-loot [data-field]{display:inline-flex;align-items:baseline;gap:8px}
   .wd-training [data-field]::before,.wd-loot [data-field]::before{content:attr(data-field);color:var(--paper-note);font:400 13px/20px var(--body-font)}
+  .wd-training .w-book-ic:not(:has(a)){display:none}
 }
 @container stats (max-width:432px){
   .wd-ability .w-ability-row{font-size:13px;grid-template-columns:48px 48px minmax(0,1fr) 40px}

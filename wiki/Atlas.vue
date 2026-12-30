@@ -6,7 +6,7 @@
         <UiIcon name="map-pin" :size="20"/>
         <select :aria-label="w.t('Локация на карте','Map location')" :value="site.id" data-locate @change="w.go('map/'+$event.target.value)">
           <optgroup v-for="[title,places] of groups" :key="title" :label="title">
-            <option v-for="e of places" :key="e.id" :value="e.id">{{w.name(e)}}</option>
+            <option v-for="e of places" :key="e.id" :value="e.id" :selected="e.id===site.id">{{w.name(e)}}</option>
           </optgroup>
         </select>
         <UiIcon name="chevron-down"/>
@@ -54,13 +54,17 @@
   </div>
 </template>
 <script setup>
-import {computed,ref,onMounted,onBeforeUnmount,watch} from 'vue'
+import {computed,ref,onMounted,onBeforeUnmount,watch,nextTick} from 'vue'
 import {useWiki,media} from './useWiki.js'
 import {point,portals,famous} from './geo.js'
 import UiIcon from './UiIcon.vue'
 import Related from './Related.vue'
-const w=useWiki(),viewport=ref(),nearby=ref(),width=ref(0),height=ref(0),cx=ref(0),cy=ref(0),z=ref(0.7),drag=ref(null)
+const w=useWiki(),viewport=ref(),nearby=ref(),width=ref(720),height=ref(520),drag=ref(null)
 const site=computed(()=>Object.hasOwn(w.db.locs,w.p.id)?w.db.locs[w.p.id]:w.db.locs['town-of-aden']||w.db.lists.locs.find(e=>e.kind==='town')||w.db.lists.locs[0])
+const wide=['gf','h5'].includes(w.p.world)
+const shift=wide?0:924,W=2625-shift,H=2460,max=1.8
+const initialPt=point(site.value)||[1880,1536]
+const cx=ref(initialPt[0]-shift),cy=ref(initialPt[1]),z=ref(point(site.value)?0.7:0.46)
 const placeLabel=e=>w.t(e.area,e.areaEn)||w.kind(e)
 const region=computed(()=>placeLabel(site.value))
 const groups=computed(()=>{
@@ -77,8 +81,6 @@ const local=computed(()=>groups.value.get(region.value)||[])
 const near=computed(()=>w.db.lists.npcs.filter(e=>e.loc===site.value.id||e.locs?.includes(site.value.id)).sort((a,b)=>Number(b.kind==='boss')-Number(a.kind==='boss')||a.level-b.level))
 const quests=computed(()=>w.db.lists.quests.filter(q=>q.loc===site.value.id||near.value.some(n=>portals[n.id]===q.id)))
 const controls=computed(()=>[['in','plus',w.t('Приблизить','Zoom in')],['out','minus',w.t('Отдалить','Zoom out')],['home','crosshair',w.t('Вернуться к локации','Center on location')]])
-const wide=['gf','h5'].includes(w.p.world)
-const shift=wide?0:924,W=2625-shift,H=2460,max=1.8
 const min=computed(()=>Math.max(width.value/W,height.value/H))
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const dx=computed(()=>width.value/2-z.value*cx.value),dy=computed(()=>height.value/2-z.value*cy.value)
@@ -133,12 +135,20 @@ function move(e){
  cx.value=p[2]-(e.clientX-p[0])/z.value;cy.value=p[3]-(e.clientY-p[1])/z.value
  bounds()
 }
-let observer
+let observer,centered=false
 onMounted(()=>{
- const size=()=>{if(viewport.value){width.value=viewport.value.clientWidth;height.value=viewport.value.clientHeight;bounds()}}
- observer=new ResizeObserver(size);observer.observe(viewport.value);size();home();revealSite()
+ const size=()=>{
+  if(!viewport.value)return
+  width.value=viewport.value.clientWidth
+  height.value=viewport.value.clientHeight
+  if(width.value>0&&height.value>0){
+   if(!centered){centered=true;home()}
+   else bounds()
+  }
+ }
+ observer=new ResizeObserver(size);observer.observe(viewport.value);size();nextTick(revealSite)
 })
 onBeforeUnmount(()=>observer?.disconnect())
 watch(site,home)
-watch([site,region],revealSite,{flush:'post'})
+watch([site,region],()=>nextTick(revealSite),{flush:'post'})
 </script>

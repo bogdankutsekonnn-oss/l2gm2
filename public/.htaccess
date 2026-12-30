@@ -29,11 +29,9 @@ RewriteCond %{REQUEST_URI} !(.*)/$
 RewriteCond %{REQUEST_URI} !\.(png|jpg|jpeg|gif|svg|webp|avif|ico|css|js|woff2?|ttf|eot|mp4|webm|pdf|xml|json|txt|php|bin)$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
 
-# SPA fallback for dynamic / non-prerendered Wiki v2 URLs (thin items, regular mobs, skills, craft plans)
+# SPA fallback for dynamic / non-prerendered Wiki v2 URLs (skills by slug, thin items, custom 404 screen)
+# Must point to /200.html (clean Nuxt SPA shell without baked /wiki/ payload) so Vue Router
+# reads the real browser path instead of silently redirecting back to /wiki/.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^en/wiki/.+$ /en/wiki/index.html [L]
-
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^wiki/.+$ /wiki/index.html [L]
+RewriteRule ^(?:en/)?wiki/.+$ /200.html [L]

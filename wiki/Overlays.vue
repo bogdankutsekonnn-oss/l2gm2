@@ -18,7 +18,7 @@
         <div v-if="m.type==='share'" class="wx-share">
           <input type="text" :aria-label="w.t('Ссылка на расчёт','Plan link')" readonly :value="m.link(inventory)" @focus="$event.target.select()">
           <label><input type="checkbox" v-model="inventory" data-share-stock>{{w.t('Включить запасы и цены','Include inventory and prices')}}</label>
-          <p v-if="inventory" class="w-note">{{w.t('Количества и цены будут видны всем, у кого есть ссылка.','Anyone with this link can see your quantities and prices.')}}</p>
+          <p class="w-note">{{inventory?w.t('Количества и цены будут видны всем, у кого есть ссылка.','Anyone with this link can see your quantities and prices.'):w.t('По умолчанию передаётся только список предметов — ваши запасы и цены останутся личными.','By default only the item list is shared — your inventory and prices stay private.')}}</p>
         </div>
         <div class="w-wrap w-sub">
           <button type="button" data-confirm class="folio-primary" @click="confirm">{{m.confirm||w.t('Подтвердить','Confirm')}}</button>

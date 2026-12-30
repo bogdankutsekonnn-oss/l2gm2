@@ -26,7 +26,7 @@
       <div v-if="tip" class="wd-advice"><UiIcon name="info" :size="20"/><p><RichText :text="tip"/></p></div>
       <div v-if="plan.selected.length" class="w-line wd-restart">
         <a :href="w.href('hud')" class="w-clear w-to-tracker"><UiIcon name="panels-top-left"/>{{w.topic('hud')}}</a>
-        <button type="button" class="w-clear" :data-restart="q.id" @click="w.mark(q,null,false)"><UiIcon name="rotate-ccw"/>{{w.t('Начать заново','Start over')}}</button>
+        <button type="button" class="w-clear" :data-restart="q.id" @click="restartQuest"><UiIcon name="rotate-ccw"/>{{w.t('Начать заново','Start over')}}</button>
       </div>
     </section>
     <section v-else-if="starts.length||area" class="w-panel">
@@ -91,4 +91,13 @@ const follow=computed(()=>w.db.lists.quests.filter(x=>x.requirements?.includes(q
 const boss=computed(()=>w.db.npcs[({348:'baium',337:'antaras',618:'valakas'})[q.id]])
 const newClasses=computed(()=>w.db.lists.classes.filter(c=>c.quests?.includes(q.id)))
 const near=computed(()=>w.db.lists.quests.filter(x=>x!==q&&x.kind===q.kind).sort((a,b)=>Number(b.loc===q.loc)-Number(a.loc===q.loc)||Math.abs(a.level-q.level)-Math.abs(b.level-q.level)).slice(0,5))
+function restartQuest(){
+ w.modal={
+  type:'confirm',
+  title:w.t('Начать квест заново?','Restart quest?'),
+  body:w.t('Сбросим отмеченные шаги этого квеста. Остальные квесты и закладки сохранятся.','This clears checked steps for this quest. Other quests and bookmarks will stay.'),
+  confirm:w.t('Сбросить','Reset'),
+  action:()=>w.mark(q,null,false)
+ }
+}
 </script>

@@ -25,7 +25,23 @@ import GameIcon from './GameIcon.vue'
 import GradeChip from './GradeChip.vue'
 const props=defineProps({title:String,source:Boolean,rows:Array})
 const w=useWiki(),initial=12,limit=ref(initial)
-const number=computed(()=>new Intl.NumberFormat(w.en?'en-US':'ru-RU',{maximumFractionDigits:8}))
-const pct=x=>(x<1e-8?'<'+number.value.format(1e-8):number.value.format(x))+'%'
-const list=computed(()=>props.rows.map(r=>({...r,obj:props.source?r.owner:w.db.items[r.item]})).filter(r=>r.obj).sort((a,b)=>b.chance-a.chance))
+const loc=computed(()=>w.en?'en-US':'ru-RU')
+const pct=x=>{
+ const digits=x>=1?2:x>=0.01?4:6
+ const fmt=new Intl.NumberFormat(loc.value,{maximumFractionDigits:digits})
+ return (x<1e-6?'<'+fmt.format(1e-6):fmt.format(x))+'%'
+}
+const list=computed(()=>{
+ const seen=new Set()
+ const out=[]
+ for(const r of props.rows){
+  const obj=props.source?r.owner:w.db.items[r.item]
+  if(!obj)continue
+  const key=[obj.en||obj.name,obj.level||'',obj.grade||'',r.low,r.high,r.chance].join('|')
+  if(seen.has(key))continue
+  seen.add(key)
+  out.push({...r,obj})
+ }
+ return out.sort((a,b)=>b.chance-a.chance)
+})
 </script>

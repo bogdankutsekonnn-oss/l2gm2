@@ -17,14 +17,59 @@ export function joinQuery(path,values={}){
  return base+(query.size?'?'+query:'')
 }
 export const titleOf=(db,state,en)=>headline(db,state,en)
-const aliases={'items/7575':'драк лук дб дракобоу дракобов draconic bow db','items/6658':'баюм бай баюма baium ring кольцо баюма','items/57':'деньги аденка money','items/6364':'фб forgotten','items/84':'хомка хома гомун homunculus homunkuluss homa homu хомункулус homunkulus sword','quests/419':'волк волка ошейник питомец получить волка wolf collar wolf quest','quests/348':'баюм бай проход на баюма тряпки baium access','quests/337':'антарас вход ант antharas access','quests/618':'валакас вал valakas access','classes/gladiator':'глад гладиатор','classes/prophet':'пп бафер buffer','classes/hawkeye':'хавк','classes/bladedancer':'бд bd','classes/destroyer':'дестр','locs/tower-of-insolence':'тои toi','locs/antharas-lair':'лоа логово антараса loa','npcs/queen_ant':'ак aq муравьёв'}
+const aliases={
+ 'items/7575':'драк лук дб дракобоу дракобов драконик draconic bow db',
+ 'items/6579':'арка ам аркана arcana mace am',
+ 'items/6658':'баюм бай байум баюма baium ring кольцо баюма',
+ 'items/6660':'ак aq королева муравьев кольцо ак queen ant ring qa',
+ 'items/6656':'антарас антарос ант серьга антараса antharas earring',
+ 'items/6657':'валакас вал ожерелье валакаса valakas necklace',
+ 'items/57':'деньги аденка адена money adena',
+ 'items/1875':'соп sop камень чистоты stone of purity',
+ 'items/1880':'сталь steel',
+ 'items/1890':'мифрил сплав мифриловый сплав mithril alloy ma',
+ 'items/6364':'фб forgotten blade fb',
+ 'items/151':'сом sword of miracles som',
+ 'items/84':'хомка хома гомун homunculus homunkuluss homa homu хомункулус homunkulus sword',
+ 'items/2382':'тм таллум хеви tallum heavy tm',
+ 'items/365':'дк дарк кристал роба dark crystal robe dc',
+ 'quests/192':'семь печатей 7 печатей 7п seven signs',
+ 'quests/234':'саб сабкласс квест на саб квест на сабкласс subclass sub fates whisper',
+ 'quests/235':'мимир эликсир мимира сабкласс mimir elixir',
+ 'quests/241':'нубл нублес дворянство квест на нубл квест на нублес noblesse nobless',
+ 'quests/10283':'фрея квест на фрею проход на фрею freya quest',
+ 'quests/419':'волк волка квест на волка ошейник питомец получить волка wolf collar wolf quest',
+ 'quests/420':'дракончик страйдер квест на дракончика little wing strider',
+ 'quests/348':'баюм бай байум проход на баюма тряпки baium access',
+ 'quests/337':'антарас антарос вход ант antharas access',
+ 'quests/618':'валакас вал valakas access',
+ 'classes/gladiator':'глад гладиатор',
+ 'classes/prophet':'пп бафер buffer',
+ 'classes/hawkeye':'хавк',
+ 'classes/bladedancer':'бд bd',
+ 'classes/swordsinger':'свс sws',
+ 'classes/destroyer':'дестр',
+ 'classes/bishop':'биш бп bp',
+ 'classes/spoiler':'спойлер гном спойл',
+ 'classes/bounty_hunter':'спойлер гном спойл бх bh',
+ 'locs/tower-of-insolence':'тои toi',
+ 'locs/antharas-lair':'лоа логово антараса loa',
+ 'locs/forge-of-the-gods':'фог fog кузница богов',
+ 'npcs/queen_ant':'ак aq qa королева муравьев queen ant',
+ 'npcs/baium':'баюм бай байум baium',
+ 'npcs/antaras':'антарас антарос ант antharas',
+ 'npcs/valakas':'валакас вал valakas'
+}
 const indexes=new WeakMap()
 function index(db){
  if(indexes.has(db))return indexes.get(db)
  const rows=db.all.map(e=>{
   const ru=norm(e.name),en=norm(e.en)
-  const hay=norm([e.name,e.en,e.ru,e.eng,e.num||e.id,e.code,e.jobEn,e.extra,e.extraEn,aliases[e.path],...(kinds[e.group]?.[e.kind]||[])].filter(Boolean).join(' '))
-  return {e,ru,en,hay}
+  const aliasText=norm(aliases[e.path]||'')
+  const aliasWords=aliasText?aliasText.split(' '):[]
+  const gradeHint=e.grade?e.grade.toLowerCase()+' grade '+e.grade.toLowerCase()+' грейд '+({c:'ц грейд ц',b:'б грейд б',a:'а грейд а',s:'с грейд ы грейд',d:'д грейд д'}[e.grade.toLowerCase()]||''):''
+  const hay=norm([e.name,e.en,e.ru,e.eng,e.num||e.id,e.code,e.jobEn,e.extra,e.extraEn,aliasText,gradeHint,...(kinds[e.group]?.[e.kind]||[])].filter(Boolean).join(' '))
+  return {e,ru,en,aliasText,aliasWords,hay}
  })
  indexes.set(db,rows)
  return rows
@@ -33,12 +78,18 @@ function search(db,q,en,group){
  const v=norm(q)
  if(!v)return []
  const words=v.split(' '),results=[]
+ const isNumeric=/^\d+$/.test(v)
+ const groupBoost=g=>g==='quests'?0:g==='items'?1:g==='npcs'?2:g==='classes'?3:g==='locs'?4:5
  for(const r of index(db)){
   if(group&&r.e.group!==group||!words.every(w=>r.hay.includes(w)))continue
-  const score=String(r.e.num||r.e.id)===v||r.ru===v||r.en===v?0:r.en.startsWith(v)||r.ru.startsWith(v)?1:2
-  results.push([r.e,score,label(r.e,en).length])
+  const exactId=String(r.e.num||r.e.id)===v
+  const exactAlias=r.aliasText&&(r.aliasText===v||r.aliasWords.includes(v)||words.length>1&&words.every(w=>r.aliasWords.includes(w)))
+  const exactName=r.ru===v||r.en===v
+  const prefixName=r.en.startsWith(v)||r.ru.startsWith(v)
+  const score=exactId?-2:exactAlias?-1:exactName?0:prefixName?1:(isNumeric?3:2)
+  results.push([r.e,score,exactId?groupBoost(r.e.group):0,label(r.e,en).length])
  }
- return results.sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(r=>r[0])
+ return results.sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(r=>r[0])
 }
 const variants={
  2:[['Передать книгу','Hand over the book',[0,2,3]],['Получить адены','Take the Adena',[0,1]]],
