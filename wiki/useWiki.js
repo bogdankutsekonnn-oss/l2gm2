@@ -6,6 +6,12 @@ import { parsePlan, planAddress } from './craft-path.js'
 const context=Symbol('L2GM Wiki')
 export const useWiki=()=>inject(context)
 export const norm=s=>String(s??'').toLowerCase().replace(/ё/g,'е').replace(/['’]/g,'').replace(/[^a-zа-я0-9]+/g,' ').trim()
+const termSynonyms={
+ ворпал:'vorpal',верпес:'vorpal',веспер:'vesper',венера:'vesper',венеры:'vesper',
+ мойрай:'moirai',морай:'moirai',дестино:'moirai',элегия:'elegia',элегии:'elegia',
+ династия:'dynasty',дино:'dynasty',икарус:'icarus',икар:'icarus',фрея:'freya',фреи:'freya',
+}
+export const matchWord=(hay,w)=>hay.includes(w)||(termSynonyms[w]?hay.includes(termSynonyms[w]):false)
 export const media=path=>globalThis.__WIKI_MEDIA__?.[path]||'/wiki-media/'+path
 export function joinQuery(path,values={}){
  const [base,search]=path.split('?')
@@ -81,7 +87,7 @@ function search(db,q,en,group){
  const isNumeric=/^\d+$/.test(v)
  const groupBoost=g=>g==='quests'?0:g==='items'?1:g==='npcs'?2:g==='classes'?3:g==='locs'?4:5
  for(const r of index(db)){
-  if(group&&r.e.group!==group||!words.every(w=>r.hay.includes(w)))continue
+  if(group&&r.e.group!==group||!words.every(w=>matchWord(r.hay,w)))continue
   const exactId=String(r.e.num||r.e.id)===v
   const exactAlias=r.aliasText&&(r.aliasText===v||r.aliasWords.includes(v)||words.length>1&&words.every(w=>r.aliasWords.includes(w)))
   const exactName=r.ru===v||r.en===v

@@ -3,9 +3,9 @@
     <RichText v-if="line" :text="line"/>
     <template v-else-if="stage">
       <strong v-if="w.t(stage.name,stage.en)">{{w.t(stage.name,stage.en)}} </strong>
-      <span class="wx-stage" v-if="stage.people?.length">
-        {{stage.people.some(k=>w.db.npcs[k]?.kind!=='person')?w.t('Цели','Targets'):w.t('Поговорите с','Talk to')}}
-        <template v-for="(key,p) of stage.people" :key="p"><template v-if="p">, </template><EntityLink :item="w.db.npcs[key]" icon full/></template>
+      <span class="wx-stage" v-if="uniquePeople.length">
+        {{uniquePeople.some(n=>n.kind!=='person')?w.t('Цели','Targets'):w.t('Поговорите с','Talk to')}}
+        <template v-for="(npc,p) of uniquePeople" :key="npc.id"><template v-if="p">, </template><EntityLink :item="npc" icon full/></template>
       </span>
       <span class="wx-stage" v-if="stage.area?.length">
         {{w.t('Локации','Locations')}}
@@ -35,6 +35,17 @@ import EntityLink from './EntityLink.vue'
 const props=defineProps({q:Object,i:Number,control:String})
 const w=useWiki()
 const stage=computed(()=>props.q.stages?.[props.i])
+const uniquePeople=computed(()=>{
+ const seen=new Set(),out=[]
+ for(const key of stage.value?.people||[]){
+  const npc=w.db.npcs[key]
+  if(!npc)continue
+  const label=w.name(npc,true)
+  if(seen.has(label))continue
+  seen.add(label);out.push(npc)
+ }
+ return out
+})
 const line=computed(()=>w.t(props.q.steps?.[props.i],props.q.stepsEn?.[props.i]))
 const routes={
  human:['bloody_fang','giant_spider','poker','blader'],elf:['bloody_claw','crimson_spider','hook_spider','pincer_spider'],

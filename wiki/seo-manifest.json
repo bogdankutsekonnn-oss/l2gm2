@@ -1,44 +1,44 @@
 {
-  "generatedAt": "2026-12-30T07:08:11.818Z",
+  "generatedAt": "2026-12-30T22:04:50.363Z",
   "defaultWorld": "il",
   "worlds": {
     "il": {
-      "file": "wiki-media/db/il-f1ee8108ce6f.bin",
-      "bytes": 1237835,
+      "file": "wiki-media/db/il-a85777f412a3.bin",
+      "bytes": 1238682,
       "seo": {
-        "quests": 342,
+        "quests": 341,
         "classes": 89,
-        "bosses": 229,
+        "bosses": 223,
         "items": 766,
         "locs": 163,
-        "total": 1589
+        "total": 1582
       }
     },
     "h5": {
-      "file": "wiki-media/db/h5-a8dd589d63ed.bin",
-      "bytes": 1621289,
+      "file": "wiki-media/db/h5-dfef905397cc.bin",
+      "bytes": 1633617,
       "seo": {
         "quests": 531,
         "classes": 103,
-        "bosses": 376,
+        "bosses": 371,
         "items": 1849,
         "locs": 274,
-        "total": 3133
+        "total": 3128
       }
     }
   },
-  "totalSeoRoutesRu": 4722,
-  "totalSeoRoutesRuEn": 9444,
+  "totalSeoRoutesRu": 4710,
+  "totalSeoRoutesRuEn": 9420,
   "il": {
     "world": "il",
     "prefix": "/wiki",
     "counts": {
-      "quests": 342,
+      "quests": 341,
       "classes": 89,
-      "bosses": 229,
+      "bosses": 223,
       "items": 766,
       "locs": 163,
-      "total": 1589
+      "total": 1582
     },
     "quests": [
       {
@@ -575,11 +575,6 @@
         "id": "126",
         "slug": "126-the-name-of-evil-2",
         "url": "/wiki/quests/126-the-name-of-evil-2/"
-      },
-      {
-        "id": "127",
-        "slug": "127-kamael-a-window-to-the-future",
-        "url": "/wiki/quests/127-kamael-a-window-to-the-future/"
       },
       {
         "id": "151",
@@ -2309,12 +2304,6 @@
         "url": "/wiki/npcs/29028-valakas/"
       },
       {
-        "id": "valakas_sentinel_ixion",
-        "num": 29040,
-        "slug": "29040-wings-of-flame-ixion",
-        "url": "/wiki/npcs/29040-wings-of-flame-ixion/"
-      },
-      {
         "id": "fairy_queen_timiniel",
         "num": 25423,
         "slug": "25423-fairy-queen-timiniel",
@@ -2373,30 +2362,6 @@
         "num": 25217,
         "slug": "25217-cursed-clara",
         "url": "/wiki/npcs/25217-cursed-clara/"
-      },
-      {
-        "id": "fenril_hound_freki",
-        "num": 29033,
-        "slug": "29033-fenril-hound-freki",
-        "url": "/wiki/npcs/29033-fenril-hound-freki/"
-      },
-      {
-        "id": "fenril_hound_kerinne",
-        "num": 29030,
-        "slug": "29030-fenril-hound-kerinne",
-        "url": "/wiki/npcs/29030-fenril-hound-kerinne/"
-      },
-      {
-        "id": "fenril_hound_kinaz",
-        "num": 29037,
-        "slug": "29037-fenril-hound-kinaz",
-        "url": "/wiki/npcs/29037-fenril-hound-kinaz/"
-      },
-      {
-        "id": "fenril_hound_uruz",
-        "num": 29036,
-        "slug": "29036-fenril-hound-uruz",
-        "url": "/wiki/npcs/29036-fenril-hound-uruz/"
       },
       {
         "id": "fiercetiger_king_angel",
@@ -2637,12 +2602,6 @@
         "num": 29020,
         "slug": "29020-baium",
         "url": "/wiki/npcs/29020-baium/"
-      },
-      {
-        "id": "baium_npc",
-        "num": 29025,
-        "slug": "29025-baium",
-        "url": "/wiki/npcs/29025-baium/"
       },
       {
         "id": "barion",
@@ -8231,10 +8190,10 @@
     "counts": {
       "quests": 531,
       "classes": 103,
-      "bosses": 376,
+      "bosses": 371,
       "items": 1849,
       "locs": 274,
-      "total": 3133
+      "total": 3128
     },
     "quests": [
       {
@@ -13236,12 +13195,6 @@
         "url": "/wiki/high-five/npcs/25726-behemoth-leader/"
       },
       {
-        "id": "npc-25727",
-        "num": 25727,
-        "slug": "25727-dragon-beast",
-        "url": "/wiki/high-five/npcs/25727-dragon-beast/"
-      },
-      {
         "id": "npc-25732",
         "num": 25732,
         "slug": "25732-dragon-beast",
@@ -13434,12 +13387,6 @@
         "url": "/wiki/high-five/npcs/29022-zaken/"
       },
       {
-        "id": "npc-29025",
-        "num": 29025,
-        "slug": "29025-baium",
-        "url": "/wiki/high-five/npcs/29025-baium/"
-      },
-      {
         "id": "valakas",
         "num": 29028,
         "slug": "29028-valakas",
@@ -13554,12 +13501,6 @@
         "url": "/wiki/high-five/npcs/29096-anais/"
       },
       {
-        "id": "npc-29099",
-        "num": 29099,
-        "slug": "29099-baylor",
-        "url": "/wiki/high-five/npcs/29099-baylor/"
-      },
-      {
         "id": "npc-29118",
         "num": 29118,
         "slug": "29118-beleth",
@@ -13630,18 +13571,6 @@
         "num": 29176,
         "slug": "29176-zaken",
         "url": "/wiki/high-five/npcs/29176-zaken/"
-      },
-      {
-        "id": "npc-29177",
-        "num": 29177,
-        "slug": "29177-freya",
-        "url": "/wiki/high-five/npcs/29177-freya/"
-      },
-      {
-        "id": "npc-29178",
-        "num": 29178,
-        "slug": "29178-freya",
-        "url": "/wiki/high-five/npcs/29178-freya/"
       },
       {
         "id": "npc-29179",

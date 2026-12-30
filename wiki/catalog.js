@@ -91,6 +91,7 @@ export function headline(db,state,en){
     if(id&&Object.hasOwn(db.recipes,id))return label(db.items[db.recipes[id].product],en)
   }
   if(group==='map'&&id&&Object.hasOwn(db.locs,id))return label(db.locs[id],en)
+  if(id&&sections.includes(group))return en?'Page not found':'Страница не найдена'
   const topic=topics[group==='guide'?path:group]
   return topic?.[Number(en)]||(en?'Page not found':'Страница не найдена')
 }

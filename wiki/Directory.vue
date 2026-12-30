@@ -40,6 +40,13 @@
           </form>
         </div>
       </div>
+      <div v-if="group!=='find'" class="w-local-filter">
+        <UiIcon name="search" :size="16"/>
+        <input v-model="localQuery" type="search" :placeholder="localPlaceholder" :aria-label="localPlaceholder" autocomplete="off" spellcheck="false" @keydown.enter.prevent="commitLocal" @blur="commitLocal">
+        <button v-if="localQuery" type="button" class="w-local-clear" :aria-label="w.t('Очистить фильтр','Clear filter')" @click="clearLocal">
+          <UiIcon name="x" :size="16"/>
+        </button>
+      </div>
       <DropSelect class="w-sort" field="sort" :items="sortOptions" :value="param('sort')" :label="w.t('Сортировка','Sort order')" :empty="w.t('По умолчанию','Default order')" @select="set('sort',$event)"/>
     </div>
 
@@ -131,8 +138,8 @@
   </section>
 </template>
 <script setup>
-import {computed,ref} from 'vue'
-import {useWiki,joinQuery} from './useWiki.js'
+import {computed,ref,watch,onMounted} from 'vue'
+import {useWiki,joinQuery,norm,matchWord} from './useWiki.js'
 import {sections,kinds,grades,races} from './topics.js'
 import UiIcon from './UiIcon.vue'
 import GameIcon from './GameIcon.vue'
@@ -146,8 +153,31 @@ const param=k=>w.p.params.get(k)||''
 const personal=computed(()=>['recent','saved'].includes(group.value))
 const levelled=computed(()=>['npcs','quests','skills','locs'].includes(group.value))
 const expanded=ref(false)
-const activeFilters=computed(()=>[...w.p.params.keys()].filter(k=>!['view','q','sort','page'].includes(k)).length)
-const dirty=computed(()=>!personal.value&&!!(activeFilters.value||param('sort')))
+const localQuery=ref('')
+onMounted(()=>{localQuery.value=param('filter')})
+watch(()=>[w.p.group,w.p.world,param('filter')],([g,world,f],[pg,pworld])=>{
+ if(g!==pg||world!==pworld)localQuery.value=f
+ else if(f!==localQuery.value&&(!f||!localQuery.value))localQuery.value=f
+})
+watch(localQuery,()=>{if(param('page'))w.go(w.to({page:null}),true)})
+const localPlaceholder=computed(()=>({
+ items:w.t('Фильтр по названию или ID…','Filter items by name or ID…'),
+ npcs:param('kind')==='boss'?w.t('Фильтр по имени босса…','Filter bosses by name…'):w.t('Фильтр по имени моба или ID…','Filter monsters & NPCs…'),
+ quests:w.t('Фильтр по названию квеста…','Filter quests by name…'),
+ skills:w.t('Фильтр по названию умения…','Filter skills by name…'),
+ locs:w.t('Фильтр по названию локации…','Filter locations by name…'),
+ classes:w.t('Фильтр по названию класса…','Filter classes by name…'),
+}[group.value]||w.t('Быстрый фильтр в списке…','Filter list…')))
+function commitLocal(){
+ const next=localQuery.value.trim()
+ if(next!==param('filter'))w.go(w.to({filter:next||null}),true)
+}
+function clearLocal(){
+ localQuery.value=''
+ if(param('filter'))w.go(w.to({filter:null}),true)
+}
+const activeFilters=computed(()=>[...w.p.params.keys()].filter(k=>!['view','q','sort','page','filter'].includes(k)).length)
+const dirty=computed(()=>!personal.value&&!!(activeFilters.value||param('sort')||localQuery.value.trim()))
 const kindTabs=computed(()=>['quests','npcs'].includes(group.value))
 const hasAdvanced=computed(()=>kindTabs.value||group.value==='items'||levelled.value||filters.value.length>1)
 const bossTimers=computed(()=>group.value==='npcs'&&param('kind')==='boss'&&w.db.lists.npcs.some(e=>e.kind==='boss'&&e.respawn))
@@ -215,12 +245,14 @@ function setRange(e){
  w.go(w.to({min:lo||null,max:hi||null}))
 }
 const entryLink=e=>w.href(group.value==='skills'&&param('prof')?e.path+'?prof='+encodeURIComponent(param('prof')):e.path)
-function reset(){w.go(joinQuery(group.value,{q:param('q'),view:param('view')}))}
+function reset(){localQuery.value='';w.go(joinQuery(group.value,{q:param('q'),view:param('view')}))}
 const list=computed(()=>{
  const g=group.value
  if(personal.value)return (g==='saved'?w.bookmarks:w.history).map(w.byPath).filter(Boolean)
  const data=g==='find'?w.search(param('q'),param('section')):w.db.lists[g]||[]
  const {kind,grade,loc,region,race,repeat,prof,min,max,loot,sort}=Object.fromEntries(w.p.params)
+ const qNorm=g!=='find'?norm(localQuery.value):''
+ const qWords=qNorm?qNorm.split(' '):null
  const a=data.filter(e=>{
   if(g==='items'&&e.unlisted&&param('availability')!=='all')return false
   if(kind&&String(e.kind)!==kind||grade&&e.grade!==grade||loc&&e.loc!==loc||region&&e.region!==region)return false
@@ -233,6 +265,10 @@ const list=computed(()=>{
    if(max&&!(lo&&lo<=+max))return false
   }
   if(loot==='drop'&&!e.drops?.length||loot==='spoil'&&!e.spoil?.length)return false
+  if(qWords){
+   const hay=norm([e.name,e.en,e.extra,e.extraEn,e.num||e.id,e.jobEn].filter(Boolean).join(' '))
+   if(!qWords.every(word=>matchWord(hay,word)))return false
+  }
   return true
  })
  const collator=new Intl.Collator(locale(),{numeric:true})
@@ -250,7 +286,7 @@ const pages=computed(()=>Math.ceil(list.value.length/size))
 const page=computed(()=>Math.max(1,Math.min(pages.value,Math.trunc(+param('page'))||1)))
 const visible=computed(()=>list.value.slice((page.value-1)*size,page.value*size))
 const pageNumbers=computed(()=>[...new Set([1,page.value-1,page.value,page.value+1,pages.value])].filter(n=>n>0&&n<=pages.value).sort((a,b)=>a-b))
-const pageLink=n=>w.href(joinQuery(w.p.route,{page:n===1?'':n}))
+const pageLink=n=>w.href(joinQuery(w.p.route,{filter:localQuery.value.trim()||null,page:n===1?'':n}))
 const message=computed(()=>group.value==='saved'?w.t('Откройте карточку и нажмите на значок закладки.','Open an entry and select the bookmark icon.'):group.value==='recent'?w.t('Здесь появятся последние открытые карточки.','The entries you visit will appear here.'):w.t('Проверьте название, ID, хроники или выбранные фильтры.','Check the name, ID, chronicle or selected filters.'))
 function clearHistory(){w.modal={type:'confirm',title:w.t('Очистить историю?','Clear history?'),body:w.t('Удалим недавние страницы только для этих хроник. Закладки и прогресс сохранятся.','This removes recent pages for this chronicle. Your bookmarks and progress will stay.'),confirm:w.t('Очистить','Clear'),action:w.eraseHistory}}
 </script>
