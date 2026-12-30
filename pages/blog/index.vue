@@ -189,8 +189,9 @@
                 :key="srv.slug"
                 :to="lp(`/blog/server/${srv.slug}/`)"
                 class="row folio-chip"
+                :aria-label="getServerTexts(srv).name"
               >
-                {{ getServerTexts(srv).name }}
+                {{ srv.slug === 'official' ? (isEn ? 'Official' : 'Официальные') : getServerTexts(srv).name }}
               </NuxtLink>
             </section>
 

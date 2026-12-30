@@ -779,21 +779,33 @@ body .app-layout .filters-panel .server-finder .select-wrap {
 }
 
 body .app-layout .filters-panel .server-finder select {
+  display: inline-flex;
+  align-items: center;
   width: 100%;
   height: 38px;
-  padding: 1px 28px 0 10px;
+  padding: 0 28px 0 10px;
   color: #f1e7d5;
-  font: 400 13px/18px var(--rail-font);
+  font: 400 13px/20px var(--rail-font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background-color: #0e0e0d;
   background-image: url('/images/folio/select-chevron.svg');
   background-repeat: no-repeat;
-  background-position: right 8px center;
+  background-position: right 10px center;
   background-size: 12px;
   border: 0;
   border-radius: 4px;
   box-shadow: inset 0 0 0 1px #f1e7d524;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   cursor: pointer;
+}
+
+body .app-layout .filters-panel .server-finder select::picker-icon,
+.add6 .add6-field select::picker-icon {
+  display: none;
 }
 
 body .app-layout .filters-panel .server-finder select option {

@@ -13,8 +13,8 @@
 .pl6 .pl6-contact .sub-secondary svg{color:var(--pl-muted)}
 .pl6-group,.pl6-info{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .pl6 .pl6-group h2,.pl6 .pl6-info h2 {
- font:650 32px/32px var(--rail-font);font-variation-settings:"wdth" 45;
- letter-spacing:0;text-transform:uppercase;color:var(--pl-ink)
+ font-family:var(--display-font,'BebasNeue',sans-serif);font-weight:700;font-size:36px;line-height:1.06;
+ font-variation-settings:normal;letter-spacing:-0.02em;text-transform:uppercase;color:var(--pl-ink)
 }
 .pl6 .pl6-list{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--pl-faint)}
 .pl6-line{
