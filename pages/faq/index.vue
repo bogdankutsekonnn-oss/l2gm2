@@ -1,61 +1,46 @@
 <template>
-  <div class="faq-page">
-    <div class="page-wrapper">
-      <Breadcrumbs />
-      <div class="page-header">
-        <h1>{{ $t('common.faqTitle') }}</h1>
-      </div>
+  <div class="sub-wrap">
+    <Breadcrumbs />
+    <h1>{{ $t('common.faqTitle') }}</h1>
 
-      <div class="page-layout">
-        <div class="servers-column">
-          <div class="faq-section">
-            <div class="faq-list">
-              <div
-                v-for="(item, index) in faqItems"
-                :key="index"
-                :class="['faq-item', { 'faq-item--open': openFaq === index }]"
-              >
-                <button class="faq-item__header" @click="toggleFaq(index)">
-                  <span class="faq-item__number">{{ index + 1 }}.</span>
-                  <span class="faq-item__question">{{ item.question }}</span>
-                  <span class="faq-item__icon">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M12 4V20"
-                        stroke="white"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                      <path
-                        d="M4 12H20"
-                        stroke="white"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
-                <Transition name="faq-expand">
-                  <div v-if="openFaq === index" class="faq-item__body">
-                    <p v-html="item.answer"></p>
-                  </div>
-                </Transition>
-              </div>
-            </div>
-          </div>
+    <div class="inner-body">
+      <div class="info6 two6">
+        <div class="questions6">
+          <section
+            v-for="group in faqGroups"
+            :id="group.id"
+            :key="group.id"
+          >
+            <h2>{{ group.title }}</h2>
+            <details
+              v-for="item in group.items"
+              :id="`question-${item.num}`"
+              :key="item.num"
+              :open="item.num === 1"
+            >
+              <summary>
+                <span>{{ String(item.num).padStart(2, '0') }}</span>
+                {{ item.question }}
+              </summary>
+              <p v-html="item.answer"></p>
+            </details>
+          </section>
         </div>
 
-        <div class="filters-column">
-          <FiltersPanel />
-        </div>
+        <aside class="sticky6">
+          <nav class="index6 paper6" :aria-label="isEn ? 'Topics' : 'Темы'">
+            <h2>{{ isEn ? 'Topics' : 'Темы' }}</h2>
+            <a v-for="group in faqGroups" :key="group.id" :href="`#${group.id}`">
+              {{ group.title }}
+            </a>
+          </nav>
+          <NuxtLink class="support6" :to="lp('/about/')">
+            {{ isEn ? 'Ask your question' : 'Задать свой вопрос' }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </NuxtLink>
+        </aside>
       </div>
 
       <SeoSection
@@ -78,12 +63,6 @@ const breadcrumbJsonLd = computed(() =>
     { name: t('common.faqShortTitle'), url: lp('/faq/') },
   ])
 )
-
-const openFaq = ref(null)
-
-const toggleFaq = (index) => {
-  openFaq.value = openFaq.value === index ? null : index
-}
 
 const faqItems = computed(() =>
   isEn.value
@@ -192,6 +171,24 @@ const faqItems = computed(() =>
         },
       ]
 )
+
+const faqGroups = computed(() => {
+  const numbered = faqItems.value.map((item, idx) => ({ ...item, num: idx + 1 }))
+  if (isEn.value) {
+    return [
+      { id: 'faq-1', title: 'About the Directory', items: numbered.slice(0, 3) },
+      { id: 'faq-2', title: 'Submitting a Server', items: numbered.slice(3, 5) },
+      { id: 'faq-3', title: 'Placement & Advertising', items: numbered.slice(5, 9) },
+      { id: 'faq-4', title: 'Contacts', items: numbered.slice(9) },
+    ]
+  }
+  return [
+    { id: 'faq-1', title: 'О каталоге', items: numbered.slice(0, 3) },
+    { id: 'faq-2', title: 'Добавление сервера', items: numbered.slice(3, 5) },
+    { id: 'faq-3', title: 'Размещение и реклама', items: numbered.slice(5, 9) },
+    { id: 'faq-4', title: 'Контакты', items: numbered.slice(9) },
+  ]
+})
 
 const stripHtml = (html) => html.replace(/<[^>]*>/g, '')
 

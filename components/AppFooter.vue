@@ -5,7 +5,7 @@
         <NuxtLink :to="lp('/')" class="foot-mark" :aria-label="$t('nav.homeAlt')">
           <img src="/logo.svg" :alt="$t('nav.homeAlt')" width="124" height="26" />
         </NuxtLink>
-        <p>© {{ currentYear }}. L2GM.COM</p>
+        <p>© {{ currentYear }} L2GM.COM</p>
         <div class="foot-contacts">
           <a
             href="https://t.me/L2gmcom"
@@ -13,11 +13,21 @@
             rel="noopener"
             class="stamp-link"
             :aria-label="$t('footer.telegramAria')"
+            :title="$t('footer.telegramAria')"
           >
-            <img src="/images/social/telegram.svg" alt="" width="22" height="22" />
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 11 21 3l-3 18-7-5 6-9-9 8-6-2Z" />
+            </svg>
           </a>
-          <a href="mailto:info@l2gm.com" class="stamp-link" aria-label="Email">
-            <img src="/images/social/mail.svg" alt="" width="22" height="22" />
+          <a
+            href="mailto:info@l2gm.com"
+            class="stamp-link"
+            aria-label="Email info@l2gm.com"
+            title="info@l2gm.com"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 5h20v14H2Zm2 2 8 6 8-6v2l-8 6-8-6Z" />
+            </svg>
           </a>
         </div>
       </div>
@@ -31,12 +41,10 @@
 
       <div class="foot-group">
         <strong>{{ $t('footer.infoTitle') }}</strong>
+        <NuxtLink :to="lp('/faq/')">{{ $t('nav.faq') }}</NuxtLink>
         <NuxtLink :to="lp('/')">{{ $t('footer.servers') }}</NuxtLink>
         <NuxtLink :to="lp('/blog/')">{{ $t('footer.blog') }}</NuxtLink>
         <NuxtLink :to="lp('/about/')">{{ $t('footer.about') }}</NuxtLink>
-        <button type="button" class="footer-link-button" @click="openSettings">
-          {{ $t('footer.cookieSettings') }}
-        </button>
       </div>
 
       <div class="foot-group">
@@ -59,12 +67,16 @@
       </div>
     </div>
 
-    <div class="foot-policies">
+    <nav class="foot-policies" aria-label="Documents">
+      <NuxtLink :to="lp('/consent/')">{{ $t('staticPages.consent') }}</NuxtLink>
       <NuxtLink :to="lp('/cookies/')">{{ $t('footer.cookies') }}</NuxtLink>
       <NuxtLink :to="lp('/privacy/')">{{ $t('footer.privacy') }}</NuxtLink>
       <NuxtLink :to="lp('/terms/')">{{ $t('footer.terms') }}</NuxtLink>
       <NuxtLink :to="lp('/rightholders/')">{{ $t('footer.rightholders') }}</NuxtLink>
-    </div>
+      <button type="button" class="footer-link-button" @click="openSettings">
+        {{ $t('footer.cookieSettings') }}
+      </button>
+    </nav>
 
     <p class="foot-disclaimer">{{ $t('footer.disclaimer') }}</p>
   </footer>

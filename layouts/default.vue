@@ -17,25 +17,37 @@
 const route = useRoute()
 const { locale, isEn, ogLocale, stripLocale, t } = useSiteLocale()
 
-const cleanPath = computed(() => stripLocale(route.path))
-const isHome = computed(() => cleanPath.value.replace(/\/$/, '') === '')
-const isBlogRoute = computed(() => cleanPath.value.startsWith('/blog'))
+const cleanPath = computed(() => stripLocale(route.path).replace(/\/$/, '') || '/')
+const isHome = computed(() => cleanPath.value === '/')
+const isBlogRoute = computed(() => cleanPath.value === '/blog' || cleanPath.value.startsWith('/blog/'))
+const isBlogHome = computed(() => cleanPath.value === '/blog')
+
+const BLOG_NON_ARTICLE_SECTIONS = new Set([
+  'novosti',
+  'gajdy',
+  'obzory',
+  'stati',
+  'freshi',
+  'klassy',
+  'news',
+  'guides',
+  'reviews',
+  'articles',
+  'fresh-starts',
+  'classes',
+  'wiki',
+  'server',
+  'chronicle',
+])
+
 const isBlogArticle = computed(() => {
   if (!isBlogRoute.value) return false
   const parts = cleanPath.value.split('/').filter(Boolean)
   const section = parts[1] || ''
-  return Boolean(section) && ![
-    'novosti',
-    'gajdy',
-    'obzory',
-    'stati',
-    'freshi',
-    'klassy',
-    'wiki',
-    'server',
-    'chronicle',
-  ].includes(section)
+  return Boolean(section) && !BLOG_NON_ARTICLE_SECTIONS.has(section)
 })
+
+const isBlogSubpage = computed(() => isBlogRoute.value && !isBlogHome.value && !isBlogArticle.value)
 
 const infoRoutes = new Set([
   '/about',
@@ -52,16 +64,16 @@ const infoRoutes = new Set([
   '/rightholders',
 ])
 
-const isInfoRoute = computed(() => {
-  const path = cleanPath.value.replace(/\/$/, '') || '/'
-  return infoRoutes.has(path)
-})
+const isInfoRoute = computed(() => infoRoutes.has(cleanPath.value))
+const isCatalogSubpage = computed(() => !isHome.value && !isBlogRoute.value && !isInfoRoute.value)
 
 const bodyClass = computed(() => {
   const classes = []
   if (isBlogRoute.value) classes.push('side-blog')
+  if (isBlogSubpage.value) classes.push('blog-subpage')
   if (isBlogArticle.value) classes.push('inside', 'reading')
   if (isInfoRoute.value) classes.push('inside6')
+  if (isCatalogSubpage.value) classes.push('catalog-subpage')
   return classes.join(' ')
 })
 

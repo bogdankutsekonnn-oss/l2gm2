@@ -26,7 +26,7 @@
           </svg>
           <span>{{ $t('nav.servers') }}</span>
         </NuxtLink>
-        <NuxtLink :to="lp('/blog/')" :class="{ 'is-current': isMainActive('/blog/') }">
+        <NuxtLink :to="lp('/blog/')" :class="{ 'is-current': isBlogRoute }">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M2 22l3-6C4 8 11 3 22 2l-3 7-5 2h4l-3 4-5 1h3l-5 3H6l-3 4Zm4-6L17 6 8 17Z" />
           </svg>
@@ -57,16 +57,16 @@
       <div v-else-if="isBlogRoute" class="r-context">
         <p class="r-title">{{ $t('nav.blogSections') }}</p>
         <nav class="r-context-list" :aria-label="$t('blog.topicsAria')">
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/') }" :to="lp('/blog/')">{{ $t('blog.tabHome') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/novosti/') }" :to="lp('/blog/novosti/')">{{ $t('blog.tabNews') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/gajdy/') }" :to="lp('/blog/gajdy/')">{{ $t('blog.tabGuides') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/obzory/') }" :to="lp('/blog/obzory/')">{{ $t('blog.tabReviews') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/stati/') }" :to="lp('/blog/stati/')">{{ $t('blog.tabArticles') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/freshi/') }" :to="lp('/blog/freshi/')">{{ $t('blog.tabFresh') }}</NuxtLink>
-          <NuxtLink class="r-context-link" :class="{ 'is-current': isMainActive('/blog/klassy/') }" :to="lp('/blog/klassy/')">{{ $t('blog.tabClasses') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogHome }" :to="lp('/blog/')">{{ $t('blog.tabHome') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('novosti') }" :to="lp('/blog/novosti/')">{{ $t('blog.tabNews') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('gajdy') }" :to="lp('/blog/gajdy/')">{{ $t('blog.tabGuides') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('obzory') }" :to="lp('/blog/obzory/')">{{ $t('blog.tabReviews') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('stati') }" :to="lp('/blog/stati/')">{{ $t('blog.tabArticles') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('freshi') }" :to="lp('/blog/freshi/')">{{ $t('blog.tabFresh') }}</NuxtLink>
+          <NuxtLink class="r-context-link" :class="{ 'is-current': isBlogCategory('klassy') }" :to="lp('/blog/klassy/')">{{ $t('blog.tabClasses') }}</NuxtLink>
         </nav>
 
-        <details class="r-menu">
+        <details class="r-menu" :open="isBlogServerRoute">
           <summary>{{ $t('blog.tabServers') }}</summary>
           <div class="r-menu-list">
             <NuxtLink
@@ -99,19 +99,19 @@
     </div>
 
     <div class="r-foot">
-      <NuxtLink :to="lp('/placement/')">
+      <NuxtLink :to="lp('/placement/')" :class="{ 'is-current': isExactPath('/placement') }">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M1 10h5v6H1Zm7 0 11-7 3 15-14-2Zm-4 8h4l2 4H6Z" />
         </svg>
         <span>{{ $t('nav.placement') }}</span>
       </NuxtLink>
-      <NuxtLink :to="lp('/faq/')">
+      <NuxtLink :to="lp('/faq/')" :class="{ 'is-current': isExactPath('/faq') }">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M2 5 12 2l10 3v13l-10 4-10-4zm8 10v2h3v-2zm-2-5h2.5a1.7 1.7 0 1 1 2.7 1.3c-1.6 1-2.6 1.2-2.6 3H13c.1-1 3.2-1.3 3.2-4.3A4.1 4.1 0 0 0 8 10" />
         </svg>
         <span>{{ $t('nav.faq') }}</span>
       </NuxtLink>
-      <NuxtLink :to="lp('/about/')">
+      <NuxtLink :to="lp('/about/')" :class="{ 'is-current': isExactPath('/about') }">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M12 1 22 7v10l-10 6L2 17V7Zm-1 5v2h2V6Zm-1 5 1 1v4l-1 1h5l-2-1v-6Z" />
         </svg>
@@ -148,6 +148,27 @@ const blogServers = getServers()
 
 const cleanPath = computed(() => (stripLocale(route.path).replace(/\/$/, '') || '/'))
 const isBlogRoute = computed(() => cleanPath.value === '/blog' || cleanPath.value.startsWith('/blog/'))
+const isBlogHome = computed(() => cleanPath.value === '/blog')
+const isBlogServerRoute = computed(() => cleanPath.value.startsWith('/blog/server/'))
+
+const EN_CAT_TO_RU = {
+  news: 'novosti',
+  guides: 'gajdy',
+  reviews: 'obzory',
+  articles: 'stati',
+  'fresh-starts': 'freshi',
+  classes: 'klassy',
+}
+
+const isBlogCategory = (ruSlug) => {
+  if (!isBlogRoute.value) return false
+  const parts = cleanPath.value.split('/').filter(Boolean)
+  if (parts.length !== 2 || parts[0] !== 'blog') return false
+  const seg = parts[1]
+  return seg === ruSlug || EN_CAT_TO_RU[seg] === ruSlug
+}
+
+const isExactPath = (path) => cleanPath.value === (path.replace(/\/$/, '') || '/')
 
 const infoRoutes = new Set([
   '/about',

@@ -5,5 +5,9 @@
 @import './folio/theme-catalog.css';
 @import './folio/theme-blog.css';
 @import './folio/theme-pages.css';
+@import './folio-kit/sub-common6.css';
+@import './folio-kit/sub-add6.css';
+@import './folio-kit/sub-placement6.css';
+@import './folio-kit/sub-info6.css';
 @import './folio/theme-final.css';
 @import './folio-kit/embers6.css';

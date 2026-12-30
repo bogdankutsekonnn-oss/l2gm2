@@ -169,28 +169,28 @@ body.inside6 .about-content,
 body.inside6 .legal-content {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 28px;
   min-width: 0;
 }
 
 body.inside6 .about-section {
   min-width: 0;
-  padding: 24px;
+  padding: 0;
   color: var(--paper-soft);
-  background: #131412e0;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 body.inside6 .about-section h2 {
   margin: 0 0 14px;
   color: var(--paper-ink);
-  font-family: var(--display-font);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  font-family: var(--rail-font);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 body.inside6 .about-section h3 {

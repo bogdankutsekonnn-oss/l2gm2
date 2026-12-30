@@ -176,18 +176,19 @@ img {
   z-index: 50;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
   width: calc(var(--rail) + 8px);
   height: 100dvh;
   min-height: 0;
-  padding: 20px 24px 18px 20px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background: linear-gradient(180deg, #10110f, #0c0d0c 70%, #090a09);
+  padding: 0 24px 16px 16px;
+  overflow: hidden;
+  background: var(--charcoal) 0 0 / 160px 160px repeat,
+    linear-gradient(160deg, #161713 0%, #101110 45%, #10100f);
   border-right: 0;
   box-shadow: none;
-  scrollbar-width: thin;
-  scrollbar-color: #3b3a35 transparent;
+  scrollbar-width: none;
+  -webkit-mask: linear-gradient(#000, #000) left top / calc(100% - 8px) 100% no-repeat,
+    var(--binding) top right / 8px 768px repeat-y;
   mask: linear-gradient(#000, #000) left top / calc(100% - 8px) 100% no-repeat,
     var(--binding) top right / 8px 768px repeat-y;
 }
@@ -282,16 +283,23 @@ img {
 .r-context-link:hover,
 .r-menu > summary:hover,
 .r-menu-link:hover {
-  color: var(--paper-ink);
-  background: #ffffff0f;
+  color: #fff3db;
+  background: #ffffff0b;
 }
 
 .r-sections > a.is-current,
 .r-context-link.is-current,
-.r-menu-link.is-current {
-  color: var(--paper-ink);
-  background: #ffffff13;
-  box-shadow: inset 2px 0 var(--choice-check);
+.r-menu-link.is-current,
+.r-foot > a.is-current:not(.folio-primary) {
+  color: #fff3db;
+  background: #ffffff0b;
+  box-shadow: none;
+}
+
+.r-sections > a:hover svg,
+.r-sections > a.is-current svg,
+.r-foot > a.is-current:not(.folio-primary) svg {
+  color: var(--accent-ink);
 }
 
 .r-sections > .r-disabled {
@@ -600,10 +608,21 @@ dialog.folio-sheet:not([open]) {
   inset: auto;
   width: 100%;
   height: 100%;
-  padding: 20px 20px max(18px, env(safe-area-inset-bottom)) 18px;
-  background: #10110f var(--charcoal) 0 0 / 160px 160px;
-  border-right: 1px solid var(--hairline);
-  box-shadow: 16px 0 48px #0008;
+  padding: 0 24px max(16px, env(safe-area-inset-bottom)) 16px;
+  overflow: hidden;
+  background: var(--charcoal) 0 0 / 160px 160px repeat,
+    linear-gradient(160deg, #161713 0%, #101110 45%, #10100f);
+  border-right: 0;
+  box-shadow: none;
+}
+
+.folio-sheet .rail .r-head {
+  min-height: 64px;
+  padding: 0 8px;
+}
+
+.folio-sheet .rail .r-head .logo img {
+  width: 104px;
 }
 
 .folio-sheet .r-close {
@@ -676,19 +695,17 @@ dialog.folio-sheet:not([open]) {
   }
 }
 
-/* Футер */
+/* Футер — 1-в-1 по эталону Folio v6 (shell6.css + responsive-footer6.css) */
 footer.folio-end {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
   width: 100%;
-  margin: 48px 0 0;
-  padding: 40px clamp(16px, 2.5vw, 32px) 30px;
+  margin: 40px 0 0;
+  padding: 40px var(--margin) 32px;
   color: var(--paper-note);
-  font-family: var(--body-font);
-  font-size: 13px;
-  line-height: 20px;
-  background: var(--charcoal) 0 0 / 160px 160px,
+  font: 500 14px/20px var(--rail-font);
+  background: var(--charcoal) 0 0 / 160px 160px repeat,
     linear-gradient(160deg, #10110f, #0e0e0e 65%, #0c0c0b);
   border: 0;
   box-shadow: inset 0 1px #ffebca0d;
@@ -698,94 +715,106 @@ footer.folio-end {
 
 .folio-end .foot-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 1.3fr) repeat(3, minmax(140px, 1fr));
-  gap: 24px;
+  grid-template-columns: 1.15fr 1.4fr 1.2fr 1fr 1fr;
+  gap: var(--g);
   align-items: start;
 }
 
 .folio-end .foot-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   align-items: flex-start;
   min-width: 0;
 }
 
-.folio-end .foot-group:first-child {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 16px;
-  align-items: center;
-}
-
 .folio-end .foot-mark img {
   display: block;
-  width: 124px;
+  width: 120px;
   height: auto;
 }
 
 .folio-end .foot-group strong {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   color: var(--paper-ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 22px;
+  font: 600 16px/22px var(--rail-font);
 }
 
 .folio-end .foot-group a,
 .folio-end .footer-link-button {
   padding: 0;
   color: var(--paper-soft);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font: 500 14px/20px var(--rail-font);
   text-align: left;
   text-decoration: none;
   background: none;
   border: 0;
+  cursor: pointer;
   transition: color 150ms ease;
 }
 
 .folio-end .foot-group a:hover,
 .folio-end .footer-link-button:hover {
-  color: #ff925e;
+  color: var(--accent);
 }
 
 .folio-end .foot-contacts {
   display: flex;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  gap: 10px;
-  align-self: center;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .folio-end .stamp-link {
+  --turn: -7deg;
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   color: #1e180d;
-  background: var(--accent) var(--flecks) center / 184px 80px;
-  border-radius: 4px;
+  background: none;
+  border-radius: 0;
 }
 
-.folio-end .stamp-link:hover {
+.folio-end .stamp-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent) var(--flecks) center / 184px 80px;
+  -webkit-mask: url('/images/folio/stamp.svg') center / 100% 100% no-repeat;
+  mask: url('/images/folio/stamp.svg') center / 100% 100% no-repeat;
+  transform: rotate(var(--turn));
+  transition: background-color 150ms ease;
+}
+
+.folio-end .foot-contacts .stamp-link:last-child {
+  --turn: 6deg;
+}
+
+.folio-end .stamp-link:hover::before,
+.folio-end .stamp-link:focus-visible::before {
   background-color: var(--accent-over);
 }
 
-.folio-end .stamp-link img {
+.folio-end .stamp-link svg {
   display: block;
   width: 22px;
   height: 22px;
-  object-fit: contain;
+  color: #1e180d;
+}
+
+.folio-end .stamp-link:first-child svg {
+  transform: translateX(-1px);
 }
 
 .folio-end .foot-policies {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 20px;
-  padding-top: 18px;
+  gap: 8px 24px;
+  padding-top: 24px;
   box-shadow: inset 0 1px var(--hairline);
 }
 
@@ -793,31 +822,88 @@ footer.folio-end {
 .folio-end .foot-policies button {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
   padding: 0;
-  color: var(--paper-note);
-  font-size: 12px;
+  color: var(--paper-soft);
+  font: 500 14px/20px var(--rail-font);
   text-decoration: none;
   background: none;
   border: 0;
+  cursor: pointer;
+  transition: color 150ms ease;
 }
 
 .folio-end .foot-policies :is(a, button):hover {
   color: var(--accent);
 }
 
-.folio-end .foot-disclaimer {
-  max-width: 1080px;
+.folio-end .foot-disclaimer,
+.folio-end p {
   margin: 0;
-  color: #8e887e;
-  font-size: 11px;
-  line-height: 18px;
+  color: var(--paper-note);
+  font: 500 14px/20px var(--rail-font);
+  text-wrap: pretty;
 }
 
 .folio-end .foot-disclaimer a {
   color: var(--paper-soft);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (max-width: 1152px) {
+  footer.folio-end {
+    padding-block: 32px;
+  }
+
+  .folio-end .foot-grid {
+    grid-template-columns: 1.1fr 1.3fr 1.2fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 1023px), (max-width: 1199px) and (pointer: coarse) {
+  footer.folio-end {
+    margin-top: 32px;
+    padding: 24px var(--margin) 32px;
+    gap: 16px;
+  }
+
+  .folio-end .foot-grid {
+    grid-template-columns: minmax(180px, 1.3fr) 1.15fr 1fr 1fr;
+    gap: 24px var(--g);
+  }
+
+  .folio-end .foot-group {
+    gap: 0;
+  }
+
+  .folio-end .foot-group:first-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 16px;
+    justify-items: start;
+  }
+
+  .folio-end .foot-contacts {
+    margin: 0;
+    gap: 16px;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .folio-end .foot-group:not(:first-child) > a,
+  .folio-end .foot-policies :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .folio-end .foot-policies {
+    padding-top: 16px;
+    gap: 0 24px;
+  }
 }
 
 /* Cookie banner */
@@ -908,15 +994,17 @@ footer.folio-end {
 
 @media (max-width: 719px) {
   .folio-end .foot-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1.1fr 1fr;
   }
 
-  .folio-end .foot-grid > .foot-group:nth-child(n + 3) {
-    grid-column: span 1;
+  .folio-end .foot-group strong {
+    font-size: 15px;
+    line-height: 20px;
   }
 
-  .folio-end .foot-grid > .foot-group:last-child {
-    grid-column: 1 / -1;
+  .folio-end .foot-policies {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .main-content {

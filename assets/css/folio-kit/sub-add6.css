@@ -29,7 +29,7 @@
  color:var(--ink);color-scheme:dark;font:450 16px/24px var(--rail-font,sans-serif);
  scroll-margin-top:96px;min-width:0
 }
-.add6 .add6-field select{cursor:pointer;padding-right:8px}
+.add6 .add6-field select{cursor:pointer;appearance:none;-webkit-appearance:none;padding:0 36px 0 16px;background-image:url('/images/folio/select-chevron.svg');background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
 .add6 .add6-field option{color:var(--ink);background:#201f1e}
 .add6 .add6-field :is(input,select):hover,.add6 .add6-button textarea:hover{box-shadow:inset 0 0 0 1px #fff5}
 .add6 .add6-field input::placeholder,.add6 .add6-field select:invalid{color:#aaa497;opacity:1}

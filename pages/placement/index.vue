@@ -1,62 +1,124 @@
 <template>
-  <div class="placement-page">
-    <div class="page-wrapper">
-      <Breadcrumbs />
-      <div class="page-header">
-        <h1>{{ $t('placement.h1') }}</h1>
-      </div>
+  <div class="sub-wrap">
+    <Breadcrumbs />
+    <h1>{{ $t('placement.h1') }}</h1>
 
-      <div class="page-layout">
-        <div class="servers-column placement-blocks">
-          <div class="placement-contacts">
-            <a
-              href="https://t.me/L2gmcom"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-button contact-button--light"
-            >
-              <img src="/images/social/telegram.svg" alt="" width="18" height="18" />
-              Telegram
-            </a>
-            <a href="mailto:info@l2gm.com" class="contact-button contact-button--light">
-              <img src="/images/social/mail.svg" alt="" width="18" height="18" />
-              {{ $t('placement.email') }}
-            </a>
-          </div>
+    <div class="inner-body">
+      <div class="pl6">
+        <div class="pl6-contact">
+          <NuxtLink class="folio-primary" :to="lp('/add-server/')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M11 3h2v8h8v2h-8v8h-2v-8H3v-2h8Z" />
+            </svg>
+            {{ $t('nav.addServer') }}
+          </NuxtLink>
+          <a
+            href="https://t.me/L2gmcom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sub-secondary"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 11 21 3l-3 18-7-5 6-9-9 8-6-2Z" />
+            </svg>
+            Telegram
+          </a>
+          <a href="mailto:info@l2gm.com" class="sub-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 5h20v14H2Zm2 2 8 6 8-6v2l-8 6-8-6Z" />
+            </svg>
+            info@l2gm.com
+          </a>
+        </div>
 
-          <ul class="slot-grid">
-            <li v-for="slot in slots" :key="slot.id" class="slot-card">
-              <div class="slot-card__head">
-                <h2>{{ slot.title }}</h2>
-                <span :class="['slot-status', `slot-status--${slot.status}`]">
-                  {{ slot.status === 'busy' ? $t('placement.busy') : $t('placement.free') }}
-                </span>
-              </div>
-              <p class="slot-card__description">{{ slot.description }}</p>
-              <p v-if="slot.status === 'busy' && slot.freeFrom" class="slot-card__free-from">
-                {{ $t('placement.freeFrom', { date: slot.freeFrom }) }}
-              </p>
-              <div v-if="slot.preview" class="server-card-preview" @click.prevent>
+        <section class="pl6-group">
+          <h2>{{ isEn ? 'Directory Cards' : 'Карточки в каталоге' }}</h2>
+          <ul class="pl6-list">
+            <li v-for="slot in cardSlots" :key="slot.id" class="pl6-line">
+              <div class="pl6-preview-wrap" @click.prevent>
                 <ServerCard :server="slot.preview" />
+              </div>
+              <p>{{ slot.description }}</p>
+              <div class="pl6-status" :class="`pl6-status--${slot.status}`">
+                <svg v-if="slot.status !== 'busy'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>{{ slot.status === 'busy' ? $t('placement.busy') : $t('placement.free') }}</span>
+                <small v-if="slot.status === 'busy' && slot.freeFrom" class="pl6-free-from">
+                  {{ $t('placement.freeFrom', { date: slot.freeFrom }) }}
+                </small>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="pl6-group">
+          <h2>{{ isEn ? 'Banners' : 'Баннеры' }}</h2>
+          <ul class="pl6-banners">
+            <li v-for="slot in bannerSlots" :key="slot.id" class="pl6-banner paper6">
+              <svg
+                v-if="slot.id === 'header-banner'"
+                class="pl6-scheme"
+                viewBox="0 0 176 112"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="1" y="1" width="174" height="110" rx="3" stroke="#f1e7d526" stroke-width="1.5" fill="#10110f" />
+                <rect x="1" y="1" width="26" height="110" fill="#181917" />
+                <rect x="33" y="8" width="136" height="28" rx="2" fill="#fe360038" stroke="#fe3600" stroke-width="1.5" />
+                <rect x="33" y="44" width="46" height="58" rx="2" fill="#ffffff0d" />
+                <rect x="85" y="44" width="46" height="58" rx="2" fill="#ffffff0d" />
+                <rect x="137" y="44" width="32" height="58" rx="2" fill="#ffffff08" />
+              </svg>
+              <svg
+                v-else
+                class="pl6-scheme"
+                viewBox="0 0 176 112"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="1" y="1" width="174" height="110" rx="3" stroke="#f1e7d526" stroke-width="1.5" fill="#10110f" />
+                <rect x="1" y="1" width="26" height="110" fill="#181917" />
+                <rect x="33" y="8" width="136" height="24" rx="2" fill="#ffffff08" />
+                <rect x="33" y="38" width="46" height="64" rx="2" fill="#ffffff0d" />
+                <rect x="85" y="38" width="46" height="64" rx="2" fill="#ffffff0d" />
+                <rect x="137" y="38" width="32" height="64" rx="2" fill="#fe360038" stroke="#fe3600" stroke-width="1.5" />
+              </svg>
+              <div class="pl6-format">
+                <h3>{{ slot.title }}</h3>
+                <p>{{ slot.description }}</p>
+                <div class="pl6-status" :class="`pl6-status--${slot.status}`">
+                  <svg v-if="slot.status !== 'busy'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span>{{ slot.status === 'busy' ? $t('placement.busy') : $t('placement.free') }}</span>
+                  <small v-if="slot.status === 'busy' && slot.freeFrom" class="pl6-free-from">
+                    {{ $t('placement.freeFrom', { date: slot.freeFrom }) }}
+                  </small>
+                </div>
               </div>
             </li>
           </ul>
 
-          <p class="placement-note">
+          <p class="pl6-note">
             {{ $t('placement.noteBefore') }} <NuxtLink :to="lp('/rules/')">{{ $t('placement.noteLink') }}</NuxtLink>{{ $t('placement.noteAfter') }}
           </p>
-        </div>
+        </section>
 
-        <div class="filters-column">
-          <FiltersPanel />
-        </div>
+        <SeoSection
+          :title="$t('placement.seoTitle')"
+          :text="seoText"
+          :links="placementLinks"
+        />
       </div>
-
-      <SeoSection
-        :title="$t('placement.seoTitle')"
-        :text="seoText"
-        :links="placementLinks"
-      />
     </div>
   </div>
 </template>
@@ -90,6 +152,9 @@ const slots = computed(() =>
       : null,
   }))
 )
+
+const cardSlots = computed(() => slots.value.filter((s) => Boolean(s.cardType)))
+const bannerSlots = computed(() => slots.value.filter((s) => !s.cardType))
 
 const seoText = computed(() =>
   isEn.value

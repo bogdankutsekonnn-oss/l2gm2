@@ -180,6 +180,55 @@
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
               </button>
             </section>
+
+            <!-- По серверам -->
+            <section class="panel folio-choices projects">
+              <h2>{{ $t('blog.sidebarByServers') }}</h2>
+              <NuxtLink
+                v-for="srv in blogServers"
+                :key="srv.slug"
+                :to="lp(`/blog/server/${srv.slug}/`)"
+                class="row folio-chip"
+              >
+                {{ getServerTexts(srv).name }}
+              </NuxtLink>
+            </section>
+
+            <!-- Сервисы L2GM -->
+            <section class="panel actions">
+              <h2>{{ isEn ? 'L2GM Services' : 'Сервисы L2GM' }}</h2>
+              <NuxtLink class="row" :to="lp('/')">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2 5h2v3h2V5h2v6h2V4l2-3 2 3v7h2V5h2v3h2V5h2v7l-2 2v5l2 2h-8v-4a2 2 0 0 0-4 0v4H2l2-2v-5l-2-2Z" />
+                </svg>
+                <span>{{ $t('blog.sidebarFindServer') }}</span>
+              </NuxtLink>
+              <NuxtLink class="row" :to="lp('/add-server/')">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M11 3h2v8h8v2h-8v8h-2v-8H3v-2h8Z" />
+                </svg>
+                <span>{{ $t('blog.sidebarAddServer') }}</span>
+              </NuxtLink>
+              <NuxtLink class="row" :to="lp('/placement/')">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M1 10h5v6H1Zm7 0 11-7 3 15-14-2Zm-4 8h4l2 4H6Z" />
+                </svg>
+                <span>{{ $t('blog.sidebarPlacement') }}</span>
+              </NuxtLink>
+            </section>
+
+            <!-- По хроникам -->
+            <section class="panel folio-choices chronicles">
+              <h2>{{ $t('blog.sidebarByChronicles') }}</h2>
+              <NuxtLink
+                v-for="ch in blogChronicles"
+                :key="ch.slug"
+                :to="lp(`/blog/chronicle/${ch.slug}/`)"
+                class="row folio-chip"
+              >
+                {{ ch.name }}
+              </NuxtLink>
+            </section>
           </aside>
         </div>
       </div>
@@ -286,6 +335,7 @@ import {
   normalizeSearchText,
 } from '~/utils/blogHelpers.js'
 import { isNewsCategory } from '~/utils/blogLocale.js'
+import { BLOG_CHRONICLES } from '~/utils/blogChronicles.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -301,7 +351,10 @@ const {
   buildHreflangLinks,
 } = useSiteLocale()
 const { getCategories } = useBlogCategories()
-const { getServerSlugForArticle } = useBlogServers()
+const { getServers, getServerTexts, getServerSlugForArticle } = useBlogServers()
+
+const blogServers = getServers()
+const blogChronicles = BLOG_CHRONICLES
 
 // Русские статьи лежат в коллекции blog, переводы — в blogEn
 const collectionName = isEn.value ? 'blogEn' : 'blog'

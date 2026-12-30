@@ -1,20 +1,27 @@
 <template>
-  <div class="about-page">
-    <div class="page-wrapper">
-      <Breadcrumbs />
-      <div class="page-header">
-        <h1>{{ title }}</h1>
-      </div>
-      <div class="page-layout">
-        <div class="servers-column">
+  <div class="sub-wrap">
+    <Breadcrumbs />
+    <h1>{{ title }}</h1>
+    <div class="inner-body">
+      <div class="info6" :class="{ two6: tocItems.length > 0 }">
+        <article ref="articleRef" class="prose6 doc6">
           <div class="about-content legal-content">
             <slot />
           </div>
-        </div>
+        </article>
 
-        <div class="filters-column">
-          <FiltersPanel />
-        </div>
+        <aside v-if="tocItems.length" class="sticky6">
+          <nav class="index6 paper6" :aria-label="isEn ? 'Contents' : 'Содержание'">
+            <h2>{{ isEn ? 'Contents' : 'Содержание' }}</h2>
+            <a
+              v-for="item in tocItems"
+              :key="item.id"
+              :href="`#${item.id}`"
+            >
+              {{ item.text }}
+            </a>
+          </nav>
+        </aside>
       </div>
     </div>
   </div>
@@ -27,6 +34,18 @@ const props = defineProps({
   path: { type: String, required: true },
   description: { type: String, required: true },
   noindex: { type: Boolean, default: false },
+})
+
+const articleRef = ref(null)
+const tocItems = ref([])
+
+onMounted(() => {
+  if (!articleRef.value) return
+  const headings = Array.from(articleRef.value.querySelectorAll('h2'))
+  tocItems.value = headings.map((el, i) => {
+    if (!el.id) el.id = `section-${i + 1}`
+    return { id: el.id, text: el.textContent?.trim() || '' }
+  }).filter((item) => item.text)
 })
 
 const { lp, t, isEn, buildHreflangLinks } = useSiteLocale()

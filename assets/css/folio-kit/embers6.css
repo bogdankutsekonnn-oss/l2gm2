@@ -66,7 +66,9 @@ body .app-layout .server-card--premium{
    the horizontal tear so the lights don't fire in lockstep. */
 @media(prefers-reduced-motion:no-preference){
  body .rail:before,body .rail:after{
-  content:"";pointer-events:none;position:fixed;left:var(--rail);top:0;width:8px;height:100%;
+  content:"";pointer-events:none;position:absolute;left:auto;right:0;top:0;width:8px;height:100%;z-index:5;
+  -webkit-mask:var(--binding) 0 0/8px 768px repeat-y,var(--binding) -2px 0/8px 768px repeat-y;
+  -webkit-mask-composite:source-out;
   mask:var(--binding) 0 0/8px 768px repeat-y,var(--binding) -2px 0/8px 768px repeat-y;
   mask-composite:subtract;
   --heat:linear-gradient(transparent,#f32b1322 11%,#f14119 26%,#ffa452 29%,#ff4a1a 33%,
