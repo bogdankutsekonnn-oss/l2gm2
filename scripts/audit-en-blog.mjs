@@ -2,10 +2,13 @@
 // Запуск: node scripts/audit-en-blog.mjs
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { wikiPrerenderRoutes } from '../wiki/build-routes.mjs';
 
 const ROOT = process.cwd();
 const RU_DIR = join(ROOT, 'content', 'blog');
 const EN_DIR = join(RU_DIR, 'en');
+const wikiManifest = JSON.parse(readFileSync(join(ROOT, 'wiki', 'seo-manifest.json'), 'utf8'));
+const wikiRoutes = new Set(wikiPrerenderRoutes(wikiManifest));
 
 const ruFiles = readdirSync(RU_DIR).filter((f) => f.endsWith('.md')).sort();
 const enFiles = readdirSync(EN_DIR).filter((f) => f.endsWith('.md')).sort();
@@ -72,6 +75,10 @@ for (const f of enFiles) {
     const rest = link.replace(/^\/en\/?/, '');
     if (!rest) continue; // /en/ сам по себе ок
     const first = rest.split('/')[0];
+    if (first === 'wiki') {
+      if (!wikiRoutes.has(link)) errors.push(`${f}: link to missing EN wiki page: ${link}`);
+      continue;
+    }
     if (EN_DIRS.has(first)) continue; // страница каталога
     if (first === 'blog') {
       const parts = rest.split('/').filter(Boolean);

@@ -130,10 +130,16 @@ export function compareBlogEntries(a, b) {
   return (a.translationKey || a.slug || '').localeCompare(b.translationKey || b.slug || '')
 }
 
-/** Главная карточка и две следующие новости в едином порядке для RU и EN. */
-export function pickBlogOpening(entries = []) {
+// Канонический RU slug / EN translationKey. Пустая строка отключает закрепление.
+export const BLOG_HERO_PIN = 'glavnye-starty-lineage-2-yanvar-fevral-2027'
+
+/** Закреплённая карточка (если доступна в этой локали) и свежие новости для RU/EN. */
+export function pickBlogOpening(entries = [], pinnedKey = BLOG_HERO_PIN) {
   const news = entries.filter((entry) => isNewsCategory(entry.category))
-  const heroArticle = news[0] || entries[0] || null
+  const pinned = pinnedKey && entries.find((entry) =>
+    (entry.translationKey || entry.slug) === pinnedKey
+  )
+  const heroArticle = pinned || news[0] || entries[0] || null
   const remainingNews = news.filter((entry) => entry.key !== heroArticle?.key)
   return { heroArticle, promoNews: remainingNews.slice(0, 2), remainingNews }
 }
