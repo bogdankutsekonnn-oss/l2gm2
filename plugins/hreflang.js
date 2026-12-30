@@ -41,6 +41,7 @@ export default defineNuxtPlugin(() => {
     }
 
     if (isBlogPath(ruPath)) return { link: [] }
+    if (ruPath === '/wiki/' || ruPath.startsWith('/wiki/')) return { link: [] }
 
     const ruHref = `${siteUrl}${ruPath}`
     const enHref = `${siteUrl}${enPath}`

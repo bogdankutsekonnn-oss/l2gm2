@@ -1,0 +1,408 @@
+@import './common.css';
+@import './home.css';
+@import './lists.css';
+@import './details.css';
+@import './tools.css';
+
+/* Scoped Folio v6 integration for #wiki & sidebar chronicle switcher.
+ * Keeps all typography, form resets and layout metrics strictly isolated from
+ * catalog, blog and interior pages. Zero base64 assets.
+ */
+
+body.wiki-page {
+  --margin: 32px;
+  --paper-ink: #f1e7d5;
+  --paper-note: #bcb7aa;
+  --chip-over: #ffffff12;
+  background: #0b0c0b;
+  color: var(--paper-ink);
+  font: 400 16px/24px var(--body-font);
+  font-variation-settings: normal;
+}
+
+body.wiki-page main.sub-main {
+  position: relative;
+  min-height: 72vh;
+  isolation: isolate;
+}
+
+body.wiki-page main.has-cover::before {
+  display: none;
+}
+
+#wiki {
+  --measure: 1200px;
+  --gutter: max(var(--margin), calc((100% - var(--measure)) / 2));
+  padding: 32px var(--gutter) 40px;
+  min-width: 0;
+  color: var(--paper-ink);
+  font: 400 16px/24px var(--body-font);
+  font-variation-settings: normal;
+}
+
+.has-cover #wiki {
+  padding-top: 0;
+  padding-inline: 0;
+}
+
+#wiki a {
+  text-decoration: none;
+  transition: color var(--feedback);
+}
+
+#wiki a:hover {
+  color: var(--choice-focus);
+}
+
+#wiki a:is(.folio-chip, .folio-primary):hover {
+  color: var(--choice-ink);
+}
+
+#wiki a.folio-primary:hover {
+  color: var(--action-ink);
+}
+
+#wiki button {
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+#wiki button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#wiki svg,
+#wiki img {
+  flex: none;
+  vertical-align: middle;
+}
+
+#wiki h1,
+#wiki h2,
+#wiki h3,
+#wiki h4,
+#wiki p,
+#wiki ol,
+#wiki ul,
+#wiki dl,
+#wiki dd,
+#wiki figure,
+#wiki fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+#wiki h1,
+#wiki h2 {
+  font: 700 56px/56px var(--display-font);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  color: var(--paper-ink);
+}
+
+#wiki h2 {
+  font-size: 32px;
+  line-height: 32px;
+}
+
+#wiki h3 {
+  font: 600 18px/24px var(--body-font);
+  color: var(--paper-ink);
+}
+
+#wiki .folio-chip {
+  padding-inline: 8px;
+}
+
+/* Fix Chromium 152+ native select::picker-icon double-arrow regression */
+#wiki select::picker-icon {
+  display: none;
+}
+
+/* Compact top bar & breadcrumbs on interior wiki pages */
+#wiki .w-state {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 64px 16px;
+}
+
+#wiki .w-compact {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+#wiki .w-compact-content {
+  flex: 0 0 280px;
+}
+
+#wiki .w-crumb {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--paper-note);
+  font: 500 14px/20px var(--body-font);
+}
+
+#wiki .w-crumb ol,
+#wiki .w-crumb li,
+#wiki .w-trace-return {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#wiki .w-crumb ol {
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+#wiki .w-crumb li {
+  flex: none;
+}
+
+#wiki .w-crumb li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--paper-ink);
+}
+
+#wiki .w-crumb [aria-current] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#wiki .w-crumb-home img {
+  display: none;
+}
+
+#wiki .w-crumb-divider {
+  color: #8e887e;
+}
+
+#wiki .w-trace-return {
+  color: var(--accent-ink);
+  width: fit-content;
+}
+
+/* Unified Folio accordion inside class & location guides */
+#wiki .folio-accordion {
+  display: grid;
+  gap: 0;
+}
+
+#wiki .folio-accordion details {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+  padding: 0;
+}
+
+#wiki .folio-accordion details:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+#wiki .folio-accordion summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+  background: transparent;
+  color: var(--paper-ink);
+  font: 500 16px/24px var(--body-font);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: color var(--feedback);
+}
+
+#wiki .folio-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+#wiki .folio-accordion summary::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--paper-note);
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transition: color var(--feedback), background-size var(--feedback);
+}
+
+#wiki .folio-accordion details[open] > summary::after {
+  background-size: 100% 2px, 0 0;
+  color: var(--choice-focus);
+}
+
+#wiki .folio-accordion summary:hover,
+#wiki .folio-accordion details[open] > summary {
+  color: var(--choice-focus);
+}
+
+#wiki .folio-accordion .folio-accordion__answer {
+  margin: 0;
+  padding: 0 0 20px;
+  max-width: 78ch;
+  color: var(--paper-soft);
+  font: 400 15px/24px var(--body-font);
+}
+
+/* Sidebar chronicle switcher & wiki section links in AppRail */
+.rail .r-context.wiki-context {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rail .worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px 0 8px;
+  margin-top: 8px;
+  box-shadow: inset 0 1px var(--hairline);
+}
+
+.rail .worlds .folio-chip {
+  padding: 0;
+  font-size: 14px;
+  gap: 6px;
+  font-variation-settings: normal;
+}
+
+.rail .wiki-rail-links .r-context-link {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail .wiki-rail-links .r-context-link svg {
+  color: #ad9c84;
+  flex: none;
+}
+
+.rail .wiki-rail-links .r-context-link.is-current svg,
+.rail .wiki-rail-links .r-context-link:hover svg {
+  color: var(--choice-check);
+}
+
+/* Responsive adjustments matching Folio v6 Wiki reference */
+@media (max-height: 879px) {
+  .rail .worlds {
+    padding-block: 8px;
+    margin-top: 0;
+  }
+
+  .rail .wiki-rail-links .r-context-link {
+    min-height: 32px;
+    padding-block: 5px;
+    line-height: 18px;
+  }
+}
+
+@media (max-width: 1360px) {
+  body.wiki-page {
+    --margin: 24px;
+  }
+}
+
+@media (max-width: 1199px) {
+  #wiki .w-crumb-home span {
+    display: none;
+  }
+
+  #wiki .w-crumb-home img {
+    display: block;
+  }
+
+  #wiki .w-compact-content {
+    flex-basis: 240px;
+  }
+}
+
+@media (max-width: 1023px), (max-width: 1199px) and (pointer: coarse) {
+  #wiki {
+    padding-top: 24px;
+  }
+
+  .has-cover #wiki {
+    padding-top: 0;
+  }
+
+  .rail .worlds {
+    padding-block: 10px 4px;
+    margin-top: 4px;
+  }
+
+  .rail .worlds .folio-chip {
+    min-height: 36px;
+  }
+
+  .rail .wiki-rail-links .r-context-link {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+}
+
+@media (max-width: 719px) {
+  body.wiki-page {
+    --margin: 16px;
+  }
+
+  #wiki h1 {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  #wiki .w-compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #wiki .w-crumb ol {
+    flex-wrap: nowrap;
+  }
+
+  #wiki .w-crumb li:last-child:not(:nth-child(2)) {
+    display: none;
+  }
+
+  #wiki .w-crumb li:nth-last-child(2) {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  #wiki .w-crumb li:nth-last-child(2) a {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  #wiki .w-crumb li:nth-child(n + 3):nth-last-child(n + 3) {
+    display: none;
+  }
+
+  #wiki .w-crumb-home img {
+    display: block;
+  }
+
+  #wiki .w-crumb li:last-child:nth-child(2) {
+    display: flex;
+  }
+}

@@ -1,0 +1,185 @@
+/* Entry pages share the reading measure and reference margin of Folio's help pages. */
+.wd-entry{container:entry / inline-size;min-width:0;overflow-wrap:anywhere}
+.wd-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px 16px;margin-bottom:32px}
+.wd-title,.wd-actions,.wd-meta,.wd-recipe-info,.wd-progress,.wd-spawn,.wd-descriptions,.wd-loot-item,.wd-mat,.wd-advice,.wd-path,.wd-path span,.wd-path .w-course{display:flex;align-items:center;gap:8px}
+.wd-title{gap:16px}
+.wd-title .w-ic{flex:none}
+.wd-title h1{margin:0;text-wrap:balance}
+.wd-actions .w-button[aria-pressed=true]{color:var(--choice-focus);background:var(--choice-selected)}
+.wd-meta,.wd-recipe-info{grid-column:1/-1;flex-wrap:wrap;gap:8px 16px;font-variant-numeric:tabular-nums}
+.wd-level,.wd-progress,.wd-spawn strong,.wd-path [aria-current],.wd-entry .w-stats a,.wd-advice>svg{color:var(--choice-focus)}
+.wd-alias,.wd-guide strong{color:var(--paper-ink)}
+.wd-grid{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(312px,30%);gap:48px}
+.wd-stack{min-width:0;display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-content:start}
+.wd-grid aside{font-size:15px;line-height:24px}
+.wd-entry :is(.w-panel,.paper6)>h2,.wd-properties h2,.wd-loot h2,.wd-ability h2,.wd-places h2{margin:0 0 16px}
+.wd-entry .w-line>h2,.wd-entry .w-line>h3,.wd-guide p,.wd-advice p,.wd-lead{margin:0}
+.wd-entry .w-line{flex-wrap:wrap}
+.wd-entry .w-count,.wd-related-level,.wd-spawn,.wd-descriptions,.wd-path,.wd-grid .w-th,.wd-grid .w-note,.wd-entry .w-class-meta,.wd-grid .w-stats,.wd-advice{font:500 14px/20px var(--body-font);color:var(--paper-note)}
+.wd-grid :is(.w-th,.w-count,.w-stats,.w-training,.w-ability-row,.w-drop,.wd-mat,.wd-spawn,.w-note,.wd-check){font-variant-numeric:tabular-nums}
+.wd-entry .w-stats,.wd-entry .w-stats dd{margin:0}
+.wd-entry .w-stats>div,.wd-spawn{display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:inset 0 1px var(--hairline);min-height:40px;padding-block:8px}
+.wd-entry .w-stats dd{text-align:right;font-weight:600;color:var(--paper-ink)}
+.wd-entry .w-stats .w-hp{color:#ffa38d}
+.wd-entry .w-stats .w-mp{color:#92c6ef}
+.wd-entry .w-stats .w-money{color:#ffcf77}
+.wd-grid .w-button{height:auto;max-width:100%;text-align:center;white-space:normal}
+.wd-grid .w-button svg,.wd-grid .w-row svg,.wd-grid .w-ic,.wd-advice>svg{flex:none}
+.wd-grid .folio-chip{padding-inline:16px}
+.wd-grid .w-more,.wd-related .w-more{margin-top:8px}
+.wd-grid .w-clear,.wd-related .w-more{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--choice-focus);font:500 14px/20px var(--body-font)}
+.wd-grid .w-clear:hover,.wd-related .w-more:hover{color:var(--paper-ink)}
+.wd-spawn{gap:8px}
+.wd-spawn strong,.wd-mat>:last-child{margin-left:auto}
+.wd-related .w-row{flex-wrap:nowrap}
+.wd-record-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.wd-related-level{white-space:nowrap}
+.wd-related .w-row>svg{color:var(--paper-note)}
+.wd-entry :is(.wd-path a,.w-stats a,.w-reference):hover{text-decoration:underline;text-underline-offset:4px}
+.wd-entry :is(.wd-path a,.wd-related .w-row,.w-teach,.wd-mat,.w-drop):hover{color:var(--choice-focus)}
+
+/* Quest route, status, branches and linked game terms */
+.wd-intro,.wd-guide,.wd-training-filters,.w-server-bridge{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.wd-intro:not(:has(.wd-lead)),.wd-quick{display:none}
+.wd-lead{font:400 18px/28px var(--body-font);color:var(--choice-ink);max-width:72ch;text-wrap:pretty}
+.wd-progress{font-size:16px;font-weight:600;white-space:nowrap}
+.wd-branch,.wd-restart,.wd-advice,.wd-begin .w-button,.w-prof-return,.w-ability-filter{margin-top:16px}
+.wd-meter{display:block;appearance:none;width:100%;height:4px;margin:16px 0 8px;border:0;border-radius:4px;background:var(--choice-selected);overflow:hidden}
+.wd-meter::-webkit-progress-bar{background:transparent}
+.wd-meter::-webkit-progress-value{background:var(--choice-check);border-radius:4px}
+.wd-meter::-moz-progress-bar{background:var(--choice-check)}
+.wd-route{list-style:none;padding:0;margin:0}
+.wd-step{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;gap:16px;padding:16px 0;font:400 16px/28px var(--body-font);color:var(--choice-ink)}
+.wd-step+.wd-step{box-shadow:inset 0 1px var(--hairline)}
+.wd-check{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:4px;background:var(--choice-face);box-shadow:inset 0 0 0 1px #f1e7d542;color:var(--paper-ink);font:600 14px/20px var(--body-font)}
+.wd-check input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.wd-check:focus-within{outline:2px solid var(--choice-focus);outline-offset:2px}
+.wd-check,.wd-check input,.wd-quick button{-webkit-tap-highlight-color:transparent}
+.wd-step[aria-current] .wd-check,.wd-check:hover{box-shadow:inset 0 0 0 1px var(--choice-check);color:var(--choice-focus)}
+.wd-check:has(:checked){color:var(--choice-check);background:var(--choice-selected);box-shadow:none}
+.wd-step:has(:checked){color:var(--paper-note)}
+.wd-step-text,.wd-step-text .wx-stage{display:block}
+.wd-term{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+label.wd-step-text{cursor:pointer}
+:is(.wd-step-text,.wd-lead,.wd-advice) .w-reference{display:inline;white-space:normal;font-weight:550;color:var(--choice-focus)}
+:is(.wd-step-text,.wd-lead,.wd-advice) .w-reference :is(img,svg){display:inline-block;vertical-align:middle;margin-inline-end:8px}
+.wd-advice{align-items:flex-start;gap:16px;line-height:24px}
+.wd-reward .w-note{margin-bottom:8px}
+.wd-step .w-wolf{display:grid;gap:8px;margin-top:16px;justify-items:start}
+.wd-step .w-wolf p{margin:0}
+.wd-restart{flex-wrap:wrap}
+
+/* Shared guides, profession path and skill training */
+.wd-path{flex-wrap:wrap}
+.wd-path .w-course{font:500 14px/20px var(--body-font);color:var(--paper-soft);padding:0;background:none}
+.wd-path .w-course[aria-current]{color:var(--choice-focus)}
+.wd-guide .folio-accordion summary{padding:16px 0}
+.wd-training-filters .w-line{justify-content:flex-start;gap:16px}
+.wd-levels .folio-chip{min-width:40px;padding-inline:8px}
+.wd-descriptions{cursor:pointer}
+.wd-descriptions input{width:20px;height:20px;accent-color:var(--choice-check)}
+.wd-training,.wd-loot,.wd-ability{container:stats / inline-size}
+.wd-training h3{font:600 20px/24px var(--body-font);color:var(--paper-ink)}
+.wd-training .w-training,.wd-loot .w-drop,.wd-ability .w-ability-row{display:grid;align-items:center;gap:8px;min-height:48px;padding:8px 0;box-shadow:inset 0 1px var(--hairline);font-size:14px;line-height:20px;text-align:right}
+.wd-training .w-training{grid-template-columns:minmax(0,1fr) 32px 88px 40px 40px 56px}
+.wd-training .w-training>:first-child,.wd-loot .w-drop>:first-child,.wd-ability .w-ability-row>:first-child{text-align:left}
+.wd-training .w-th,.wd-loot .w-th,.wd-ability .w-th{box-shadow:none;margin-top:8px;min-height:40px}
+.wd-training .w-course-label{display:flex;align-items:start;gap:16px}
+.wd-training .w-course-label strong,.wd-loot-item{font:500 16px/24px var(--body-font)}
+.wd-training .w-class-meta,.wd-training .w-book-ic{display:flex;gap:8px;flex-wrap:wrap}
+.wd-training .w-class-meta{font-size:13px;font-weight:400}
+.wd-training .w-effect{display:block;font:400 14px/20px var(--body-font);color:var(--paper-soft);text-wrap:pretty}
+.wd-training .w-book-ic{justify-content:flex-end}
+.wd-training .w-book-ic .w-ic{margin:0}
+.wd-training .w-book-ic .w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wd-ability .w-ability-row{grid-template-columns:1fr 1fr 2fr 1fr;padding-inline:8px}
+.wd-ability .w-with-power{grid-template-columns:1fr 1fr 2fr 1fr 2fr}
+.wd-ability .w-ability-row[aria-current]{color:var(--choice-focus);background:var(--choice-selected)}
+.wd-ability .w-ability-row:not(.w-th):hover,.wd-training .w-training:has(a:hover),.wd-loot a.w-drop:hover,.wd-recipe a.wd-mat:hover{background-color:var(--choice-face)}
+
+/* Recipes, loot and the map inset */
+.wd-properties .folio-chip{cursor:default;white-space:normal;height:auto;min-height:32px}
+.wd-properties .folio-chip:hover{background:var(--choice-face)}
+.wd-recipe-info,.wd-recipe>.folio-primary{margin-top:16px}
+.wd-mats{margin-top:16px}
+.wd-mat{min-height:40px;padding:8px 0;gap:16px}
+a.wd-mat{min-height:48px;box-shadow:inset 0 1px var(--hairline)}
+.wd-mat strong,.wd-loot .w-drop strong{font-weight:600}
+.wd-mat strong{white-space:nowrap}
+.wd-loot .w-drop{grid-template-columns:minmax(0,1fr) 64px minmax(104px,19%) minmax(104px,18%);gap:16px}
+.wd-loot-item{gap:16px}
+.wd-loot .w-drop:not(.w-th)>:nth-child(2){justify-self:end}
+.wd-place{display:grid;gap:8px;justify-items:start}
+.wd-place+.wd-place,.wd-places>.w-note+.wd-place{margin-top:16px}
+.wd-place :is(p,.w-row),.wd-places .w-note{margin:0;width:100%}
+.wd-places .w-note span{display:inline-block;color:var(--paper-ink)}
+.wd-map{
+  --left:clamp(calc(100% - var(--map-width)),calc(50% - var(--map-x)),0px);
+  --top:clamp(calc(100% - 2460px),calc(50% - var(--map-y)),0px);
+  display:block;position:relative;height:160px;margin-bottom:16px;isolation:isolate;
+  overflow:hidden;
+  -webkit-mask:url('/images/folio/leaf-0.svg') center/100% 100% no-repeat;
+  mask:url('/images/folio/leaf-0.svg') center/100% 100% no-repeat
+}
+.wd-map img{position:absolute;left:var(--left);top:var(--top);width:var(--map-width);height:2460px;max-width:none}
+.wd-map svg{position:absolute;left:calc(var(--left) + var(--map-x));top:calc(var(--top) + var(--map-y));transform:translate(-50%,-100%);color:var(--choice-ink);fill:var(--accent);filter:drop-shadow(0 2px 3px #000)}
+.wd-map:hover svg{fill:var(--action-hover)}
+.wd-boss-info{display:flex;align-items:center;gap:24px}
+.wd-boss-info .wd-map{flex:none;width:40%;height:144px;margin:0}
+.wd-boss-location{display:flex;align-items:center;gap:8px;font:600 20px/24px var(--body-font)}
+.wd-boss-info .wd-spawn{padding:0;box-shadow:none;min-height:24px;justify-content:start}
+.wd-boss-info .wd-spawn strong{margin:0}
+.wd-boss-info .wd-place{min-width:0}
+.w-server-bridge{justify-items:start}
+.w-server-bridge :is(p,h2){margin:0}
+.w-server-bridge p{color:var(--paper-soft)}
+
+/* Single-column layouts prioritize the guide, location and short list summaries. */
+@container entry (max-width:960px){
+  .wd-grid{gap:32px;grid-template-columns:minmax(0,1fr) 288px}
+  .wd-lead{font-size:16px;line-height:24px}
+}
+@container entry (max-width:816px){
+  .wd-grid{grid-template-columns:minmax(0,1fr)}
+  .wd-intro:not(:has(.wd-lead)),.wd-quick{display:grid}
+  .wd-quick{justify-items:start}
+  .w-detail-locs .wd-stack,.w-detail-classes .wd-stack{display:contents}
+  .w-detail-locs .wd-guide,.w-detail-classes .wd-guide{order:-2}
+  .w-detail-locs .wd-places,.w-detail-classes .paper6{order:-1}
+}
+@container entry (max-width:600px){
+  .wd-head{gap:8px;margin-bottom:24px}
+  .wd-title{grid-column:1/-1;gap:8px}
+  .wd-actions{grid-area:2/2}
+  .wd-meta{grid-area:2/1;gap:0 16px}
+  .wd-alias{width:100%}
+  .wd-title>.w-ic{width:32px;height:32px}
+  .wd-grid,.wd-stack{gap:24px}
+  .wd-step{font-size:16px;line-height:24px;gap:8px}
+  .wd-recipe .folio-primary{width:100%}
+  .wd-grid .folio-chip{padding-inline:8px}
+  .wd-mat,.wd-advice{gap:8px}
+  .wd-mat{font-size:14px;line-height:20px}
+  .wd-path .w-course{flex-wrap:nowrap}
+  .wd-boss-info{gap:16px}
+  .wd-boss-info .wd-map{height:136px}
+  .wd-boss-location{font-size:16px;line-height:20px}
+  .wd-boss-info .wd-spawn{flex-wrap:wrap}
+  .wd-boss-info .w-all{min-height:32px}
+}
+@container stats (max-width:608px){
+  .wd-training .w-th,.wd-loot .w-th{display:none}
+  .wd-training .w-training:not(.w-th),.wd-loot a.w-drop{display:flex;flex-wrap:wrap;gap:8px 16px;padding:16px 0;align-items:center;text-align:left}
+  .wd-training .w-line,.wd-loot .w-line{margin-bottom:16px}
+  .wd-training .w-course-label,.wd-loot .wd-loot-item{gap:8px}
+  .wd-training .w-teach,.wd-loot .wd-loot-item{width:100%}
+  .wd-training .w-book-ic,.wd-loot .w-drop strong{margin-left:auto}
+  .wd-loot .w-drop>span:empty{display:none}
+  .wd-training [data-field],.wd-loot [data-field]{display:inline-flex;align-items:baseline;gap:8px}
+  .wd-training [data-field]::before,.wd-loot [data-field]::before{content:attr(data-field);color:var(--paper-note);font:400 13px/20px var(--body-font)}
+}
+@container stats (max-width:432px){
+  .wd-ability .w-ability-row{font-size:13px;grid-template-columns:48px 48px minmax(0,1fr) 40px}
+  .wd-ability .w-with-power{grid-template-columns:48px 48px minmax(0,1fr) 32px 72px}
+  .wd-training .w-training:not(.w-th){column-gap:8px}
+}

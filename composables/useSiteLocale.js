@@ -119,7 +119,13 @@ export const useSiteLocale = () => {
       return '/en/blog/'
     }
 
-    return localizePathFor(current, targetLocale)
+    const localized = localizePathFor(current, targetLocale)
+    if (base === '/wiki/' || base.startsWith('/wiki/')) {
+      const qIdx = route.fullPath.indexOf('?')
+      if (qIdx >= 0) return localized + route.fullPath.slice(qIdx)
+    }
+
+    return localized
   }
 
   return {

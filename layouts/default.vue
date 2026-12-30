@@ -4,7 +4,14 @@
     <div class="folio-page">
       <AppMobileBar />
       <AppTopBanner v-if="isHome" :alt="$t('home.title')" />
-      <main class="main-content" :class="{ 'main-content--blog': isBlogRoute }">
+      <main
+        class="main-content"
+        :class="{
+          'main-content--blog': isBlogRoute,
+          'sub-main': isWikiRoute,
+          'has-cover': isWikiHome,
+        }"
+      >
         <slot />
       </main>
       <AppFooter />
@@ -21,6 +28,8 @@ const cleanPath = computed(() => stripLocale(route.path).replace(/\/$/, '') || '
 const isHome = computed(() => cleanPath.value === '/')
 const isBlogRoute = computed(() => cleanPath.value === '/blog' || cleanPath.value.startsWith('/blog/'))
 const isBlogHome = computed(() => cleanPath.value === '/blog')
+const isWikiRoute = computed(() => cleanPath.value === '/wiki' || cleanPath.value.startsWith('/wiki/'))
+const isWikiHome = computed(() => cleanPath.value === '/wiki' || cleanPath.value === '/wiki/high-five')
 
 const BLOG_NON_ARTICLE_SECTIONS = new Set([
   'novosti',
@@ -65,14 +74,17 @@ const infoRoutes = new Set([
 ])
 
 const isInfoRoute = computed(() => infoRoutes.has(cleanPath.value))
-const isCatalogSubpage = computed(() => !isHome.value && !isBlogRoute.value && !isInfoRoute.value)
+const isCatalogSubpage = computed(
+  () => !isHome.value && !isBlogRoute.value && !isInfoRoute.value && !isWikiRoute.value,
+)
 
 const bodyClass = computed(() => {
   const classes = []
   if (isBlogRoute.value) classes.push('side-blog')
   if (isBlogSubpage.value) classes.push('blog-subpage')
   if (isBlogArticle.value) classes.push('inside', 'reading')
-  if (isInfoRoute.value) classes.push('inside6')
+  if (isInfoRoute.value || isWikiRoute.value) classes.push('inside6')
+  if (isWikiRoute.value) classes.push('wiki-page')
   if (isCatalogSubpage.value) classes.push('catalog-subpage')
   return classes.join(' ')
 })

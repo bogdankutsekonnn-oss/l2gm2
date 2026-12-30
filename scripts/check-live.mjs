@@ -40,11 +40,64 @@ function builtPaths(dir = ROOT) {
   return out
 }
 
+const isWikiPath = (p) =>
+  p === '/wiki/' || p.startsWith('/wiki/') || p === '/en/wiki/' || p.startsWith('/en/wiki/')
+
+const WIKI_SMOKE_PATHS = [
+  '/wiki/',
+  '/en/wiki/',
+  '/wiki/high-five/',
+  '/en/wiki/high-five/',
+  '/wiki/quests/',
+  '/en/wiki/quests/',
+  '/wiki/items/',
+  '/en/wiki/items/',
+  '/wiki/npcs/',
+  '/en/wiki/npcs/',
+  '/wiki/classes/',
+  '/en/wiki/classes/',
+  '/wiki/skills/',
+  '/en/wiki/skills/',
+  '/wiki/locs/',
+  '/en/wiki/locs/',
+  '/wiki/craft/',
+  '/en/wiki/craft/',
+  '/wiki/map/',
+  '/en/wiki/map/',
+  '/wiki/quests/420-little-wing/',
+  '/en/wiki/quests/420-little-wing/',
+  '/wiki/items/7575-draconic-bow/',
+  '/en/wiki/items/7575-draconic-bow/',
+  '/wiki/npcs/29020-baium/',
+  '/en/wiki/npcs/29020-baium/',
+  '/wiki/classes/duelist/',
+  '/en/wiki/classes/duelist/',
+  '/wiki/locs/blazing-swamp/',
+  '/en/wiki/locs/blazing-swamp/',
+  '/wiki/high-five/quests/192-seven-signs-series-of-doubt/',
+  '/en/wiki/high-five/quests/192-seven-signs-series-of-doubt/',
+  '/wiki/high-five/classes/berserker/',
+  '/en/wiki/high-five/classes/berserker/',
+]
+
 const paths = new Set()
+const wikiBuilt = []
 if (existsSync(ROOT)) {
   for (const p of builtPaths()) {
     if (p.startsWith('/api/') || p.startsWith('/comments-api/')) continue
-    paths.add(p)
+    if (isWikiPath(p)) wikiBuilt.push(p)
+    else paths.add(p)
+  }
+}
+
+// Для Вики при полной сборке (9 500+ страниц) проверяем контрольную выборку,
+// чтобы не упираться в rate-limit хостинга; при маленькой сборке проверяем все.
+if (wikiBuilt.length > 0 && wikiBuilt.length <= 120) {
+  for (const p of wikiBuilt) paths.add(p)
+} else if (wikiBuilt.length > 120) {
+  const wikiSet = new Set(wikiBuilt)
+  for (const p of WIKI_SMOKE_PATHS) {
+    if (wikiSet.has(p)) paths.add(p)
   }
 }
 
@@ -61,6 +114,16 @@ if (locs.length < 50) {
 for (const loc of locs) {
   const path = loc.replace(/^https?:\/\/[^/]+/, '')
   if (!path.includes('.xml')) paths.add(path)
+}
+
+// Проверяем отдельную карту Вики, если Вики участвовала в сборке
+if (wikiBuilt.length > 0) {
+  const wikiMapRes = await fetch(`${BASE}/sitemap-wiki.xml`, { headers: { 'user-agent': UA } })
+  const wikiMapXml = wikiMapRes.ok ? await wikiMapRes.text() : ''
+  const wikiLocs = [...wikiMapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+  if (!wikiMapRes.ok || wikiLocs.length < 40) {
+    failures.push(`sitemap-wiki.xml отдал HTTP ${wikiMapRes.status} и ${wikiLocs.length} адресов`)
+  }
 }
 
 const queue = [...paths].sort()

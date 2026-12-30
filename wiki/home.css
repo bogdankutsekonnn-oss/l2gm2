@@ -1,0 +1,110 @@
+/* The torn edge and the stock are aligned with the wide illustration. */
+.has-cover #wiki{padding-inline:0}
+.w-index{margin-inline:var(--gutter)}
+.w-hero{
+ --cover:clamp(320px,round(nearest,26vw,8px),424px);
+ position:relative;display:grid;align-items:center;min-height:var(--cover);
+ padding:40px var(--gutter) 56px;margin-bottom:16px
+}
+.w-hero:before,.w-hero:after,.w-hero .paper-edge{
+ content:"";position:absolute;inset:0;
+ pointer-events:none;z-index:-1
+}
+.w-hero:before{
+ background:linear-gradient(90deg,#090a09c4 0%,#090a0970 38%,transparent 64%),var(--w-library) 50% 45%/cover no-repeat
+}
+.w-hero:after{top:auto;bottom:-360px;height:416px;background:var(--stock) left top / 1200px 416px repeat-x;mask-image:linear-gradient(#000 20%,transparent)}
+.w-hero .paper-edge{height:56px;inset-block:auto 0;z-index:0;overflow:hidden}
+.w-hero .paper-edge .ember{inset:0}
+.w-hero-copy{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:16px;width:min(560px,60%)}
+.w-hero h1{font-size:72px;line-height:72px}
+.w-hero .w-search{width:100%}
+.w-hero .w-search input{font-size:16px;height:56px;background:#0e0e0dea;box-shadow:inset 0 0 0 1px #f1e7d545}
+.w-hero .w-search input:hover{box-shadow:inset 0 0 0 1px #f1e7d580}
+.w-edition,.w-hot{display:flex;align-items:center;gap:8px;font:500 14px/20px var(--body-font)}
+.w-edition{color:var(--accent-ink)}
+.w-hot{gap:8px 16px;flex-wrap:wrap}
+.w-hot span{color:var(--paper-note)}
+.w-hot a{text-shadow:0 1px 4px #000}
+.w-index{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,29%);gap:40px;align-items:start
+}
+.w-index>*{min-width:0}
+.index-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-bottom:16px;border-bottom:1px solid var(--hairline);margin-bottom:16px}
+.index-head h2{font-size:40px;line-height:40px}
+.index-head .w-all{margin-left:auto}
+.index-head .folio-chip{min-width:40px}
+.quest-shelf,.gear-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;align-items:start}
+.shelf-start{grid-row:span 2}
+.shelf-pets{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.shelf-pets h3{grid-column:1/-1}
+.shelf-pets h3 svg{color:var(--accent-ink);margin-left:8px}
+.shelf-pets h3 a{display:flex;align-items:center}
+.w-index h3{margin-bottom:8px}
+.w-kind{display:flex;align-items:center;gap:8px;font:500 15px/20px var(--body-font);min-height:40px;color:var(--paper-soft);overflow-wrap:anywhere}
+.gear-shelf .w-kind{min-height:48px}
+.gear-group+.gear-group{margin-top:24px}
+.wiki-tools{--page:url('/images/folio/leaf-0.svg');--leaf-wash:#8c593e32}
+.wiki-tools h2,.wiki-bosses h2{margin-bottom:16px}
+.wiki-tools .w-row{min-height:56px}
+.wiki-tools .w-row>svg{color:var(--accent-ink)}
+.wiki-tools .w-row>svg:last-child{color:var(--paper-note);margin-left:auto}
+.wiki-tools .w-row:hover>svg:last-child{color:var(--accent-ink)}
+.wiki-bosses{--page:url('/images/folio/leaf-2.svg');--leaf-wash:#474f5a46}
+.wiki-bosses .w-all{margin-top:16px}
+.wiki-bosses .w-caption{white-space:nowrap}
+.wiki-races{display:flex;flex-wrap:wrap;gap:8px}
+.wiki-races a{flex:1 1 96px;display:grid;gap:8px;text-align:center;font:500 15px/20px var(--body-font)}
+.wiki-races a:before{content:"";display:block;width:100%;aspect-ratio:1;background:var(--w-races) var(--x) var(--y) / 300% 200% no-repeat}
+.index-more{display:grid;gap:32px}
+.index-more .w-line{margin-bottom:16px}
+@media(min-width:1024px) and (max-width:1279px),(max-width:975px){
+ .w-index{grid-template-columns:minmax(0,1fr) 272px;gap:32px 24px}
+ .index-head{gap:16px}
+ .index-head .w-wrap{order:3;flex-basis:100%}
+ .quest-shelf,.gear-shelf{gap:16px}
+ .shelf-pets{column-gap:16px}
+ .w-hero h1{font-size:64px;line-height:64px}
+ .w-hero-copy{width:65%}
+ .w-hero:before{background-image:linear-gradient(90deg,#090a09c4 0%,#090a09a6 43%,transparent 66%),var(--w-library)}
+}
+@media(max-width:1023px),(max-width:1199px) and (pointer:coarse){
+ .w-hero{--rail:0px}
+}
+@media(max-width:815px),(min-width:1024px) and (max-width:1087px){
+ .w-index{grid-template-columns:minmax(0,1fr)}
+ .w-hero-copy{width:72%}
+ .wiki-tools{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px}
+ .wiki-tools h2{grid-column:1/-1}
+ .wiki-tools .w-row>svg:last-child{display:none}
+}
+@media(max-width:719px){
+ .w-hero{--cover:328px;align-items:end;padding-block:64px 56px;margin-bottom:8px}
+ .w-hero:before{background:linear-gradient(0deg,#090a09 30%,transparent 54%),radial-gradient(ellipse 75% 33% at 25% 51%,#090a09d9 0%,#090a09a6 42%,transparent 77%),var(--w-library) 70% top / max(100%,688px) auto no-repeat}
+ .w-hero-copy{width:100%;gap:8px}
+ .w-hero h1{font-size:48px;line-height:48px;text-shadow:0 2px 12px #080908}
+ .w-hero .w-search input{height:48px;font-size:15px}
+ .w-hero .w-search input:placeholder-shown{padding-right:16px}
+ .w-hot{font-size:14px}
+ .w-hot span{display:none}
+ .index-head h2{font-size:32px;line-height:32px}
+ .index-head .folio-chip{min-height:40px;flex:1 1 auto}
+ .quest-shelf,.gear-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+ .w-index h3{font-size:16px;line-height:24px}
+ .w-kind{font-size:14px;min-height:48px}
+ .shelf-start,.shelf-pets{grid-column:auto;grid-row:auto}
+ .shelf-pets{display:block;grid-column:1;grid-row:3}
+ .shelf-start{grid-row:1 / span 2}
+ .quest-shelf>div:nth-child(3){grid-column:2;grid-row:2 / span 2}
+ .gear-shelf>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .gear-shelf .gear-group+.gear-group{margin-top:0}
+ .gear-shelf>div:nth-child(2) .gear-group+.gear-group{margin-top:24px}
+ .wiki-tools{display:block}
+ .wiki-tools .w-row>svg:last-child{display:block}
+ .wiki-races a{flex:1 1 28%}
+}
+@media(max-width:374px){
+ .w-hot{gap:8px;font-size:13px}
+ .w-hero h1{font-size:40px;line-height:40px}
+ .w-kind{font-size:13px}
+}

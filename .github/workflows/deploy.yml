@@ -6,6 +6,12 @@ on:
   # Позволяет запускать деплой вручную и из sync-servers.yml после мёржа из базы
   # (пуш токеном GITHUB_TOKEN сам по себе деплой не триггерит).
   workflow_dispatch:
+    inputs:
+      rebuild_wiki:
+        description: 'Пересобрать все 9 500+ страниц Вики (INCLUDE_WIKI=1)'
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Ежедневный ребилд в 03:40 UTC (06:40 МСК): категории дат («Сегодня»,
     # «Завтра») и 30-дневное окно серверов запекаются в статику на момент
@@ -24,6 +30,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -66,7 +74,26 @@ jobs:
           ];
           PHP
 
-      - run: npx nuxt generate
+      - name: Определить необходимость пересборки Вики
+        id: wiki_mode
+        run: |
+          INCLUDE_WIKI=0
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.rebuild_wiki }}" = "true" ]; then
+            INCLUDE_WIKI=1
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "wiki/")
+            if echo "$CHANGED" | grep -Eq '^(wiki/|pages/wiki/|public/wiki-media/|server/routes/sitemap-wiki\.xml\.get\.ts|layouts/|components/App(Rail|Footer|MobileBar)\.vue|assets/css/|nuxt\.config\.ts)'; then
+              INCLUDE_WIKI=1
+            fi
+          fi
+          echo "include_wiki=${INCLUDE_WIKI}" >> "$GITHUB_OUTPUT"
+          echo "INCLUDE_WIKI=${INCLUDE_WIKI}"
+
+      - name: Generate static site
+        env:
+          INCLUDE_WIKI: ${{ steps.wiki_mode.outputs.include_wiki }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npx nuxt generate
 
       - name: Проверка сборки перед заливкой
         run: npm run check:build
@@ -126,17 +153,38 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
 
           PORT="${SSH_PORT:-22}"
-          rsync -rlz --checksum --no-perms --no-owner --no-group --omit-dir-times \
-            --delete-after --delay-updates --stats \
-            --exclude='.well-known/' \
-            --exclude='cgi-bin/' \
-            --exclude='.configFM.json' \
-            --exclude='.ftp-deploy-sync-state.json' \
-            --exclude='error_log' \
-            --exclude='yandex_*.html' \
-            --exclude='google*.html' \
-            -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20" \
-            .output/public/ "${SSH_USER}@${SSH_HOST}:${TARGET}/"
+          WIKI_EXCLUDES=()
+          if [ "${{ steps.wiki_mode.outputs.include_wiki }}" != "1" ]; then
+            WIKI_EXCLUDES+=(
+              --exclude='wiki/'
+              --exclude='en/wiki/'
+              --exclude='wiki-media/'
+              --exclude='sitemap-wiki.xml'
+            )
+          fi
+
+          for attempt in 1 2; do
+            if rsync -rlz --checksum --no-perms --no-owner --no-group --omit-dir-times \
+              --delete-after --delay-updates --stats \
+              --exclude='.well-known/' \
+              --exclude='cgi-bin/' \
+              --exclude='.configFM.json' \
+              --exclude='.ftp-deploy-sync-state.json' \
+              --exclude='error_log' \
+              --exclude='yandex_*.html' \
+              --exclude='google*.html' \
+              "${WIKI_EXCLUDES[@]}" \
+              -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20" \
+              .output/public/ "${SSH_USER}@${SSH_HOST}:${TARGET}/"; then
+              break
+            fi
+            if [ "$attempt" -eq 2 ]; then
+              rm -f ~/.ssh/deploy_key
+              exit 255
+            fi
+            echo "rsync attempt $attempt failed, retrying in 10s..."
+            sleep 10
+          done
 
           rm -f ~/.ssh/deploy_key
 
@@ -169,7 +217,11 @@ jobs:
         continue-on-error: true
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            node scripts/indexnow.mjs --all
+            if [ "${{ steps.wiki_mode.outputs.include_wiki }}" = "1" ]; then
+              node scripts/indexnow.mjs --all --with-wiki
+            else
+              node scripts/indexnow.mjs --all
+            fi
           else
             node scripts/indexnow.mjs --before /tmp/sitemap-before.xml
           fi

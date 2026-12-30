@@ -44,6 +44,7 @@
         <NuxtLink :to="lp('/faq/')">{{ $t('nav.faq') }}</NuxtLink>
         <NuxtLink :to="lp('/')">{{ $t('footer.servers') }}</NuxtLink>
         <NuxtLink :to="lp('/blog/')">{{ $t('footer.blog') }}</NuxtLink>
+        <NuxtLink :to="lp('/wiki/')">{{ $t('nav.wiki') }}</NuxtLink>
         <NuxtLink :to="lp('/about/')">{{ $t('footer.about') }}</NuxtLink>
       </div>
 

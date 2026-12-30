@@ -1,0 +1,314 @@
+{
+  "ru": [
+    {
+      "id": "coin-of-magic-lineage-2-c1",
+      "slug": "coin-of-magic-lineage-2-c1",
+      "tag": "c1",
+      "ru": "Квесты",
+      "en": "Quests",
+      "title": "Coin of Magic в Lineage 2 C1: квест, обмен монет и награды",
+      "date": "2026-12-22",
+      "image": "/images/blog/coin-of-magic-lineage-2-c1.jpg",
+      "cover": "coin-of-magic-lineage-2-c1.webp"
+    },
+    {
+      "id": "dark-avenger-vtoraya-profa-c1",
+      "slug": "dark-avenger-vtoraya-profa-c1",
+      "tag": "c1",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Вторая профа Dark Avenger в Lineage 2 C1: маршрут 3 в 1",
+      "date": "2026-12-22",
+      "image": "/images/blog/dark-avenger-vtoraya-profa-c1.jpg",
+      "cover": "dark-avenger-vtoraya-profa-c1.webp"
+    },
+    {
+      "id": "kvesty-na-professii-lineage-2",
+      "slug": "kvesty-na-professii-lineage-2",
+      "tag": "all",
+      "ru": "Смена профессии",
+      "en": "Class transfers",
+      "title": "Квесты на профессии в Л2 (Lineage 2): 1, 2 и 3 профа — гайд",
+      "date": "2026-07-05",
+      "image": "/images/blog/profession-quests-v2.jpg",
+      "cover": "profession-quests-v2.webp"
+    },
+    {
+      "id": "kak-vybrat-server-lineage-2-2026",
+      "slug": "kak-vybrat-server-lineage-2-2026",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Как выбрать сервер Lineage 2 в 2026 году — полный гайд по Л2",
+      "date": "2026-05-17",
+      "image": "/images/blog/choose-server-v2.jpg",
+      "cover": "choose-server-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-dlya-gruppovoj-igry-lineage-2",
+      "slug": "luchshie-klassy-dlya-gruppovoj-igry-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Лучшие классы для групповой игры в Lineage 2 — топ пати-классов 2026",
+      "date": "2026-05-17",
+      "image": "/images/blog/party-classes-v2.jpg",
+      "cover": "party-classes-v2.webp"
+    },
+    {
+      "id": "vse-klassy-i-professii-lineage-2",
+      "slug": "vse-klassy-i-professii-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Все классы и профессии Lineage 2 — полный гайд 2026",
+      "date": "2026-05-15",
+      "image": "/images/blog/all-classes-guide-v2.jpg",
+      "cover": "all-classes-guide-v2.webp"
+    },
+    {
+      "id": "high-five-lineage-2-polnyj-gajd",
+      "slug": "high-five-lineage-2-polnyj-gajd",
+      "tag": "h5",
+      "ru": "Хроники",
+      "en": "Chronicles",
+      "title": "High Five Lineage 2 — полный гайд по хронике",
+      "date": "2026-05-03",
+      "image": "/images/blog/high-five-guide-v2.jpg",
+      "cover": "high-five-guide-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-interlude-dlya-pvp",
+      "slug": "luchshie-klassy-interlude-dlya-pvp",
+      "tag": "il",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Лучшие классы Interlude для PvP — топ PvP-классов 2026",
+      "date": "2026-04-30",
+      "image": "/images/blog/pvp-interlude-v2.jpg",
+      "cover": "pvp-interlude-v2.webp"
+    },
+    {
+      "id": "kak-zarabotat-adenu-v-lineage-2",
+      "slug": "kak-zarabotat-adenu-v-lineage-2",
+      "tag": "all",
+      "ru": "Экономика",
+      "en": "Economy",
+      "title": "Как заработать адену в Lineage 2 — топ способов 2026",
+      "date": "2026-04-28",
+      "image": "/images/blog/adena-farm-v2.jpg",
+      "cover": "adena-farm-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-dlya-solo-igry-lineage-2",
+      "slug": "luchshie-klassy-dlya-solo-igry-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Лучшие классы для соло-игры в Lineage 2 — топ соло-классов 2026",
+      "date": "2026-04-28",
+      "image": "/images/blog/solo-classes-v2.jpg",
+      "cover": "solo-classes-v2.webp"
+    },
+    {
+      "id": "gajd-dlya-novichka-lineage-2-2026",
+      "slug": "gajd-dlya-novichka-lineage-2-2026",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Lineage 2 (Линейдж 2) в 2026: с чего начать новичку — гайд",
+      "date": "2026-04-22",
+      "image": "/images/blog/beginner-guide-v2.jpg",
+      "cover": "beginner-guide-v2.webp"
+    },
+    {
+      "id": "multiprofa-i-multicraft-v-lineage-2",
+      "slug": "multiprofa-i-multicraft-v-lineage-2",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Мультипрофа и мультикрафт в Lineage 2 — что это и зачем нужно",
+      "date": "2026-04-22",
+      "image": "/images/blog/multiprof-multicraft-v2.jpg",
+      "cover": "multiprof-multicraft-v2.webp"
+    },
+    {
+      "id": "kak-vybrat-rejt-servera",
+      "slug": "kak-vybrat-rejt-servera",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Как выбрать рейт сервера Lineage 2 — гайд для новичков и ветеранов",
+      "date": "2026-04-12",
+      "image": "/images/blog/choose-rate-v2.jpg",
+      "cover": "choose-rate-v2.webp"
+    },
+    {
+      "id": "chto-takoe-pvp-server-lineage-2",
+      "slug": "chto-takoe-pvp-server-lineage-2",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Что такое PvP сервер Lineage 2 и кому он подходит",
+      "date": "2026-04-10",
+      "image": "/images/blog/pvp-server-v2.jpg",
+      "cover": "pvp-server-v2.webp"
+    }
+  ],
+  "en": [
+    {
+      "id": "coin-of-magic-lineage-2-c1",
+      "slug": "coin-of-magic-lineage-2-c1",
+      "tag": "c1",
+      "ru": "Квесты",
+      "en": "Quests",
+      "title": "Coin of Magic in Lineage 2 C1: Quest, Coin Exchanges, and Rewards",
+      "date": "2026-12-22",
+      "image": "/images/blog/coin-of-magic-lineage-2-c1.jpg",
+      "cover": "coin-of-magic-lineage-2-c1.webp"
+    },
+    {
+      "id": "dark-avenger-vtoraya-profa-c1",
+      "slug": "dark-avenger-second-profession-c1",
+      "tag": "c1",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "The Dark Avenger Second Profession in Lineage 2 C1: A 3-in-1 Route",
+      "date": "2026-12-22",
+      "image": "/images/blog/dark-avenger-vtoraya-profa-c1.jpg",
+      "cover": "dark-avenger-vtoraya-profa-c1.webp"
+    },
+    {
+      "id": "kvesty-na-professii-lineage-2",
+      "slug": "lineage-2-class-transfer-quests",
+      "tag": "all",
+      "ru": "Смена профессии",
+      "en": "Class transfers",
+      "title": "Class Transfer Quests in Lineage 2: 1st, 2nd, and 3rd Profession — Guide",
+      "date": "2026-07-05",
+      "image": "/images/blog/profession-quests-v2.jpg",
+      "cover": "profession-quests-v2.webp"
+    },
+    {
+      "id": "kak-vybrat-server-lineage-2-2026",
+      "slug": "how-to-choose-a-lineage-2-server-2026",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "How to Choose a Lineage 2 Server in 2026 — Complete Guide",
+      "date": "2026-05-17",
+      "image": "/images/blog/choose-server-v2.jpg",
+      "cover": "choose-server-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-dlya-gruppovoj-igry-lineage-2",
+      "slug": "best-party-classes-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Best Party Classes in Lineage 2 — Top Group Play Classes 2026",
+      "date": "2026-05-17",
+      "image": "/images/blog/party-classes-v2.jpg",
+      "cover": "party-classes-v2.webp"
+    },
+    {
+      "id": "vse-klassy-i-professii-lineage-2",
+      "slug": "all-classes-and-professions-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "All Lineage 2 Classes and Professions — Complete Guide 2026",
+      "date": "2026-05-15",
+      "image": "/images/blog/all-classes-guide-v2.jpg",
+      "cover": "all-classes-guide-v2.webp"
+    },
+    {
+      "id": "high-five-lineage-2-polnyj-gajd",
+      "slug": "high-five-lineage-2-complete-guide",
+      "tag": "h5",
+      "ru": "Хроники",
+      "en": "Chronicles",
+      "title": "High Five Lineage 2 — A Complete Guide to the Chronicle",
+      "date": "2026-05-03",
+      "image": "/images/blog/high-five-guide-v2.jpg",
+      "cover": "high-five-guide-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-interlude-dlya-pvp",
+      "slug": "best-interlude-classes-for-pvp",
+      "tag": "il",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Best Interlude Classes for PvP — Top PvP Classes of 2026",
+      "date": "2026-04-30",
+      "image": "/images/blog/pvp-interlude-v2.jpg",
+      "cover": "pvp-interlude-v2.webp"
+    },
+    {
+      "id": "kak-zarabotat-adenu-v-lineage-2",
+      "slug": "how-to-earn-adena-in-lineage-2",
+      "tag": "all",
+      "ru": "Экономика",
+      "en": "Economy",
+      "title": "How to Earn Adena in Lineage 2 — Top Methods for 2026",
+      "date": "2026-04-28",
+      "image": "/images/blog/adena-farm-v2.jpg",
+      "cover": "adena-farm-v2.webp"
+    },
+    {
+      "id": "luchshie-klassy-dlya-solo-igry-lineage-2",
+      "slug": "best-solo-classes-lineage-2",
+      "tag": "all",
+      "ru": "Классы",
+      "en": "Classes",
+      "title": "Best Solo Classes in Lineage 2 — Top Solo Classes 2026",
+      "date": "2026-04-28",
+      "image": "/images/blog/solo-classes-v2.jpg",
+      "cover": "solo-classes-v2.webp"
+    },
+    {
+      "id": "gajd-dlya-novichka-lineage-2-2026",
+      "slug": "lineage-2-beginner-guide-2026",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Lineage 2 in 2026: Where a Newcomer Should Start — Guide",
+      "date": "2026-04-22",
+      "image": "/images/blog/beginner-guide-v2.jpg",
+      "cover": "beginner-guide-v2.webp"
+    },
+    {
+      "id": "multiprofa-i-multicraft-v-lineage-2",
+      "slug": "multiprof-and-multicraft-in-lineage-2",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "Multiprof and Multicraft in Lineage 2 — What They Are and Why You Need Them",
+      "date": "2026-04-22",
+      "image": "/images/blog/multiprof-multicraft-v2.jpg",
+      "cover": "multiprof-multicraft-v2.webp"
+    },
+    {
+      "id": "kak-vybrat-rejt-servera",
+      "slug": "how-to-choose-lineage-2-server-rates",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "How to Choose a Lineage 2 Server Rate — Guide for Newcomers and Veterans",
+      "date": "2026-04-12",
+      "image": "/images/blog/choose-rate-v2.jpg",
+      "cover": "choose-rate-v2.webp"
+    },
+    {
+      "id": "chto-takoe-pvp-server-lineage-2",
+      "slug": "what-is-a-pvp-server-lineage-2",
+      "tag": "all",
+      "ru": "Начало игры",
+      "en": "Getting started",
+      "title": "What a PvP Server in Lineage 2 Is and Who It Suits",
+      "date": "2026-04-10",
+      "image": "/images/blog/pvp-server-v2.jpg",
+      "cover": "pvp-server-v2.webp"
+    }
+  ]
+}

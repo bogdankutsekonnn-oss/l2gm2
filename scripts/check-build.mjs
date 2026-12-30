@@ -77,8 +77,15 @@ function htmlFiles(dir = ROOT) {
 }
 
 const pages = htmlFiles()
+const pagesSet = new Set(pages)
+const hasBuiltWiki = pagesSet.has('wiki/index.html')
 const isExempt = (p) => EXEMPT_PREFIXES.some((prefix) => p.startsWith(prefix))
 const isErrorPage = (p) => ERROR_PAGES.includes(p)
+const isWikiUrlPath = (urlPath) =>
+  urlPath === '/wiki/' ||
+  urlPath.startsWith('/wiki/') ||
+  urlPath === '/en/wiki/' ||
+  urlPath.startsWith('/en/wiki/')
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8')
 const titleOf = (html) => html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? ''
@@ -132,7 +139,7 @@ const enTwinState = (ruPath) => {
   const enPath = enPathOf(ruPath)
   if (!enPath) return 'missing'
   const file = pageFileOf(enPath)
-  if (!pages.includes(file)) return 'missing'
+  if (!pagesSet.has(file)) return 'missing'
   return robotsOf(read(file)).some((r) => r.includes('noindex')) ? 'noindex' : 'index'
 }
 const sameMap = (a, b) => {
@@ -320,7 +327,7 @@ if (!existsSync(sitemapPath)) {
     const path = pathOfUrl(loc)
     if (path.includes('.xml')) continue
     const file = path === '/' ? 'index.html' : `${path.replace(/^\/|\/$/g, '')}/index.html`
-    if (!pages.includes(file)) {
+    if (!pagesSet.has(file)) {
       fail(`sitemap обещает страницу, которой нет в сборке: ${path}`)
       continue
     }
@@ -406,6 +413,51 @@ if (!existsSync(sitemapPath)) {
   }
 }
 
+// ── 6b. Паритет sitemap-wiki.xml (когда Вики включена в сборку) ────────────
+const wikiSitemapPath = join(ROOT, 'sitemap-wiki.xml')
+if (hasBuiltWiki) {
+  if (!existsSync(wikiSitemapPath)) {
+    fail('Вики собрана, но в сборке нет sitemap-wiki.xml')
+  } else {
+    const wXml = readFileSync(wikiSitemapPath, 'utf8')
+    const wLocs = [...wXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+    const wLocsSet = new Set(wLocs)
+    if (wLocs.length < 40) fail(`в sitemap-wiki.xml всего ${wLocs.length} адресов`)
+    for (const block of wXml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/g)) {
+      const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim()
+      if (!loc) continue
+      const path = pathOfUrl(loc)
+      const file = `${path.replace(/^\/|\/$/g, '')}/index.html`
+      if (!pagesSet.has(file)) {
+        fail(`sitemap-wiki.xml обещает страницу, которой нет в сборке: ${path}`)
+        continue
+      }
+      if (robotsOf(read(file)).some((r) => r.includes('noindex'))) {
+        fail(`страница в sitemap-wiki.xml закрыта noindex: ${path}`)
+      }
+      const alternatives = Object.fromEntries(
+        [...block[1].matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => [
+          attrOf(m[0], 'hreflang'),
+          attrOf(m[0], 'href'),
+        ]),
+      )
+      const ruPath = ruPathOf(path)
+      const enPath = enPathOf(ruPath)
+      const expected = {
+        ru: `${SITE_ORIGIN}${ruPath}`,
+        en: `${SITE_ORIGIN}${enPath}`,
+        'x-default': `${SITE_ORIGIN}${enPath}`,
+      }
+      if (!sameMap(alternatives, expected)) {
+        fail(`неверные hreflang в sitemap-wiki.xml для ${path}`)
+      }
+      for (const href of Object.values(expected)) {
+        if (!wLocsSet.has(href)) fail(`в sitemap-wiki.xml нет парной страницы ${pathOfUrl(href)}`)
+      }
+    }
+  }
+}
+
 // ── 7. Внутренние ссылки ведут на существующие страницы ────────────────────
 // Ссылка на несобранный адрес — это 404 и для читателя, и для краулера:
 // в мае-2026 статьи блога ссылались на фильтры вида /chronicle/high-five/rate/x15/
@@ -425,6 +477,10 @@ for (const p of pages) {
   for (const m of read(p).matchAll(/href=["'](\/[^"'#?]*)["']/g)) {
     const href = m[1].trim() // в markdown встречаются ссылки с пробелом перед «)»
     if (/\.[a-z0-9]{2,12}$/i.test(href)) continue // файлы: .js, .css, .webmanifest…
+    const normalizedHref = href === '/' || href.endsWith('/') ? href : `${href}/`
+    // При частичной сборке (INCLUDE_WIKI=0, ежедневный синк серверов) Вики не
+    // пересобирается и защищена rsync --exclude на хостинге.
+    if (!hasBuiltWiki && isWikiUrlPath(normalizedHref)) continue
     const file = href === '/' ? 'index.html' : `${href.replace(/^\/|\/$/g, '')}/index.html`
     if (!allFiles.has(file) && !brokenLinks.has(href)) brokenLinks.set(href, p)
   }

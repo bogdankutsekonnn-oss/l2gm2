@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { BLOG_CHRONICLES } from './utils/blogChronicles.js'
+import { wikiPrerenderRoutes } from './wiki/build-routes.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -132,6 +133,17 @@ const enStaticPageRoutes = staticPageRoutes.map((route) => {
     : `/en${route}`
 })
 
+// Маршруты Wiki v2 (Interlude + High Five, RU+EN) включаются флагом INCLUDE_WIKI=1,
+// чтобы ежедневный и ежечасный синк серверов не пересобирал 9 500+ страниц Вики.
+const INCLUDE_WIKI = process.env.INCLUDE_WIKI === '1'
+const WIKI_SAMPLE = process.env.WIKI_SAMPLE === '1'
+const wikiRoutes = INCLUDE_WIKI
+  ? [
+      ...wikiPrerenderRoutes(readJson('wiki/seo-manifest.json'), { sample: WIKI_SAMPLE }),
+      '/sitemap-wiki.xml',
+    ]
+  : []
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
@@ -159,21 +171,15 @@ export default defineNuxtConfig({
     ],
   },
 
-  // Инлайн CSS компонентов в HTML — устраняет render-blocking CSS-запросы
+  // Выносим CSS во внешние кэшируемые файлы: при 10 000+ статических страниц
+  // inlineStyles раздувал бы сборку с ~250 МБ до >2,2 ГБ.
   features: {
-    inlineStyles: true,
+    inlineStyles: false,
   },
 
   // Инлайним payload в HTML вместо отдельных _payload.json
   experimental: {
     payloadExtraction: false,
-  },
-
-  // Отключаем CSS code-splitting, чтобы inlineStyles инлайнил весь scoped CSS в <head>
-  vite: {
-    build: {
-      cssCodeSplit: false,
-    },
   },
 
   sitemap: {
@@ -276,7 +282,7 @@ export default defineNuxtConfig({
         ],
       },
     ],
-    sitemap: ['https://l2gm.com/sitemap.xml'],
+    sitemap: ['https://l2gm.com/sitemap.xml', 'https://l2gm.com/sitemap-wiki.xml'],
   },
 
   app: {
@@ -322,6 +328,7 @@ export default defineNuxtConfig({
     prerender: {
       failOnError: true,
       crawlLinks: false,
+      concurrency: 8,
       routes: [
         ...staticPageRoutes,
         ...blogArticleRoutes,
@@ -331,6 +338,7 @@ export default defineNuxtConfig({
         '/en/blog/rss.xml',
         ...enStaticPageRoutes,
         ...enBlogArticleRoutes,
+        ...wikiRoutes,
       ],
     },
   },

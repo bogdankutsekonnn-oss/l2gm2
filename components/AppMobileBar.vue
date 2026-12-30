@@ -35,6 +35,16 @@
         </svg>
         <span>{{ $t('nav.blog') }}</span>
       </NuxtLink>
+      <NuxtLink
+        :to="lp('/wiki/')"
+        :class="{ 'is-current': isMainActive('/wiki/') }"
+        :aria-current="isMainActive('/wiki/') ? 'page' : undefined"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2 4q6-1 9 2v15q-4-3-9-2Zm20 0q-6-1-9 2v15q4-3 9-2Zm-4 1v7l1-1 1 1V5Z" />
+        </svg>
+        <span>{{ $t('nav.wiki') }}</span>
+      </NuxtLink>
     </nav>
     <NuxtLink :to="lp('/add-server/')" class="folio-primary bar-action">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

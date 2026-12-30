@@ -17,10 +17,23 @@ RewriteRule ^news/?$ https://%{HTTP_HOST}/blog/novosti/ [R=301,L]
 # 301: legacy tag slug /l2top/ → /top/ (renamed for SEO intent match)
 RewriteRule ^l2top/?$ https://%{HTTP_HOST}/top/ [R=301,L]
 
+# 301: Interlude — хроника Вики по умолчанию (/wiki/interlude/... → /wiki/...)
+RewriteRule ^en/wiki/interlude(?:/(.*))?$ https://%{HTTP_HOST}/en/wiki/$1 [R=301,L]
+RewriteRule ^wiki/interlude(?:/(.*))?$ https://%{HTTP_HOST}/wiki/$1 [R=301,L]
+
 # Trailing slash — redirect explicitly to https://host/path/
 # Using absolute URL prevents Apache from dropping the scheme in Location.
 # Skip files with extensions (images, scripts, styles, fonts, etc.)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !(.*)/$
-RewriteCond %{REQUEST_URI} !\.(png|jpg|jpeg|gif|svg|webp|avif|ico|css|js|woff2?|ttf|eot|mp4|webm|pdf|xml|json|txt|php)$ [NC]
+RewriteCond %{REQUEST_URI} !\.(png|jpg|jpeg|gif|svg|webp|avif|ico|css|js|woff2?|ttf|eot|mp4|webm|pdf|xml|json|txt|php|bin)$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+# SPA fallback for dynamic / non-prerendered Wiki v2 URLs (thin items, regular mobs, skills, craft plans)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^en/wiki/.+$ /en/wiki/index.html [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^wiki/.+$ /wiki/index.html [L]

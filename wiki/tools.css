@@ -1,0 +1,422 @@
+/* Wiki tools share the same column edge and fluid title as the directories. */
+.w-tree-layout,.wt-atlas,#w-planner {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+  grid-template-columns: minmax(0,1fr);
+  container: tool / inline-size;
+}
+.wt-title,.wc-toolbar,.wc-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+#wiki .wt-title h1,#wiki .wt-atlas h2,#wiki .w-tree-layout h2,#w-planner h2 {margin:0}
+#wiki :where(.w-tree-layout,#w-planner) .folio-chip {padding:0 16px;min-height:40px}
+
+/* Race portraits use the respective one-sixth of the original atlas. */
+.wt-filters {display:grid;gap:16px}
+.w-race-nav,.w-role-key,.w-tree-switch,.wt-level,.wc-variants,.wc-hide,.wc-ok,.wc-yield {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+#wiki .w-role-key button.folio-chip {min-height:32px;padding:0 8px}
+.w-role-key .w-caption {margin-right:8px}
+.w-role-key select {display:none}
+.w-species {
+  display:grid;
+  grid-template-columns: minmax(0,23%) minmax(0,1fr);
+  align-items:start;
+  gap:24px;
+  padding-top:24px;
+  border-top:1px solid var(--hairline);
+}
+.w-race-portrait {position:sticky;top:calc(var(--bar-height,0px) + 24px);isolation:isolate;display:grid;align-content:end;aspect-ratio:3/4}
+.w-race-art,.wc-smith {
+  position:absolute;
+  z-index:-1;
+  background:var(--w-races) var(--rx) var(--ry) / 300% 200% no-repeat;
+  mask-image:radial-gradient(ellipse 44% 64% at 50% 40%,black 46%,transparent 100%);
+}
+.w-race-art {inset:0 -16% auto;aspect-ratio:1}
+.wt-legend {
+  position:relative;
+  padding:40px 16px 16px;
+  background:linear-gradient(transparent,#0b0c0bf2 68%);
+  color:var(--paper-note);
+  font:500 14px/20px var(--body-font);
+}
+#wiki .wt-legend h2 {font-size:40px;line-height:40px;overflow-wrap:anywhere;color:var(--choice-ink)}
+.w-diagram {
+  display:grid;
+  position:relative;
+  grid-template-columns:repeat(var(--stages),minmax(0,1fr));
+  grid-auto-rows:minmax(48px,auto);
+  grid-template-rows:40px;
+  align-items:center;
+  column-gap:24px;
+  min-width:0;
+}
+.w-class-col,.wt-mobile-levels,.wt-level>span {
+  color:var(--accent-ink);
+  font:600 14px/20px var(--body-font);
+}
+.w-class-col {padding-left:8px}
+.w-branches {position:absolute;width:100%;height:100%;pointer-events:none;stroke:#e6d9bb4a;fill:none;stroke-width:1}
+.w-branches .w-lit {stroke:var(--choice-check);stroke-width:2}
+#wiki :where(.w-tree-layout) .w-course {
+  display:flex;
+  gap:8px;
+  padding:8px;
+  min-height:40px;
+  align-items:center;
+  position:relative;
+  min-width:0;
+  color:var(--choice-ink);
+  font:500 15px/20px var(--body-font);
+  overflow-wrap:anywhere;
+  transition:opacity var(--feedback),color var(--feedback);
+}
+#wiki .w-tree-layout .w-course.w-dim {opacity:.38}
+#wiki .w-tree-layout .w-course:is(:hover,:focus-visible) {color:var(--choice-focus);opacity:1}
+.w-mobile-chart {display:none}
+
+@container tool (max-width:999px) {
+  .w-species {grid-template-columns:100%;gap:8px}
+  .w-race-portrait {position:relative;overflow:hidden;height:144px;aspect-ratio:auto;top:auto;background:linear-gradient(95deg,#4b3b2e66,transparent)}
+  .w-race-art {inset:0 0 auto auto;width:256px}
+  .wt-legend {background:none}
+  .w-diagram {column-gap:16px}
+}
+@container tool (max-width:719px) {
+  .w-tree-switch {width:100%}
+  .w-tree-switch a {flex:1}
+  #wiki .w-race-nav .folio-chip {padding:0 8px}
+  #wiki .w-role-key button {display:none}
+  .w-role-key select {display:block;flex:1}
+  .w-diagram {display:none}
+  .w-race-art {width:224px;right:-32px}
+  .wt-legend {max-width:60%;text-shadow:0 1px 8px #000}
+  .w-mobile-chart,.w-mobile-path,.w-mobile-job {display:grid;gap:8px}
+  .w-mobile-path+.w-mobile-path {margin-top:24px}
+  .w-mobile-job {padding:8px 0 8px 16px;border-left:1px solid #efcc9440}
+  .wt-level {padding-left:8px;box-shadow:inset 0 1px var(--hairline)}
+  .w-mobile-path>.wt-level {background:var(--choice-face)}
+  .w-mobile-pair,.wt-mobile-levels {
+    display:grid;
+    align-items:center;
+    grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);
+    gap:8px;
+  }
+  .wt-mobile-levels span {padding-left:8px}
+  .wt-mobile-levels span:nth-child(2) {grid-column:3}
+  .w-mobile-pair>svg {color:var(--accent-ink)}
+  #wiki .w-mobile-pair .w-course {font-size:14px;padding-right:0}
+}
+@container tool (max-width:359px) {
+  .w-mobile-job {padding-left:8px}
+  #wiki .w-mobile-pair .w-course {align-items:start;flex-direction:column}
+}
+
+/* Atlas. Coordinates and click targets live in a single unscaled overlay. */
+.w-maplayout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(272px,28%);
+  align-items:start;
+  gap:32px;
+}
+.wt-map-figure {margin:0;display:grid;gap:16px;min-width:0}
+.wt-places {grid-area:1/2/3/3;display:grid;gap:24px}
+.wt-place {display:grid;gap:16px;overflow-wrap:anywhere}
+.w-map-info,#w-map-note,#w-map-note a {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--paper-note);
+  font:500 14px/20px var(--body-font);
+}
+.w-map-info svg {color:var(--accent-ink)}
+#w-map-note {justify-content:space-between;align-items:start;flex-wrap:wrap}
+#w-map-note p {margin:0}
+#w-map-note a {color:var(--choice-focus)}
+#wiki .w-map-list {display:grid;position:relative;align-items:center;width:min(100%,352px)}
+#wiki .w-map-list select {width:100%;padding:0 40px;height:48px;appearance:none;text-overflow:ellipsis}
+#wiki .w-map-list svg {pointer-events:none;position:absolute;inset:auto 16px auto auto}
+#wiki .w-map-list svg:first-child {left:16px;color:var(--accent-ink)}
+.w-map-region {display:grid;gap:16px}
+.w-map-region nav {position:relative;max-height:432px;overflow:auto;scrollbar-width:thin}
+#wiki .w-map-region a {padding:8px;font-size:15px;line-height:20px}
+#wiki .w-map-region a:is([aria-current],:hover) {color:var(--accent-ink);background:var(--choice-face)}
+.w-map-region .w-right {white-space:nowrap;color:var(--paper-note);font-size:14px}
+.wt-map-related {display:grid;gap:32px}
+.w-world {position:relative;isolation:isolate;background:var(--bg-surface)}
+.w-map-viewport {
+  position:relative;
+  overflow:hidden;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  height:clamp(464px,64dvh,720px);
+}
+.w-map-viewport.is-moving {cursor:grabbing}
+#wiki .w-map-viewport:focus-visible {outline:2px solid var(--choice-focus);outline-offset:2px}
+#wiki .w-atlas {position:absolute;top:0;left:0;max-width:none;transform-origin:top left;pointer-events:none}
+.w-map-pins {position:absolute;inset:0;pointer-events:none}
+#wiki .w-pin {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  height:32px;
+  width:32px;
+  pointer-events:auto;
+  border-radius:50%;
+  color:var(--choice-ink);
+  border:1px solid var(--paper-soft);
+  background:#171710;
+  box-shadow:0 1px 8px #0009;
+}
+#wiki .w-pin-town {color:#ffd697}
+#wiki .w-pin[aria-current] {background:var(--action-face);color:#fff;border-color:#fff;z-index:1;box-shadow:0 0 0 8px #fe360039,0 1px 8px #0009}
+#wiki .w-pin:is(:focus-visible,:hover) {z-index:2;background:#a43104;color:#fff}
+.w-pin span {
+  position:absolute;
+  display:none;
+  bottom:calc(100% + 8px);
+  left:calc(50% + var(--shift));
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:192px;
+  overflow-wrap:anywhere;
+  pointer-events:none;
+  font:600 14px/20px var(--body-font);
+  text-align:center;
+  padding:8px 16px;
+  background:#171710;
+  color:var(--choice-ink);
+  border-radius:4px;
+}
+.w-pin-lower span {top:calc(100% + 8px);bottom:auto}
+.w-pin:is([aria-current],:hover,:focus-visible) span {display:block}
+.w-map-pins:has(.w-pin:not([aria-current]):is(:hover,:focus-visible)) .w-pin[aria-current] span {display:none}
+.w-zoom {display:flex;position:absolute;bottom:16px;right:16px;gap:8px;z-index:3}
+#wiki .w-zoom button {background:#171710;width:40px;height:40px;padding:0;color:var(--choice-ink)}
+#wiki .w-zoom button:hover:not(:disabled) {color:var(--choice-focus)}
+@container tool (max-width:799px) {
+  .w-maplayout {grid-template-columns:100%;gap:24px}
+  .wt-places {grid-area:auto}
+  .w-map-viewport {height:clamp(320px,48dvh,488px)}
+  .w-map-region nav {max-height:240px}
+}
+@container tool (max-width:559px) {
+  #wiki .w-map-list {width:100%}
+}
+
+/* Crafting: editable orders on the left, live receipt on a torn sheet. */
+#w-planner {font-variant-numeric:tabular-nums;--wc-slot:32px}
+#w-planner :is(input,button,a) {font-variant-numeric:tabular-nums}
+#w-planner :is(.w-note,dl,dt,dd,p) {margin:0}
+#w-planner .w-note,#w-planner small,#w-planner .wc-extra,#w-planner .wc-tree-used {
+  color:var(--paper-note);
+  font:400 14px/20px var(--body-font);
+}
+#w-planner small {display:block}
+#w-planner .wc-empty {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 32%;
+  gap:32px;
+  padding:40px;
+  align-items:center;
+}
+.wc-init {display:grid;min-width:0;gap:16px}
+.wc-smith {position:relative;z-index:0;--rx:50%;--ry:100%;aspect-ratio:1}
+.wc-examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.wc-example,.wc-title,.wc-target-name,.wc-snapshot,.wc-risk,.wc-price .w-money,.wc-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.wc-example {padding:16px 0;font-weight:600;box-shadow:inset 0 1px var(--hairline)}
+#wiki .wc-example:hover,#wiki .wc-title:hover {color:var(--choice-focus)}
+.wc-snapshot {flex-wrap:wrap;gap:16px}
+.wc-snapshot p {flex:1 1 232px}
+.wc-workbench {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(296px,29%);
+  gap:40px;
+  align-items:start;
+}
+.wc-picker {position:relative}
+.wc-picker:focus-within {z-index:5}
+#w-craft-filter {height:48px}
+#w-craft-filter:placeholder-shown {padding-right:16px}
+.wc-results {scrollbar-width:thin}
+.wc-option {width:100%;min-height:56px;text-align:left}
+.wc-option .wc-name {flex:1;min-width:0}
+.wc-choice-info {display:grid;font-size:14px;line-height:20px;text-align:right;color:var(--paper-note)}
+.wc-option svg,.wc-risk svg {color:var(--accent-ink);flex:none}
+.wc-target {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto 40px;
+  align-items:center;
+  gap:24px 16px;
+  padding-block:24px;
+  box-shadow:inset 0 -1px var(--hairline);
+}
+.wc-target-name .wc-title {gap:16px;font:600 20px/24px var(--body-font)}
+.wc-title strong {font-weight:600}
+#wiki .wc-target .wc-remove {grid-column:3;grid-row:1;width:40px;height:40px;padding:0;color:var(--paper-note)}
+#wiki .wc-target .wc-remove:hover {color:var(--choice-focus)}
+#wiki .wc-variants .folio-chip {min-height:32px;padding:0 8px}
+.wc-quantities {grid-column:1/-1;display:grid;gap:24px;grid-template-columns:176px 112px minmax(0,1fr)}
+.wc-qty,.wc-target-stock,.wc-yield>span:not(.wc-ok) {display:grid;gap:8px;align-content:start;min-width:0}
+.wc-stepper {display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
+#wiki .wc-stepper button,#wiki .wc-twist {
+  display:grid;
+  place-items:center;
+  border:0;
+  background:var(--choice-face);
+  border-radius:4px;
+  color:var(--choice-ink);
+  padding:0;
+}
+#wiki .wc-stepper button:is(:hover,:focus-visible):not(:disabled),#wiki .wc-twist:is(:hover,:focus-visible) {
+  background:var(--choice-hover);
+  color:var(--choice-focus);
+}
+#w-planner input[type=text] {
+  width:100%;
+  height:40px;
+  min-width:0;
+  padding:0 8px;
+  text-align:center;
+  font:500 16px/24px var(--body-font);
+}
+.wc-yield {justify-content:space-between;align-items:start;gap:16px;font:600 16px/24px var(--body-font);overflow-wrap:anywhere}
+.wc-yield>span:not(.wc-ok) {gap:16px}
+.wc-risk {padding-top:16px;align-items:start;max-width:72ch}
+#w-planner .wc-totals {display:grid;gap:8px;padding:16px 0}
+.wc-totals>div {display:flex;gap:8px;align-items:baseline;justify-content:space-between;color:var(--paper-soft);font:500 15px/20px var(--body-font)}
+.wc-totals dd {font:600 16px/24px var(--body-font)}
+.wc-totals .wc-price {display:grid;margin-top:8px;padding-top:16px;box-shadow:inset 0 1px var(--hairline)}
+.wc-price .w-money {font:600 24px/32px var(--body-font);overflow-wrap:anywhere;min-width:0}
+.wc-price .w-money span {min-width:0}
+#w-planner .w-money {color:#ffd590}
+#w-planner .w-mp {color:#b4d7f0}
+.wc-copy {width:100%}
+.wc-toolbar {gap:8px 16px;padding-bottom:16px}
+.wc-toolbar p {flex:1 1 360px;max-width:80ch}
+.wc-bill,.wc-footer {padding-top:16px;border-top:1px solid var(--hairline)}
+.wc-hide {font:500 14px/20px var(--body-font);cursor:pointer}
+#w-planner .wc-hide input {margin:0;accent-color:var(--choice-check);height:16px;width:16px}
+.wc-ok {color:#bbd7a2}
+.wc-node,.wc-flat,.wc-order {
+  display:grid;
+  align-items:center;
+  gap:16px;
+  min-width:0;
+  padding:8px 0;
+  min-height:64px;
+  font:500 15px/20px var(--body-font);
+  text-align:right;
+  box-shadow:inset 0 1px var(--hairline);
+}
+.wc-node {grid-template-columns:minmax(0,1fr) 80px 88px 104px 104px 112px}
+.wc-order {grid-template-columns:minmax(0,1fr) repeat(5,minmax(0,11%))}
+.wc-flat {grid-template-columns:minmax(0,1fr) 96px 104px 96px 104px 112px}
+.wc-shopping .wc-flat {grid-template-columns:minmax(0,1fr) 80px 104px 80px 80px 104px minmax(112px,16%)}
+.wc-node>:first-child,.wc-flat>:first-child,.wc-order>:first-child {text-align:left}
+.wc-order>div:first-child {display:flex;flex-wrap:nowrap}
+.wc-value {display:grid;gap:0;min-width:0;justify-items:end;overflow-wrap:anywhere}
+#w-planner .wc-value small {display:none}
+.wc-value strong {color:var(--accent-ink);font-weight:600}
+.wc-head {min-height:40px;color:var(--paper-note);font:500 14px/20px var(--body-font)}
+.wc-node-name {display:flex;align-items:center;gap:8px;align-self:stretch;min-width:0}
+.wx-lines {flex:none;align-self:stretch;height:calc(100% + 16px);margin-block:-8px;stroke:#e6d9bb4a}
+.wc-twist {flex:none;width:32px;height:32px}
+.wc-node-name .wc-extra {flex:0 1 120px;overflow-wrap:anywhere}
+#wiki .wc-action .wc-method {width:100%;padding:0 8px}
+.wc-group {padding:16px 0;border-top:1px solid var(--hairline)}
+.wc-index {flex:none;min-width:24px;font-weight:600;color:var(--accent-ink)}
+.wc-node[data-path]:hover,.wc-flat[data-material]:hover,.wc-order:not(.wc-head):hover {background:var(--quiet-face)}
+.wc-base .wc-title strong {font-size:16px}
+#w-planner .wc-stock .wc-input {text-align:right}
+.wc-order .wc-title {flex:1}
+
+@container tool (max-width:959px) {
+  .wc-workbench {grid-template-columns:100%;gap:24px}
+  #wc-totals {display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+  #w-planner .wc-totals {grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,1fr) 1.5fr;gap:16px;padding:0}
+  .wc-totals>div {display:grid;align-content:start}
+  .wc-totals .wc-price {padding:0;margin:0;box-shadow:none}
+  .wc-price .w-money {font-size:18px;line-height:24px}
+  .wc-node {grid-template-columns:minmax(0,1fr) 64px 72px 88px 88px 104px;gap:8px}
+  .wc-flat {grid-template-columns:minmax(0,1fr) 72px 88px 72px 88px 88px;gap:8px}
+  .wc-shopping .wc-flat {grid-template-columns:minmax(0,1fr) 56px 88px 56px 56px 88px 104px}
+  .wc-node {--wc-slot:24px}
+  .wc-order {gap:8px}
+}
+@container tool (max-width:799px) {
+  #wiki .wc-empty {padding:24px;grid-template-columns:100%}
+  .wc-smith {display:none}
+  .wc-node,.wc-flat,.wc-order,.wc-shopping .wc-flat {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    min-height:0;
+    text-align:left;
+    padding:16px 0;
+    align-items:start;
+  }
+  .wc-shopping .wc-flat {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wc-order {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #wc-details .wc-head {display:none}
+  .wc-node-name,.wc-flat>.wc-title,.wc-order>div:first-child {grid-column:1/-1;min-height:40px}
+  .wc-value {justify-items:start;gap:8px}
+  #w-planner .wc-value small {display:block}
+  #w-planner .wc-stock .wc-input {text-align:left}
+  .wc-action,.wc-status {grid-column:1/-1}
+  #wiki .wc-action .wc-method {width:auto;padding:0 16px}
+  .wc-node-name .wx-lines {margin-top:-16px;margin-bottom:0}
+  .wc-status {display:flex;align-items:center;color:var(--paper-note)}
+  #w-planner .wc-value.wc-status small {display:none}
+}
+@container tool (max-width:599px) {
+  .wc-target {grid-template-columns:minmax(0,1fr) 40px;gap:16px;padding-block:16px}
+  #wiki .wc-target .wc-remove {grid-column:2}
+  .wc-target-name .wc-title {font-size:18px;gap:8px}
+  .wc-variants {grid-column:1/-1}
+  .wc-quantities {grid-template-columns:minmax(0,176px) minmax(0,1fr);gap:16px}
+  .wc-yield {grid-column:1/-1;gap:8px}
+  .wc-yield>span:not(.wc-ok) {gap:8px}
+  #w-planner .wc-totals {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wc-totals>div {gap:8px;align-content:space-between;grid-template-columns:minmax(0,1fr)}
+  .wc-choice-info {display:none}
+  .wc-examples {grid-template-columns:100%}
+  #w-planner .wc-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  #wiki #w-planner .wc-tabs button {white-space:normal;padding:0 8px;height:auto}
+  .wc-order {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container tool (max-width:479px) {
+  .wt-title:has([data-wc=share]) {flex-wrap:nowrap}
+  .wt-title [data-wc=share] {width:40px;padding:0;flex:none}
+  .wt-title [data-wc=share] span {display:none}
+  #wc-totals {grid-template-columns:minmax(0,1fr)}
+  .wc-node,.wc-flat {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px minmax(0,1fr)}
+  #w-planner .wc-value small {font-size:13px;line-height:16px;min-height:32px}
+  #w-planner .wc-value {gap:0}
+  #w-planner .wc-value .wc-input {font-size:14px}
+  #wiki .wc-target-name .wc-title {font-size:16px;line-height:20px}
+  #wiki #wc-details .wc-toolbar .w-button {padding-inline:8px}
+  #wiki .wc-empty {padding:16px}
+}
+@container tool (max-width:359px) {
+  .wc-node,.wc-flat,.wc-shopping .wc-flat,.wc-order {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #w-planner .wc-value small {min-height:24px}
+  .wc-quantities {grid-template-columns:minmax(0,160px) minmax(0,1fr)}
+}
