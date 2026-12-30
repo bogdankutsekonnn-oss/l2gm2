@@ -1,0 +1,125 @@
+/* Server submission. Keep the form and preview legible beside the desktop rail. */
+.add6{
+ --muted:var(--paper-note,#bdb2a0);
+ --rule:var(--hairline,#fff1);
+ --soft:var(--paper-soft,#dcd4c6);
+ --ink:var(--paper-ink,#f1e7d5);
+ color:var(--ink);
+ display:grid;gap:48px;min-width:0;
+ font:500 16px/24px var(--rail-font,sans-serif);
+}
+.add6 [hidden]{display:none!important}
+.add6 :is(h2,p,legend,fieldset){margin:0;padding:0;border:0}
+.add6 h2{color:var(--ink);font:650 24px/32px var(--rail-font,sans-serif);font-variation-settings:"wdth" 80;letter-spacing:0;text-transform:none}
+.add6 :is(.add6-faq,.add6-seo)>h2{font:650 32px/40px var(--rail-font,sans-serif);font-variation-settings:"wdth" 56;text-transform:uppercase}
+.add6 :is(a:not([class]),.add6-button summary){color:var(--choice-focus,#ff925e);text-decoration:none}
+.add6 :is(a:not([class]),.add6-button summary):hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.add6 :is(.add6-sheet,.add6-side) p,.add6 .add6-confirm label{color:var(--muted);font:450 14px/20px var(--rail-font,sans-serif);font-variation-settings:"wdth" 106}
+.add6-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(288px,1fr);align-items:start;gap:40px}
+.add6 .add6-sheet{display:grid;gap:24px;padding:32px;min-width:0;container-type:inline-size}
+.add6-sheet section,.add6-side,.add6-side section,.add6-preview{display:grid;gap:16px;min-width:0}
+.add6-sheet section+section,.add6-side section+section{padding-top:24px;border-top:1px solid var(--rule)}
+.add6 .add6-pair,.add6 .add6-trio{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.add6 .add6-trio{grid-template-columns:minmax(152px,1fr) minmax(176px,1fr) minmax(0,1fr)}
+.add6-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.add6 .add6-field label,.add6 .add6-chips legend{font:550 15px/20px var(--rail-font,sans-serif);font-variation-settings:"wdth" 110;color:var(--ink)}
+.add6 .add6-field :is(input,select),.add6 .add6-button textarea{
+ width:100%;height:48px;padding:0 16px;box-sizing:border-box;
+ border:0;border-radius:4px;box-shadow:inset 0 0 0 1px #fff2;background:#0909079c;
+ color:var(--ink);color-scheme:dark;font:450 16px/24px var(--rail-font,sans-serif);
+ scroll-margin-top:96px;min-width:0
+}
+.add6 .add6-field select{cursor:pointer;padding-right:8px}
+.add6 .add6-field option{color:var(--ink);background:#201f1e}
+.add6 .add6-field :is(input,select):hover,.add6 .add6-button textarea:hover{box-shadow:inset 0 0 0 1px #fff5}
+.add6 .add6-field input::placeholder,.add6 .add6-field select:invalid{color:#aaa497;opacity:1}
+.add6 .add6-field input[type=date]::-webkit-date-and-time-value{text-align:left}
+.add6 :is(input,select,textarea,summary):focus-visible{outline:2px solid var(--choice-focus);outline-offset:2px}
+.add6 .add6-field [aria-invalid=true]{box-shadow:inset 0 0 0 1px #ff8e72}
+.add6 .add6-field small{color:#ffab96;font-size:14px;line-height:20px}
+.add6 .add6-chips{min-width:0}
+.add6 .add6-chips legend{margin-bottom:8px}
+.add6 .add6-chips div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.add6 .add6-chips .folio-chip{grid-column:span 2;height:40px;padding-inline:8px;font-variation-settings:"wdth" 104;background-color:#ffffff12}
+.add6 .add6-chips .folio-chip:nth-child(n+4){grid-column:span 3}
+.add6 .add6-chips .folio-chip:nth-child(n+6){grid-column:span 6}
+.add6 .add6-chips [data-group=extras]{grid-column:span 4}
+.add6 .add6-chips .folio-chip:hover{background-color:#ffffff1a}
+.add6 .add6-chips .folio-chip[aria-pressed=true]{background-color:#ffffff24;box-shadow:none}
+.add6 .add6-chips img,.add6-card img{width:16px;height:16px;flex-shrink:0;object-fit:contain}
+.add6 .add6-confirm label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--soft)}
+.add6 .add6-confirm input{margin:0;flex:none;width:20px;height:20px;cursor:pointer;accent-color:var(--action-face);color-scheme:dark}
+.add6 .add6-actions{display:flex;align-items:center;gap:16px}
+.add6 .add6-actions button{height:48px;padding-inline:24px}
+.add6 .add6-actions button:disabled{background:#ffffff12;color:var(--muted);cursor:not-allowed}
+.add6 .add6-side{gap:24px}
+.add6 .add6-side section{gap:16px}
+.add6 .add6-side :is(.add6-sample,.sub-secondary,a:not([class])){justify-self:start}
+.add6 .add6-button .sub-secondary{display:inline-flex;align-items:center;gap:8px}
+.add6 .add6-sample img{display:block;width:174px;height:31px}
+.add6 .add6-button summary{font-size:14px;line-height:24px;cursor:pointer}
+.add6 .add6-button textarea{display:block;margin:8px 0;padding:8px;height:144px;font:400 13px/20px monospace;resize:vertical;overflow-wrap:anywhere}
+.add6 .add6-card{
+ min-width:0;background:#1a191e var(--charcoal,none) center/160px 160px;
+ color:#e4e0da;padding:8px 16px;min-height:56px;
+ display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-content:center;column-gap:8px;
+ font:500 14px/20px var(--rail-font,sans-serif)
+}
+.add6-card::before{content:"";grid-row:1/3;align-self:center;width:4px;height:16px;box-shadow:inset 1px 0 #ccc6,inset -1px 0 #ccc6}
+.add6-card>div{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;overflow-wrap:anywhere}
+.add6-card [data-name]{font-size:16px;font-weight:650;min-width:0}
+.add6-card [data-date]{grid-column:3;grid-row:1/3;align-self:center}
+.add6-card [data-chronicle]{color:var(--muted)}
+.add6 .add6-faq,.add6 .add6-seo{display:grid;gap:0}
+.add6 .add6-faq h2{margin-bottom:16px}
+.add6 .add6-faq details{border-top:1px solid var(--rule)}
+.add6 .add6-faq details:last-child{border-bottom:1px solid var(--rule)}
+.add6 .add6-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;list-style:none;cursor:pointer;font:550 18px/24px var(--rail-font,sans-serif)}
+.add6 .add6-faq summary::-webkit-details-marker{display:none}
+.add6 .add6-faq summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;color:var(--muted)}
+.add6 .add6-faq details[open] summary::after{background-size:100% 2px,0 0}
+.add6 .add6-faq summary:hover,.add6 .add6-faq details[open] summary{color:var(--choice-focus)}
+.add6 .add6-faq p,.add6 .add6-seo p{max-width:80ch;font:400 16px/24px var(--rail-font,sans-serif);color:var(--soft)}
+.add6 .add6-faq p{padding-bottom:24px}
+.add6 .add6-seo{gap:16px}
+.add6.add6-done{max-width:680px;gap:16px;padding:48px}
+.add6-done .add6-stamp{color:var(--choice-focus)}
+.add6-done .add6-stamp svg{display:block;width:40px;height:40px}
+.add6-done p{color:var(--soft)}
+.add6-done div:last-child{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+@container (max-width:959px){
+ .add6-layout{gap:24px}
+ .add6 .add6-sheet{padding:24px}
+}
+@container (max-width:799px){
+ .add6-layout{grid-template-columns:minmax(0,1fr)}
+ .add6 .add6-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .add6 .add6-side section+section{border-top:0;padding-top:0}
+ .add6 .add6-side section{align-content:start}
+}
+@container (max-width:599px){
+ .add6{gap:32px}
+ .add6 .add6-side{grid-template-columns:minmax(0,1fr)}
+ .add6 .add6-side section+section{border-top:1px solid var(--rule);padding-top:24px}
+ .add6 .add6-sheet,.add6.add6-done{padding:24px 16px}
+}
+@container (max-width:527px){
+ .add6 .add6-chips .folio-chip:nth-child(n){grid-column:span 4}
+ .add6 .add6-chips .folio-chip:nth-child(n+4){grid-column:span 6}
+ .add6 .add6-chips .folio-chip[data-group=extras]:first-child{grid-column:span 3}
+ .add6 .add6-chips .folio-chip[data-group=extras]:last-child{grid-column:span 5}
+ .add6 .add6-trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .add6 .add6-trio .add6-field:first-child{grid-column:1/-1}
+ .add6 .add6-pair,.add6 .add6-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .add6 .add6-actions{gap:8px}
+}
+@container (max-width:383px){
+ .add6 .add6-trio{grid-template-columns:minmax(0,1fr)}
+ .add6 .add6-chips .folio-chip[data-group=extras]:nth-child(n){grid-column:span 6}
+ .add6 .add6-chips .folio-chip[data-group=extras]:last-child{grid-column:span 12}
+ .add6 .add6-card{padding-inline:8px}
+ .add6-done div:last-child{display:grid;gap:8px}
+}
+@container (max-width:303px){
+ .add6 .add6-chips .folio-chip:nth-child(n){font-size:13px;font-variation-settings:"wdth" 85}
+}

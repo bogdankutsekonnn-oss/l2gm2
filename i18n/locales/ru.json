@@ -1,6 +1,7 @@
 {
   "nav": {
     "servers": "Сервера Л2",
+    "serversShort": "Серверы",
     "blog": "Блог",
     "placement": "Размещение",
     "faq": "FAQ",
@@ -9,7 +10,14 @@
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
     "homeAlt": "L2GM — Сервера Lineage 2",
-    "switchLanguage": "Сменить язык"
+    "switchLanguage": "Сменить язык",
+    "calendar": "Календарь",
+    "catalog": "Каталог",
+    "reference": "Справочная",
+    "wiki": "Вики",
+    "soon": "Скоро",
+    "blogSections": "Рубрики",
+    "questions": "Вопросы"
   },
   "footer": {
     "ownersTitle": "ВЛАДЕЛЬЦАМ СЕРВЕРОВ",
@@ -49,7 +57,14 @@
     "faqShortTitle": "Частые вопросы",
     "close": "Закрыть",
     "notSpecified": "Не указано",
-    "promoBannerAlt": "L2PIT — сервер Lineage II C4, рейт x10"
+    "promoBannerAlt": "L2PIT — сервер Lineage II C4, рейт x10",
+    "adLabel": "Реклама"
+  },
+  "catalog": {
+    "upcoming": "Скоро откроются",
+    "opened": "Уже открыты",
+    "tabUpcoming": "Скоро",
+    "tabOpened": "Открыты"
   },
   "filters": {
     "chronicles": "Хроники",
@@ -147,6 +162,8 @@
   },
   "blog": {
     "heading": "Блог Lineage 2",
+    "heroAria": "Главные материалы",
+    "readArticle": "Читать",
     "searchPlaceholder": "Поиск по блогу",
     "topicsAria": "Рубрики",
     "tabHome": "Главное",
@@ -156,6 +173,7 @@
     "tabReviews": "Обзоры",
     "tabArticles": "Статьи",
     "tabFresh": "Фреши",
+    "tabClasses": "Классы",
     "byServersAria": "По серверам",
     "foundCount": "Найдено материалов: {count}",
     "backToBlog": "На главную блога",

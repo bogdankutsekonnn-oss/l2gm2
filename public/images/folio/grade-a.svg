@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="100" viewBox="0 0 104 100">
+  <title>A-grade</title>
+  <defs>
+    <linearGradient id="frame" x1=".1" x2=".85" y1="0" y2="1">
+      <stop stop-color="#fff0cf"/><stop offset=".45" stop-color="#f7d697"/><stop offset="1" stop-color="#d89e4a"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".43" cy=".52" r=".56">
+      <stop stop-color="#bc8e48"/><stop offset=".75" stop-color="#91652e"/><stop offset="1" stop-color="#674721"/>
+    </radialGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="1" y2=".9">
+      <stop stop-color="#fff7df"/><stop offset=".53" stop-color="#ffe4a8"/><stop offset="1" stop-color="#f1bc64"/>
+    </linearGradient>
+    <path id="a" fill-rule="evenodd" d="M42 22H59L78 62 65 70 60 55H43L38 69 26 62 46 29ZM47 46H57L52 33Z"/>
+  </defs>
+  <path fill="url(#frame)" d="M27 2H77L90 15 87 17 92 17 103 28Q101 48 93 60L89 61 91 63Q79 85 52 98 27 86 13 64L18 63 11 61Q3 45 1 28Z"/>
+  <path fill="url(#enamel)" d="M31 12H73L92 31Q88 66 52 88 17 67 12 31Z"/>
+  <path fill="#fff5dc" opacity=".24" d="M13 34Q20 67 52 87 85 65 92 31 88 68 52 89 18 68 13 34"/>
+  <use href="#a" fill="url(#letter)"/>
+  <path fill="#d89b42" d="M52 33 59 22 65 70Z"/>
+  <path fill="#ffefc3" d="M26 62 46 29 52 33Z"/>
+</svg>

@@ -1,0 +1,160 @@
+/* Article pages only. The reader keeps its own measure below the masthead. */
+body.side-blog.inside.reading main { padding: var(--margin) var(--margin) 0 }
+body.side-blog.reading .reader {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 24px;
+  font-size: 18px;
+  line-height: 28px;
+}
+body.side-blog.reading .reader > h1 {
+  font-size: 44px;
+  line-height: 48px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+body.side-blog.reading .reader > .heading,
+body.side-blog.reading .reader .byline {
+  min-width: 0;
+  gap: 8px 16px;
+  padding: 0;
+  margin: 0;
+}
+body.side-blog.reading .reader > .heading a,
+body.side-blog.reading .byline a {
+  min-height: 40px;
+  color: var(--paper-ink);
+}
+body.side-blog.reading .reader > .heading time { flex: none }
+body.side-blog.reading .reader > .metrics {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 320px);
+  gap: 16px;
+}
+body.side-blog.reading .reader .reactions.full {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+body.side-blog.reading .reader .reactions.full button {
+  min-height: 40px;
+  padding: 0;
+}
+body.side-blog.reading .reader .reactions.full svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+body.side-blog.reading .reader .reading-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+body.side-blog.reading .reader .contents {
+  grid-area: auto;
+  position: static;
+  max-height: none;
+  padding: 0 16px;
+  overflow: visible;
+  border-radius: 4px;
+}
+body.side-blog.reading .contents summary { min-height: 48px }
+body.side-blog.reading .contents nav {
+  margin: 0 -8px;
+  padding-bottom: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+body.side-blog.reading .contents nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+body.side-blog.reading :is(.story > section, .questions details) { scroll-margin-top: 16px }
+body.side-blog.reading .reader :is(.story h2, .suggestions h2) { font-size: 32px; line-height: 40px }
+body.side-blog.reading :is(.contents, .questions) summary svg { flex: none }
+body.side-blog.reading .reader .related {
+  padding-bottom: 16px;
+  min-height: 40px;
+  gap: 16px;
+}
+body.side-blog.reading .reader .related svg { flex-shrink: 0 }
+body.side-blog.reading .reader .video figcaption { flex-wrap: wrap }
+body.side-blog.reading .reader .video figcaption a { min-height: 40px }
+body.side-blog.reading .reader .share { gap: 8px }
+body.side-blog.reading .reader .share h2 { width: auto; margin: 0 auto 0 0 }
+body.side-blog.reading .reader .share input { min-width: 0 }
+body.side-blog.reading .reader .neighbours a {
+  padding: 16px;
+  gap: 8px;
+  border-radius: 4px;
+}
+body.side-blog.reading .reader .suggestions .tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+body.side-blog.reading .suggestions .card .copy h3 {
+  font-size: 20px;
+  line-height: 24px;
+}
+@media (min-width: 960px) {
+  body.side-blog.reading .reader.longread { max-width: 1088px }
+  body.side-blog.reading .reader .reading-grid {
+    grid-template-columns: minmax(0, 1fr) 264px;
+    gap: 24px 32px;
+  }
+  body.side-blog.reading .reader .contents {
+    grid-area: 1 / 2 / span 2;
+    position: sticky;
+    top: 72px;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+  body.side-blog.reading .contents nav { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 719px) {
+  body.side-blog.reading .reader {
+    font-size: 16px;
+    line-height: 24px;
+    gap: 16px;
+  }
+  body.side-blog.reading .reader > h1 {
+    font-size: 36px;
+    line-height: 40px;
+    text-wrap: pretty;
+  }
+  body.side-blog.reading .reader .intro { font-size: 18px; line-height: 28px }
+  body.side-blog.reading .reader .byline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  body.side-blog.reading .byline a:last-of-type,
+  body.side-blog.reading .byline span { justify-self: end }
+  body.side-blog.reading .byline time:nth-of-type(2) { grid-area: 3 / 1 / auto / -1 }
+  body.side-blog.reading .reader > .metrics { gap: 8px }
+  body.side-blog.reading .reader .reading-grid { gap: 16px }
+  body.side-blog.reading .reader :is(.contents nav, .neighbours, .suggestions .tiles) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.side-blog.reading .reader .neighbours a { align-items: flex-start; text-align: left }
+  body.side-blog.reading .reader > h3 { font-size: 22px; line-height: 28px }
+  body.side-blog.reading .reader :is(.story h2, .suggestions h2) { font-size: 28px; line-height: 32px }
+  body.side-blog.reading .reader .story > section { margin-top: 32px }
+  body.side-blog.reading .reader .share {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.side-blog.reading .reader .share :is(h2, button, input) { grid-column: 1 / -1 }
+  body.side-blog.reading .reader .story > .more { width: 100% }
+  body.side-blog.reading .reader .share :is(a, button) { padding: 8px }
+  body.side-blog.reading .reader .questions summary { font-size: 16px; padding: 16px }
+  body.side-blog.reading .reader .questions p { padding: 0 16px 16px }
+}
+@media (max-width: 359px) {
+  body.side-blog.reading .reader > h1 { font-size: 32px; line-height: 32px }
+  body.side-blog.reading .reader > .heading { flex-wrap: wrap; gap: 8px }
+}

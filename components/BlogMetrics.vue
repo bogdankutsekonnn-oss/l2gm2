@@ -29,7 +29,7 @@
       :aria-label="$t('blog.reactionsAria')"
     >
       <button
-        v-for="(emoji, idx) in emojis"
+        v-for="(path, idx) in reactionIcons"
         :key="idx"
         type="button"
         class="blog-metrics__btn"
@@ -37,7 +37,20 @@
         :aria-label="`${localizedLabels[idx]}, ${stats.reactions[idx]}`"
         @click.stop="onSelect(idx)"
       >
-        <span class="blog-metrics__emoji">{{ emoji }}</span>
+        <svg
+          class="blog-metrics__icon line-mark"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path :d="path" />
+        </svg>
         <span>{{ stats.reactions[idx] }}</span>
       </button>
     </div>
@@ -57,7 +70,20 @@
         :aria-label="$t('blog.pickReactionAria', { n: totalReactions })"
         @click.stop="togglePicker"
       >
-        <span class="blog-metrics__emoji">{{ topEmojis }}</span>
+        <svg
+          class="blog-metrics__icon line-mark"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path :d="summaryIconPath" />
+        </svg>
         <span>{{ totalReactions }}</span>
       </button>
     </div>
@@ -73,7 +99,7 @@
         @click.stop
       >
         <button
-          v-for="(emoji, idx) in emojis"
+          v-for="(path, idx) in reactionIcons"
           :key="idx"
           type="button"
           class="blog-metrics__btn blog-reaction-picker__btn"
@@ -81,7 +107,20 @@
           :aria-label="`${localizedLabels[idx]}, ${stats.reactions[idx]}`"
           @click="onSelect(idx)"
         >
-          <span class="blog-metrics__emoji">{{ emoji }}</span>
+          <svg
+            class="blog-metrics__icon line-mark"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path :d="path" />
+          </svg>
           <span>{{ stats.reactions[idx] }}</span>
         </button>
       </div>
@@ -97,7 +136,16 @@ const props = defineProps({
 })
 
 const { isEn, langTag } = useSiteLocale()
-const { getStats, getChoice, prefetchKeys, toggleReaction, emojis, labels } = useBlogMetrics()
+const { getStats, getChoice, prefetchKeys, toggleReaction, labels } = useBlogMetrics()
+
+// Линейные иконки реакций вместо эмодзи — как в макете блога.
+const reactionIcons = [
+  'M3 10h4v11H3zM7 11l4-5 1-4q4 0 3 4l-1 4h5q3 0 2 3l-2 6q-.6 2-3 2H7',
+  'M12 22c-6 0-9-6-6-12l3 3c3-4 3-7 2-11 7 4 9 10 8 14-.7 4-3 6-7 6Zm0 0c-4-2-2-5 1-8 1 3 4 6-1 8Z',
+  'M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z',
+  'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 10v.4m6-.4v.4M14 15.5a2 2.5 0 1 1-4 0 2 2.5 0 1 1 4 0Z',
+]
+const defaultReactionIcon = 'M21 11v1a9 9 0 1 1-10-9h2M9 10v.3m6-.3v.3M8 14q4 5 8 0M19 2v6m-3-3h6'
 
 const localizedLabels = computed(() =>
   isEn.value ? ['Like', 'Fire', 'Love', 'Wow'] : labels
@@ -114,18 +162,11 @@ const totalReactions = computed(() =>
   (stats.value.reactions || []).reduce((sum, n) => sum + (n || 0), 0)
 )
 
-const topEmojis = computed(() => {
-  const arr = stats.value.reactions || [0, 0, 0, 0]
-  if (totalReactions.value === 0) {
-    return emojis[0]
-  }
-  const top = arr
-    .map((count, i) => ({ count, i }))
-    .filter((x) => x.count > 0)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 2)
-  return top.map((x) => emojis[x.i]).join('') || emojis[0]
-})
+const summaryIconPath = computed(() =>
+  currentChoice.value !== null
+    ? reactionIcons[currentChoice.value]
+    : defaultReactionIcon
+)
 
 // Всплывающий пикер реакций (для компактных карточек)
 const pickerOpen = ref(false)
@@ -262,7 +303,7 @@ onBeforeUnmount(() => {
   border: 0;
   background: rgba(255, 255, 255, 0.05);
   color: #f5f5f7;
-  font: 500 14px/20px 'Onest', sans-serif;
+  font: 500 14px/20px var(--body-font);
   cursor: pointer;
   transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -286,8 +327,10 @@ onBeforeUnmount(() => {
   box-shadow: inset 0 0 0 1px #fe3600;
 }
 
-.blog-metrics__emoji {
-  font: 16px/24px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+.blog-metrics__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 
 @media (max-width: 680px) {
@@ -321,7 +364,7 @@ onBeforeUnmount(() => {
   border: 0;
   background: rgba(255, 255, 255, 0.06);
   color: #f5f5f7;
-  font: 500 14px/20px 'Onest', sans-serif;
+  font: 500 14px/20px var(--body-font);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }

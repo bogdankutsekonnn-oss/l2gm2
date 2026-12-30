@@ -1,0 +1,8 @@
+/* Keep service links reachable in the compact rail. */
+body .rail .r-foot{flex-shrink:0}
+body .rail .r-foot a:not(.folio-primary){min-height:32px}
+@media(max-width:1023px),(max-width:1199px) and (pointer:coarse){body .rail .r-foot a:not(.folio-primary){min-height:40px}}
+@media(min-width:1024px) and (max-height:820px){
+ body .rail .r-foot{padding-top:8px}
+ body .rail .r-title{margin-top:8px;padding-top:16px}
+}

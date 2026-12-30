@@ -1,0 +1,149 @@
+/* Keep the original campaign intact. Crop the snow below the subjects. */
+body .app-layout .app-header,body .app-layout .app-header.is-sticky{
+ --height:round(nearest,clamp(128px,38vw,240px),8px);
+ --peek:calc(var(--height) - 48px);
+ top:auto;position:relative;margin:0;padding:0;height:var(--peek);overflow:visible
+}
+body .app-layout .app-header .cover{width:100%;height:var(--height);overflow:hidden}
+body .app-layout .panorama{width:100%;height:100%;object-fit:cover;object-position:center top}
+body .app-layout :is(.main-content,.page-wrapper,.home-page){margin:0;min-width:0;width:100%}
+body .app-layout .page-layout{display:block;position:relative;width:100%;min-width:0;padding:48px var(--margin) 0}
+body .app-layout .page-layout>.trail{display:none}
+body .app-layout .servers-column{width:100%;gap:16px;scroll-margin-top:16px}
+body .app-layout .servers-column .page-header{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 8px;
+ height:auto;width:100%;min-width:0;box-shadow:none;padding:0;border:0
+}
+body .app-layout .page-header h1{font-size:36px;line-height:40px;margin:0;text-wrap:balance;letter-spacing:0}
+body .app-layout .servers-column .filter-opener{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ font:550 14px/20px var(--rail-font);padding:0 16px;min-height:40px;
+ background:#ffffff0f;color:var(--paper-ink);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--hairline)
+}
+.filter-opener svg{width:16px;height:16px;flex-shrink:0}
+.filter-opener.has-choices svg{color:var(--choice-check)}
+body .app-layout .servers-column .days{
+ display:grid;grid-row:2;grid-column:1/-1;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;overflow:visible;margin:0;background:none
+}
+body .app-layout .folio-chip{height:40px;line-height:20px}
+body .app-layout .categories-grid{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--g)}
+body .app-layout .category-col .category-title--top{display:none}
+body .app-layout .category-col[data-inactive]{display:none}
+body .app-layout .category-col .category-title{height:auto;min-height:24px;padding:0;margin:0}
+body .app-layout .category-date{font-size:13px;letter-spacing:0;font-variation-settings:"wdth" 110}
+body .app-layout .category-date span{display:inline}
+body .app-layout .category-col .server-card{padding:8px;gap:8px;min-height:56px}
+body .app-layout .category-col .identity{display:flex;flex-flow:column;justify-content:center;align-items:flex-start;gap:0;min-width:0;flex:1}
+body .app-layout .category-col .project{max-width:100%;min-width:0;gap:8px}
+body .app-layout .category-col .server-card__name{
+ font-size:15px;line-height:20px;font-variation-settings:"wdth" 110;font-weight:600;
+ white-space:normal;overflow-wrap:anywhere;letter-spacing:0
+}
+body .app-layout .category-col .spec{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+body .app-layout .category-col :is(.server-card__rate,.server-card__chronicle,.server-card__date){
+ font-size:13px;line-height:20px;letter-spacing:0;font-variation-settings:"wdth" 110;white-space:nowrap
+}
+body .app-layout .category-col .server-card__date{margin-left:auto;text-align:right;font-size:14px}
+body .app-layout .server-tabs{
+ display:flex;align-items:stretch;width:100%;gap:8px;box-shadow:inset 0 -1px var(--hairline);
+ scroll-margin-top:8px
+}
+@media(max-width:719px) and (min-height:520px){
+ body .app-layout .server-tabs{position:sticky;top:var(--bar-height);z-index:5;background:#10100f}
+ body .app-layout .categories-grid{scroll-margin-top:64px}
+}
+body .app-layout .server-tabs button{
+ flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0;
+ color:var(--paper-note);background:none;border:0;box-shadow:none;white-space:nowrap
+}
+body .app-layout .server-tabs svg{height:18px;width:18px;flex:none}
+body .app-layout .server-tabs strong{font:600 19px/24px var(--rail-font);font-variation-settings:"wdth" 86}
+body .app-layout .server-tabs span{font:500 13px/16px var(--rail-font);font-variation-settings:"wdth" 105;color:var(--paper-note)}
+body .app-layout .server-tabs button[aria-pressed=true]{color:var(--paper-ink);box-shadow:inset 0 -2px var(--choice-check)}
+body .app-layout .server-tabs button[aria-pressed=true] svg{color:var(--choice-check)}
+body .app-layout .not-found:not([hidden]){display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+body .app-layout .not-found .applied{order:3;flex-basis:100%}
+body .app-layout .not-found .clear-filters{margin-left:auto;min-height:40px}
+body .app-layout .not-found .applied button{min-height:40px}
+body .app-layout .not-found [role=status]{font-size:14px;line-height:20px;margin:0}
+body .app-layout .empty-results .server-tabs{display:none}
+body .app-layout .no-match{margin:0;padding:8px 0}
+@media(max-width:399px){
+ body .app-layout .servers-column .filter-opener{padding:0 8px}
+ body .app-layout .page-header h1{font-size:32px;line-height:40px}
+}
+@media(max-width:359px){
+ body .app-layout .filter-opener span{display:none}
+ body .app-layout .filter-opener{width:40px}
+ body .app-layout .category-date span{display:none}
+ body .app-layout .days .folio-chip{font-variation-settings:"wdth" 100}
+}
+@media(min-width:720px){
+ body .app-layout .app-header,body .app-layout .app-header.is-sticky{
+  --height:round(nearest,31.25vw,8px);--peek:calc(var(--height) - 80px)
+ }
+ body .app-layout .page-layout>.trail{display:flex;margin-bottom:8px}
+ body .app-layout .servers-column .page-header{
+  display:grid;grid-template-columns:minmax(0,1fr) 288px auto;gap:16px;
+  padding-bottom:16px;box-shadow:inset 0 -1px var(--hairline)
+ }
+ body .app-layout .servers-column .days{grid-column:2;grid-row:1;grid-template-columns:72px 96px 104px}
+ body .app-layout .categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .app-layout .servers-column .server-tabs{display:none}
+ body .app-layout .category-col .category-title--top{display:flex;margin-bottom:8px;min-height:32px}
+ body .app-layout .category-col[data-inactive]{display:flex}
+ body .app-layout .not-found .applied{order:0;flex-basis:auto}
+}
+@media(min-width:840px){
+ body .app-layout .page-header h1{font-size:44px;line-height:48px}
+}
+@media(min-width:912px), (min-width:480px) and (max-width:719px){
+ body .app-layout .category-col .identity{flex-flow:row wrap;gap:0 8px;align-items:center;justify-content:space-between}
+ body .app-layout .category-col .spec{margin-left:auto}
+}
+/* The actual filter controls move into this sheet. No second filter state. */
+body .app-layout .filters-column{display:contents}
+body .app-layout dialog.filter-sheet{
+ inset:0 0 0 auto;width:min(100%,448px);overflow:hidden;
+ background:var(--charcoal) 0 0/160px 160px,#141412;overscroll-behavior:contain;
+}
+body .app-layout dialog.filter-sheet[open]{display:flex;flex-direction:column}
+body .filter-sheet .sheet-cap,body .filter-sheet .sheet-base{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px var(--margin);
+ min-height:56px;box-shadow:inset 0 -1px var(--hairline);flex:none
+}
+.sheet-cap strong{font:600 28px/32px var(--rail-font);font-variation-settings:"wdth" 75;text-transform:uppercase}
+body .filter-sheet .sheet-base{
+ box-shadow:inset 0 1px var(--hairline);padding-block:16px max(16px,env(safe-area-inset-bottom))
+}
+.sheet-base button{min-height:40px}
+.sheet-base .plain-reset{background:none;color:var(--paper-soft);padding:0;border:none}
+.sheet-base .plain-reset:disabled{opacity:.55}
+.sheet-base .folio-primary{flex:1}
+body .app-layout .filter-sheet .filters-panel{
+ display:block;position:static;min-height:0;flex:1;height:auto;width:100%;max-height:none;overflow:auto;
+ overscroll-behavior:contain;padding:16px var(--margin) 24px;container-type:inline-size;scrollbar-width:thin
+}
+body .app-layout .filter-sheet .rates{display:flex;flex-flow:column;gap:24px;height:auto;width:100%;margin:0;padding:0}
+body .app-layout .filter-sheet .rates .filter-section{position:static;margin:0;padding:0;display:block}
+body .app-layout .filter-sheet .rates .filter-section .filter-title{
+ display:flex;align-items:center;height:auto;font-size:22px;line-height:24px;box-shadow:none;margin:0 0 16px
+}
+body .app-layout .filter-sheet .rates .eras{display:contents}
+body .app-layout .filter-sheet .rates .tags{order:2}
+body .app-layout .filter-sheet .rates .sponsor{order:3;width:240px;max-width:100%;align-self:center;margin:0}
+body .app-layout .filter-sheet .rates .blog-tease{order:4;margin:0}
+body .app-layout .filter-sheet .rates .multipliers .exact{grid-template-columns:repeat(4,minmax(0,1fr))}
+body .app-layout .filter-sheet .rates .chronicles .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .app-layout .filter-sheet .calendar-filter{width:100%;margin:0}
+body .app-layout .filter-sheet :is(.day-cell,.nav-btn){height:40px;min-height:40px;width:100%}
+body .app-layout .filter-sheet .nav-btn{width:40px}
+body .app-layout .filter-sheet .day-cell{font-size:14px;padding:0}
+@media(max-width:383px){
+ body .app-layout .filter-sheet .folio-chip{font-variation-settings:"wdth" 100}
+}
+@media(prefers-reduced-motion:no-preference){
+ .filter-sheet[open]{animation-name:open-filters}
+ @keyframes open-filters{from{transform:translateX(16px);opacity:0}}
+}

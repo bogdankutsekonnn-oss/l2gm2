@@ -1,0 +1,39 @@
+/* Three separate loose leaves of the same stock. The links remain live type. */
+body.side-blog .endnotes{margin:24px 8px 16px;column-gap:24px}
+body.side-blog .endnotes .panel{
+ --page:url('/images/folio/leaf-0.svg');--angle:-1.6deg;--lift:0px;--deckle:-1px;
+ --wash:#6a512e33;--paper-origin:0 -80px;--direction:117deg;
+ isolation:isolate;position:relative;background:none;border-radius:0;
+ transform:translateY(var(--lift)) rotate(var(--angle))
+}
+body.side-blog .endnotes .panel:nth-child(2){
+ --page:url('/images/folio/leaf-1.svg');--angle:1.2deg;--lift:-8px;--deckle:1px;
+ --wash:#4652532e;--paper-origin:50% -72px;--direction:33deg
+}
+body.side-blog .endnotes .panel:nth-child(3){
+ --page:url('/images/folio/leaf-2.svg');--angle:-1deg;--lift:8px;--deckle:1px;
+ --wash:#6853462b;--paper-origin:right -64px;--direction:151deg
+}
+body.side-blog .endnotes .panel:before,body.side-blog .endnotes .panel:after{
+ content:"";position:absolute;inset:0;pointer-events:none;mask:var(--page) center / 100% 100% no-repeat
+}
+body.side-blog .endnotes .panel:before{
+ z-index:-2;transform:translate(1px,var(--deckle));opacity:.54;
+ background:var(--charcoal) 0 0 / 160px 160px,linear-gradient(137deg,#746452,#3c3830 33%,#857761 65%,#302f2a)
+}
+body.side-blog .endnotes .panel:after{
+ z-index:-1;
+ background:var(--charcoal) 0 0 / 160px 160px,
+ linear-gradient(var(--direction),transparent 13%,#ffffff04 28%,transparent 42%,#0002 43%,transparent 48%),
+ linear-gradient(165deg,var(--wash),#18171344 66%,#12131155),
+ var(--stock) var(--paper-origin) / 1400px 680px repeat-x,#151514;
+ filter:brightness(1.38)
+}
+body.side-blog .endnotes .panel:nth-child(2):after{background-size:160px 160px,100% 100%,100% 100%,1616px 744px}
+body.side-blog .endnotes .panel:nth-child(3):after{background-size:160px 160px,100% 100%,100% 100%,1232px 656px}
+@media(max-width:1320px){
+ body.side-blog .endnotes{column-gap:16px}
+ body.side-blog .endnotes .panel{--angle:-1deg}
+ body.side-blog .endnotes .panel:nth-child(2){--angle:.8deg}
+ body.side-blog .endnotes .panel:nth-child(3){--angle:-.6deg}
+}

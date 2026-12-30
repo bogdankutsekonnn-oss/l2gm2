@@ -1,0 +1,86 @@
+/* The full menu stays available while compact pages use the whole viewport. */
+:root, body, body.side-blog {
+ --rail:0px;--margin:16px;--g:16px;--bar-height:56px;
+ min-width:0;width:100%;margin:0;padding:0;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(min-width:720px) {
+ :root,body,body.side-blog{--margin:24px;--g:24px}
+}
+html{scroll-padding-top:var(--bar-height)}
+html:has(.folio-sheet[open]),body:has(.folio-sheet[open]){overflow:hidden;overscroll-behavior:none}
+.folio-bar{
+ display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:90;
+ width:100%;height:var(--bar-height);padding-inline:calc(var(--margin) - 8px) var(--margin);
+ background:var(--charcoal) 0 0/160px 160px,#141412;box-shadow:0 1px #fff1;
+ font:550 14px/20px var(--rail-font);font-variation-settings:"wdth" 110;color:var(--paper-ink)
+}
+.folio-bar .small-brand{display:flex;align-items:center;height:40px;margin-right:auto}
+.folio-bar img{display:block;width:104px;height:auto}
+.folio-bar nav{display:flex;align-items:center;gap:0}
+.folio-bar nav a,.folio-round,.filter-opener,.folio-bar .bar-action{
+ display:inline-flex;align-items:center;justify-content:center;flex-direction:row;
+ gap:8px;min-height:40px;line-height:20px;box-shadow:none;
+ text-decoration:none;border:0;border-radius:4px;padding:0 8px;background:none;color:var(--paper-soft)
+}
+.folio-bar nav a[aria-current],.folio-bar nav a:hover,.filter-opener{
+ background:#ffffff0f;color:var(--paper-ink)
+}
+.folio-bar nav svg,.folio-bar .bar-action{display:none}
+.folio-bar .folio-round,.folio-sheet .folio-round{
+ width:40px;height:40px;flex-shrink:0;color:var(--paper-ink);padding:0
+}
+.folio-round svg{width:24px;height:24px}
+.folio-round:is(:hover,:active){background:var(--choice-hover)}
+.folio-bar :is(a,button):focus-visible,.folio-sheet button:focus-visible{outline:2px solid var(--choice-focus);outline-offset:-2px}
+@media(max-width:359px){
+ .folio-bar img{width:80px}
+ .folio-bar nav{font-size:13px;font-variation-settings:"wdth" 100}
+}
+@media(min-width:560px){
+ .folio-bar{gap:16px}
+ .folio-bar img{width:120px}
+ .folio-bar nav{gap:8px}
+ .folio-bar nav a{padding:0 16px}
+ .folio-bar nav svg,.folio-bar .bar-action svg{display:block;width:18px;height:18px}
+ .folio-bar nav a[aria-current] svg{color:var(--choice-focus)}
+}
+@media(min-width:720px){
+ .folio-bar .bar-action{display:inline-flex;color:white;background:var(--action-face) var(--flecks) center/184px 80px;padding-inline:16px}
+ .folio-bar .bar-action:active{background-color:var(--action-pressed)}
+}
+dialog.folio-sheet{
+ position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;
+ width:min(calc(100% - 32px),352px);height:100%;height:100dvh;
+ max-height:none;max-width:none;overflow:visible;overscroll-behavior:contain;
+ background:none;color:var(--paper-ink);font:500 14px/20px var(--rail-font);font-variation-settings:"wdth" 112
+}
+dialog.folio-sheet::backdrop{background:#000a}
+dialog.folio-sheet:not([open]){display:none}
+body .folio-sheet .rail{
+ --rail:100%;position:relative;inset:auto;width:100%;height:100%;max-height:none;min-height:0;
+ padding:0 24px max(16px,env(safe-area-inset-bottom)) 16px;
+ display:flex;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;gap:8px
+}
+.folio-sheet .rail .r-head{
+ width:100%;min-height:64px;gap:8px;justify-content:space-between;flex:none
+}
+.folio-sheet .rail .r-head .logo{margin-right:auto;display:flex;width:auto}
+.folio-sheet .r-head .logo img{width:104px;height:auto}
+.folio-sheet .rail .r-head .lang-menu{z-index:5;right:0;top:100%;left:auto}
+.folio-sheet .rail .r-foot{padding-bottom:8px}
+.folio-sheet .rail :is(.r-foot,.topics,.quick,.r-sections){flex-shrink:0}
+.folio-sheet .rail :is(.r-foot,.topics,.quick,.r-sections)>:is(a,button){min-height:40px}
+.folio-sheet #server-menu:not([hidden]){
+ display:grid;position:static!important;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;width:100%;max-height:none;box-shadow:none;margin:0;padding:8px 0;background:none
+}
+.folio-sheet #server-menu .row{
+ display:flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:0;
+ background:var(--choice-face);text-align:center;line-height:16px;border-radius:4px;box-shadow:none
+}
+.folio-sheet #server-menu .row :is(svg,img){display:none}
+@media(prefers-reduced-motion:no-preference){
+ .folio-sheet[open]{animation:folio-in 160ms ease-out}
+ @keyframes folio-in{from{opacity:0;transform:translateX(-16px)}}
+}

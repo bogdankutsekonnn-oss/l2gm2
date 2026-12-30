@@ -1,0 +1,18 @@
+.directory-view .page-layout>.trail{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body .app-layout.directory-view .servers-column .page-header{min-height:64px;height:auto;padding-block:8px}
+body .app-layout.directory-view .page-header h1{min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;font-size:36px;line-height:40px}
+body .app-layout.directory-view .seo-text .directory-heading{color:var(--paper-ink);font-weight:650}
+@media(max-width:1199px){
+ body .app-layout.directory-view .page-header h1{font-size:32px;line-height:32px}
+}
+@media(max-width:1023px),(max-width:1199px) and (pointer:coarse){
+ body .app-layout.directory-view .servers-column .page-header{grid-template-columns:1fr auto;gap:16px 8px;padding-block:0;min-height:0}
+ body .app-layout.directory-view .page-header .days{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-bottom:8px}
+ body .app-layout.directory-view .page-layout>.trail{display:flex;flex-wrap:wrap;margin-bottom:16px;line-height:20px;font-size:13px}
+}
+@media(max-width:719px){
+ body .app-layout.directory-view .page-header h1{font-size:28px;line-height:32px}
+ body .app-layout.directory-view .page-layout>.trail{white-space:nowrap}
+ body .app-layout.directory-view .trail svg, body .app-layout.directory-view .trail a{flex:none}
+ body .app-layout.directory-view .trail span{overflow:hidden;text-overflow:ellipsis}
+}

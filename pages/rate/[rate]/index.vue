@@ -1,59 +1,8 @@
 <template>
   <div class="rate-page">
-    <div class="page-wrapper">
-      <Breadcrumbs />
-      <div class="page-header">
-        <h1>{{ h1 }}</h1>
-        <ClientOnly>
-          <span v-if="filteredServers.length" class="servers-count">{{ $t('common.found') }} {{ filteredServers.length }} {{ pluralServers(filteredServers.length, locale) }}</span>
-        </ClientOnly>
-      </div>
-
-      <MobileFilters />
-
-      <div class="page-layout">
-      <div class="servers-column">
-        <div v-if="filteredServers.length > 0" class="categories-grid">
-          <div class="category-col">
-            <div
-              v-for="category in categories.leftColumn"
-              :key="category.name"
-              class="server-category"
-            >
-              <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ $t(`serverCategories.${category.name}`) }}
-                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
-              </h2>
-              <div class="servers-grid">
-                <ServerCard
-                  v-for="server in category.servers"
-                  :key="server.id"
-                  :server="server"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="category-col">
-            <div
-              v-for="category in categories.rightColumn"
-              :key="category.name"
-              class="server-category"
-            >
-              <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ $t(`serverCategories.${category.name}`) }}
-                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
-              </h2>
-              <div class="servers-grid">
-                <ServerCard
-                  v-for="server in category.servers"
-                  :key="server.id"
-                  :server="server"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div v-else class="no-servers">
+    <CatalogView :h1="h1" :servers="filteredServers">
+      <template #empty>
+        <div class="no-servers">
           <p>{{ $t('ratePage.emptyText', { rate: rateText }) }}</p>
           <div class="no-servers__links">
             <NuxtLink :to="lp('/low-rate/')">{{ $t('ratePage.lowRateLink') }}</NuxtLink>
@@ -62,13 +11,8 @@
             <NuxtLink :to="lp('/')">{{ $t('ratePage.allServersLink') }}</NuxtLink>
           </div>
         </div>
-      </div>
-
-      <div class="filters-column">
-        <FiltersPanel />
-      </div>
-    </div>
-    </div>
+      </template>
+    </CatalogView>
 
     <SeoSection
       :title="$t('ratePage.seoTitle', { rate: rateText })"
@@ -175,31 +119,3 @@ useHead(() => ({
   ],
 }))
 </script>
-
-<style scoped>
-.rate-page {
-  padding: var(--spacing-lg) 0;
-}
-
-.no-servers__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: var(--spacing-md);
-}
-
-.no-servers__links a {
-  padding: 4px 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-full);
-  color: var(--text-secondary);
-  font-size: var(--font-sm);
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-
-.no-servers__links a:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-primary);
-}
-</style>

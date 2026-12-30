@@ -1,0 +1,110 @@
+/* Folio v6 base design tokens & approved typography for Nuxt 3 (l2gm2).
+ * Fonts: BebasNeue Bold (all uppercase display headings, letter-spacing: -0.02em)
+ *      + Roboto Flex (normal width 100%, variable wght 400-700, UI & body, SIL OFL).
+ * IMPORTANT: Keep all assets as external /public URLs — NEVER inline base64 into CSS
+ * because nuxt.config.ts uses features.inlineStyles = true across 500+ SSG pages.
+ */
+
+@font-face {
+  font-family: 'BebasNeue';
+  src: url('/fonts/BebasNeue-Bold.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  /* CapHeight 70% -> balanced 18% air top & bottom on Windows and macOS */
+  ascent-override: 88%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('/fonts/RobotoFlex-cyrillic-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('/fonts/RobotoFlex-cyrillic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('/fonts/RobotoFlex-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('/fonts/RobotoFlex-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Typography */
+  --display-font: 'BebasNeue', sans-serif;
+  --rail-font: 'Roboto Flex', sans-serif;
+  --body-font: 'Roboto Flex', sans-serif;
+
+  /* Core Folio v6 surfaces & ink */
+  --ink: #0a0b0a;
+  --bg-main: #0a0b0a;
+  --bg-surface: #1b1b19;
+  --paper-ink: #eddec4;
+  --paper-soft: #d5cbb8;
+  --paper-note: #bcb7aa;
+  --hairline: #f1e7d518;
+  --soft-rule: #f1e7d510;
+  --quiet-face: #ffffff0e;
+
+  /* Brand & interactive accents (approved Folio v6 orange) */
+  --accent: #fe3600;
+  --accent-ink: #ff925e;
+  --accent-over: #ff8958;
+  --primary-main: #fe3600;
+  --primary-hover: #b93605;
+  --primary-contrast: #ffffff;
+
+  /* Controls & chips */
+  --choice-ink: #f1e7d5;
+  --choice-face: #ffffff0b;
+  --choice-hover: #ffffff16;
+  --choice-selected: #ffffff1a;
+  --choice-check: #ff6832;
+  --choice-focus: #ff925e;
+  --action-face: #fe3600;
+  --action-hover: #b93605;
+  --action-pressed: #a43104;
+  --action-ink: #ffffff;
+  --action-gray: #30312f;
+  --action-over: #3c3e3a;
+
+  /* Layout metrics */
+  --rail: 232px;
+  --margin: clamp(16px, 2.5vw, 32px);
+  --g: 24px;
+  --feedback: 150ms ease;
+
+  /* External textures (served from /public/images/folio/) */
+  --stock: url('/images/folio/paper.webp');
+  --surface: url('/images/folio/paper.webp');
+  --charcoal: url('/images/folio/charcoal.webp');
+  --flecks: url('/images/folio/flecks.webp');
+}

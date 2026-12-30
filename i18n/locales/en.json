@@ -1,6 +1,7 @@
 {
   "nav": {
     "servers": "L2 Servers",
+    "serversShort": "Servers",
     "blog": "Blog",
     "placement": "Advertising",
     "faq": "FAQ",
@@ -9,7 +10,14 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "homeAlt": "L2GM — Lineage 2 Private Servers",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Switch language",
+    "calendar": "Calendar",
+    "catalog": "Catalog",
+    "reference": "Reference",
+    "wiki": "Wiki",
+    "soon": "Soon",
+    "blogSections": "Categories",
+    "questions": "Questions"
   },
   "footer": {
     "ownersTitle": "FOR SERVER OWNERS",
@@ -49,7 +57,14 @@
     "faqShortTitle": "FAQ",
     "close": "Close",
     "notSpecified": "Not specified",
-    "promoBannerAlt": "L2PIT — Lineage II C4 server, x10 rates"
+    "promoBannerAlt": "L2PIT — Lineage II C4 server, x10 rates",
+    "adLabel": "Advertising"
+  },
+  "catalog": {
+    "upcoming": "Opening Soon",
+    "opened": "Already Open",
+    "tabUpcoming": "Soon",
+    "tabOpened": "Opened"
   },
   "filters": {
     "chronicles": "Chronicles",
@@ -147,6 +162,8 @@
   },
   "blog": {
     "heading": "Lineage 2 Blog",
+    "heroAria": "Featured",
+    "readArticle": "Read",
     "searchPlaceholder": "Search blog",
     "topicsAria": "Categories",
     "tabHome": "Featured",
@@ -156,6 +173,7 @@
     "tabReviews": "Reviews",
     "tabArticles": "Articles",
     "tabFresh": "Fresh Starts",
+    "tabClasses": "Classes",
     "byServersAria": "By servers",
     "foundCount": "Articles found: {count}",
     "backToBlog": "Back to Blog",

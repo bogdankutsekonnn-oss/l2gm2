@@ -42,7 +42,7 @@ useHead(() => ({
   align-items: center;
   justify-content: center;
   background: #06080a;
-  font-family: 'Onest', sans-serif;
+  font-family: var(--body-font);
   padding: 24px;
 }
 

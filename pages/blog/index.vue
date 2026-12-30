@@ -1,11 +1,21 @@
 <template>
-  <div class="blog-shell">
-    <BlogHeaderNav
-      :is-h1="true"
-      :active-tab="isSearching ? '' : 'home'"
-      :live-search="true"
-      v-model:search="searchQuery"
-    />
+  <div class="blog-page">
+    <section v-if="!isSearching && heroArticle" class="spotlight" :aria-label="$t('blog.heroAria')">
+      <BlogCard :article="heroArticle" variant="hero" />
+    </section>
+
+    <div class="blog-shell" :class="{ 'blog-shell--search': isSearching }">
+      <div class="paper-edge" aria-hidden="true">
+        <span class="ember"></span>
+        <span class="ember"></span>
+        <span class="ember"></span>
+      </div>
+      <BlogHeaderNav
+        :is-h1="true"
+        :active-tab="isSearching ? '' : 'home'"
+        :live-search="true"
+        v-model:search="searchQuery"
+      />
 
     <!-- Живой поиск по всем материалам -->
     <section v-if="isSearching" class="blog-results">
@@ -29,64 +39,12 @@
       </p>
     </section>
 
-    <!-- Редакционная витрина блога -->
-    <div v-else class="blog-front">
-      <div class="blog-opening">
-        <BlogCard
-          v-if="heroArticle"
-          :article="heroArticle"
-          variant="hero"
-        />
-
-        <div class="blog-journal">
+      <!-- Редакционная витрина блога -->
+      <div v-else class="blog-front">
+        <div class="blog-opening">
+          <div class="blog-journal">
           <div class="blog-stack">
             <div class="blog-lead">
-              <!-- Панель «Новости» со списком и кнопкой Показать ещё -->
-              <section ref="newsPanelRef" class="panel-news">
-                <h2>
-                  <NuxtLink :to="lp('/blog/novosti/')" class="panel-news__title-link">
-                    <span class="news-bolt" aria-hidden="true"></span>
-                    <span>{{ $t('blog.tabNews') }}</span>
-                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-                  </NuxtLink>
-                </h2>
-
-                <div v-if="visibleNewsBriefs.length" class="briefs-list">
-                  <NuxtLink
-                    v-for="item in visibleNewsBriefs"
-                    :key="item.key"
-                    :to="item.url"
-                    class="brief-item"
-                  >
-                    <span>{{ item.title }}</span>
-                    <span class="brief-item__meta">
-                      <time v-if="item.date" :datetime="item.date">
-                        {{ formatShortDate(item.date, locale) }}
-                      </time>
-                      <span
-                        class="brief-item__views"
-                        role="img"
-                        :aria-label="$t('blog.viewsAria', { n: formatViews(item.key) })"
-                      >
-                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
-                        <span>{{ formatViews(item.key) }}</span>
-                      </span>
-                    </span>
-                  </NuxtLink>
-                </div>
-
-                <button
-                  v-if="newsBriefsAll.length > 5"
-                  type="button"
-                  class="show-more-news"
-                  :class="{ 'is-expanded': allNewsShown }"
-                  @click="toggleNewsCount"
-                >
-                  <span>{{ $t(allNewsShown ? 'blog.collapse' : 'blog.showMore') }}</span>
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
-                </button>
-              </section>
-
               <!-- Две свежие карточки новостей -->
               <div v-if="promoNews.length" class="blog-duo">
                 <BlogCard
@@ -173,20 +131,67 @@
                 />
               </div>
             </section>
+
           </div>
 
-          <!-- Правый липкий сайдбар -->
-          <BlogSidebar
-            mode="home"
-            :articles-list="sidebarArticles"
-            :beginner-list="sidebarBeginners"
-            :archive-list="sidebarArchive"
-          />
+          <aside class="blog-aside">
+            <!-- Панель «Новости» со списком и кнопкой Показать ещё -->
+            <section ref="newsPanelRef" class="panel-news">
+              <h2>
+                <NuxtLink :to="lp('/blog/novosti/')" class="panel-news__title-link">
+                  <span class="news-bolt" aria-hidden="true"></span>
+                  <span>{{ $t('blog.tabNews') }}</span>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                </NuxtLink>
+              </h2>
+
+              <div v-if="visibleNewsBriefs.length" class="briefs-list">
+                <NuxtLink
+                  v-for="item in visibleNewsBriefs"
+                  :key="item.key"
+                  :to="item.url"
+                  class="brief-item"
+                >
+                  <span>{{ item.title }}</span>
+                  <span class="brief-item__meta">
+                    <time v-if="item.date" :datetime="item.date">
+                      {{ formatShortDate(item.date, locale) }}
+                    </time>
+                    <span
+                      class="brief-item__views"
+                      role="img"
+                      :aria-label="$t('blog.viewsAria', { n: formatViews(item.key) })"
+                    >
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                      <span>{{ formatViews(item.key) }}</span>
+                    </span>
+                  </span>
+                </NuxtLink>
+              </div>
+
+              <button
+                v-if="newsBriefsAll.length > 5"
+                type="button"
+                class="show-more-news"
+                :class="{ 'is-expanded': allNewsShown }"
+                @click="toggleNewsCount"
+              >
+                <span>{{ $t(allNewsShown ? 'blog.collapse' : 'blog.showMore') }}</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+              </button>
+            </section>
+          </aside>
         </div>
       </div>
 
       <!-- Полноширинные тематические секции внизу -->
       <div class="blog-continuation">
+        <BlogEndnotes
+          :articles-list="sidebarArticles"
+          :beginner-list="sidebarBeginners"
+          :archive-list="sidebarArchive"
+        />
+
         <section v-if="onStartCards.length" class="blog-spread">
           <div class="section-heading">
             <h2>{{ $t('blog.onStartTitle') }}</h2>
@@ -269,6 +274,7 @@
         :combo-links-title="$t('blog.popularSections')"
       />
     </div>
+  </div>
   </div>
 </template>
 
@@ -764,372 +770,3 @@ useHead({
   ],
 })
 </script>
-
-<style scoped>
-.blog-shell {
-  background: #0f1113;
-  border-radius: 8px;
-  padding: 24px;
-  margin-bottom: 24px;
-}
-
-.blog-front,
-.blog-results {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  min-width: 0;
-}
-
-.blog-results {
-  gap: 24px;
-}
-
-.blog-opening {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.blog-journal {
-  display: grid;
-  gap: 24px;
-  align-items: start;
-  grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr);
-}
-
-.blog-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  min-width: 0;
-}
-
-.blog-lead,
-.blog-listing {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.blog-duo {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-}
-
-.blog-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
-}
-
-.blog-catalog {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
-  align-items: stretch;
-}
-
-.blog-continuation {
-  display: grid;
-  gap: 40px;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.blog-split {
-  column-gap: 40px;
-}
-
-.blog-split .blog-listing {
-  justify-content: space-between;
-}
-
-@media (min-width: 941px) {
-  .blog-split__lead :deep(.ed-card__frame) {
-    flex: 1;
-    aspect-ratio: auto;
-    min-height: 280px;
-  }
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.blog-results .section-heading {
-  margin-bottom: 0;
-}
-
-.section-heading h2 {
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 700;
-  color: #f5f5f7;
-  margin: 0;
-}
-
-.section-heading__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #a5a7ad;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  text-decoration: none;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.18s ease;
-}
-
-.section-heading__link:hover {
-  color: #fff;
-}
-
-/* Панель «Новости» */
-.panel-news {
-  --gutter: 16px;
-  padding: 24px;
-  background: #191b1e;
-  border-radius: 12px;
-  scroll-margin-top: 104px;
-}
-
-.panel-news h2 {
-  margin: 0 0 4px;
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 700;
-}
-
-.panel-news__title-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #f5f5f7;
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.panel-news__title-link:hover {
-  color: #fe3600;
-}
-
-.news-bolt {
-  display: block;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  background-image: url('/images/blog/icons-sprite.webp');
-  background-size: 200% 200%;
-  background-position: right bottom;
-  background-repeat: no-repeat;
-}
-
-.briefs-list {
-  margin-inline: calc(-1 * var(--gutter));
-}
-
-.brief-item {
-  display: block;
-  position: relative;
-  isolation: isolate;
-  padding: 16px var(--gutter);
-  border-radius: 8px;
-  color: #f5f5f7;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-  text-decoration: none;
-  transition: color 0.16s ease;
-}
-
-.brief-item::before {
-  content: '';
-  position: absolute;
-  inset: 8px 0;
-  border-radius: 8px;
-  background: #26292c;
-  opacity: 0;
-  transition: opacity 0.16s ease;
-  z-index: -1;
-}
-
-.brief-item::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--gutter) 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.brief-item:hover::before,
-.brief-item:focus-visible::before {
-  opacity: 1;
-}
-
-.brief-item:hover {
-  color: #fff;
-}
-
-.brief-item__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  vertical-align: middle;
-  white-space: nowrap;
-  margin-left: 8px;
-  color: #a5a7ad;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.brief-item__views {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.show-more-news {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #f5f5f7;
-  font: 500 14px/24px 'Onest', sans-serif;
-  cursor: pointer;
-  transition: color 0.18s ease;
-}
-
-.show-more-news:hover {
-  color: #fe3600;
-}
-
-.show-more-news.is-expanded svg {
-  transform: rotate(180deg);
-}
-
-/* Блок «Руководства Фогейма» */
-.blog-manuals {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
-  background: #191b1e;
-  padding: 16px;
-  border-radius: 8px;
-}
-
-.blog-manuals h3 {
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-  color: #f5f5f7;
-  margin: 0 auto 0 0;
-}
-
-.blog-manuals a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 14px/24px 'Onest', sans-serif;
-  border-radius: 32px;
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #f5f5f7;
-  text-decoration: none;
-  transition: background-color 0.18s ease;
-}
-
-.blog-manuals a:hover {
-  background: #26292c;
-}
-
-.blog-empty {
-  color: #a5a7ad;
-  font-size: 16px;
-  padding: 24px 0;
-}
-
-.blog-shell :deep(.seo-section) {
-  padding: 24px 0 0;
-  background: transparent;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 0;
-  margin-top: 0;
-}
-
-@media (max-width: 1100px) {
-  .blog-journal {
-    grid-template-columns: minmax(0, 1fr) 304px;
-  }
-  .panel-news {
-    --gutter: 8px;
-    padding: 16px;
-  }
-  .blog-catalog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .blog-split {
-    column-gap: 24px;
-  }
-}
-
-@media (max-width: 940px) {
-  .blog-shell {
-    padding: 16px;
-    border-radius: 0;
-  }
-  .blog-journal {
-    grid-template-columns: 100%;
-  }
-  .blog-split {
-    grid-template-columns: 100%;
-  }
-}
-
-@media (max-width: 680px) {
-  .blog-duo,
-  .blog-tiles,
-  .blog-catalog {
-    grid-template-columns: 100%;
-  }
-  .section-heading {
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  .section-heading h2 {
-    font-size: 22px;
-    line-height: 28px;
-  }
-  .panel-news {
-    border-radius: 8px;
-  }
-  .brief-item {
-    font-size: 15px;
-    line-height: 22px;
-  }
-  .brief-item__meta {
-    display: flex;
-    margin: 6px 0 0;
-    gap: 16px;
-  }
-  .blog-manuals h3 {
-    width: 100%;
-  }
-}
-</style>

@@ -1,0 +1,315 @@
+/* Unified Folio v6 Design System overrides for Nuxt 3 (l2gm2)
+ * Typography: BebasNeue Bold (all uppercase display headings, letter-spacing: -0.02em)
+ *           + Roboto Flex (UI & body, SIL OFL).
+ */
+
+/* Global UI & body text on Roboto Flex */
+body,
+body button,
+body input,
+body select,
+body textarea,
+body.inside6,
+body.side-blog,
+.info6,
+.prose6,
+.add6,
+.feedback6,
+.folio-chip,
+.folio-primary,
+.sub-secondary,
+.server-card,
+.rail,
+footer.folio-end {
+  font-family: var(--body-font, 'Roboto Flex', sans-serif);
+  font-variation-settings: normal;
+}
+
+.folio-chip,
+.folio-primary,
+.sub-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+
+/* All uppercase display headings on BebasNeue Bold */
+body .app-layout .page-header h1,
+body.side-blog .mast h1,
+body.side-blog .mast h1 a,
+body.side-blog #caption,
+body.side-blog #reader h1,
+body.side-blog .longread h1,
+body.side-blog .hero h2,
+body.side-blog .heading > h2,
+body.side-blog .spread h2,
+body.side-blog .start h2,
+body.side-blog .longread__title,
+body.inside6 .sub-wrap > h1,
+body .seo-section > h2,
+body .seo-links-title,
+body .faq-block .faq-block__title,
+.add6 .add6-faq > h2,
+.add6 .add6-seo > h2,
+body.side-blog .questions > h2,
+.pl6-group > h2,
+.pl6-seo > h2,
+.folio-section-h2 {
+  font-family: var(--display-font, 'BebasNeue', sans-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-variation-settings: normal;
+  color: var(--paper-ink, #eddec4);
+}
+
+body .app-layout .page-header h1,
+body.inside6 .sub-wrap > h1,
+body.side-blog .mast h1 {
+  font-size: 52px;
+  line-height: 1.02;
+}
+
+body.side-blog .hero h2 {
+  font-size: 72px;
+  line-height: 0.98;
+}
+
+.folio-section-h2,
+body.side-blog .heading > h2,
+body.side-blog .spread h2,
+body .seo-section > h2,
+body .faq-block .faq-block__title,
+.add6 .add6-faq > h2,
+.add6 .add6-seo > h2,
+body.side-blog .questions > h2,
+.pl6-group > h2,
+.pl6-seo > h2 {
+  font-size: 36px;
+  line-height: 1.08;
+  margin: 0 0 20px;
+}
+
+body .seo-links-title {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+@media (max-width: 719px) {
+  body .app-layout .page-header h1,
+  body.inside6 .sub-wrap > h1,
+  body.side-blog .mast h1 {
+    font-size: 38px;
+  }
+  body.side-blog .hero h2 {
+    font-size: 46px;
+  }
+}
+
+/* Top banner framing (Ivory Tower artwork: /images/folio/top-banner.webp) */
+.top-banner-folio img.panorama {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Interior pages: keep crumpled paper texture, hide top torn edge above viewport */
+body.inside6 main.sub-main:before {
+  background-position: center -72px;
+  height: 440px;
+}
+
+/* Unified Accordion (FolioAccordion) across Home, FAQ, Add-server & Blog */
+.folio-accordion,
+body .faq-block .faq-block__list,
+.add6 .add6-faq,
+.questions6 section,
+body.side-blog .questions {
+  display: grid;
+  gap: 0;
+}
+
+.folio-accordion details,
+body .faq-block .faq-block__item,
+.add6 .add6-faq details,
+.questions6 details,
+body.side-blog .questions details {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline, #f1e7d518);
+  margin: 0;
+  padding: 0;
+}
+
+.folio-accordion details:last-child,
+body .faq-block .faq-block__item:last-child,
+.add6 .add6-faq details:last-child,
+.questions6 details:last-child,
+body.side-blog .questions details:last-child {
+  border-bottom: 1px solid var(--hairline, #f1e7d518);
+}
+
+.folio-accordion summary,
+body .faq-block .faq-block__question,
+.add6 .add6-faq summary,
+.questions6 summary,
+body.side-blog .questions summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 0;
+  margin: 0;
+  background: transparent;
+  color: var(--paper-ink, #eddec4);
+  font: 500 17px/24px var(--body-font, 'Roboto Flex', sans-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: color 150ms ease;
+}
+
+.questions6 summary {
+  display: grid;
+  grid-template-columns: 28px 1fr 20px;
+  align-items: center;
+  gap: 16px;
+}
+
+.folio-accordion summary::-webkit-details-marker,
+body .faq-block .faq-block__question::-webkit-details-marker,
+.add6 .add6-faq summary::-webkit-details-marker,
+.questions6 summary::-webkit-details-marker,
+body.side-blog .questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.folio-accordion summary::after,
+body .faq-block .faq-block__question::after,
+.add6 .add6-faq summary::after,
+.questions6 summary::after,
+body.side-blog .questions summary::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  justify-self: end;
+  color: var(--paper-note, #bcb7aa);
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transition: color 150ms ease, background-size 150ms ease;
+}
+
+.folio-accordion details[open] > summary::after,
+body .faq-block details[open] > .faq-block__question::after,
+.add6 .add6-faq details[open] > summary::after,
+.questions6 details[open] > summary::after,
+body.side-blog .questions details[open] > summary::after {
+  background-size: 100% 2px, 0 0;
+  color: var(--choice-focus, #ff925e);
+}
+
+.folio-accordion summary:hover,
+.folio-accordion details[open] > summary,
+body .faq-block .faq-block__question:hover,
+body .faq-block details[open] > .faq-block__question,
+.add6 .add6-faq summary:hover,
+.add6 .add6-faq details[open] > summary,
+.questions6 summary:hover,
+.questions6 details[open] > summary,
+body.side-blog .questions summary:hover,
+body.side-blog .questions details[open] > summary {
+  color: var(--choice-focus, #ff925e);
+}
+
+.folio-accordion .folio-accordion__answer,
+body .faq-block .faq-block__answer,
+.add6 .add6-faq details p,
+.questions6 details p,
+body.side-blog .questions details p {
+  margin: 0;
+  padding: 0 0 22px;
+  max-width: 78ch;
+  color: var(--paper-soft, #d5cbb8);
+  font: 400 15px/24px var(--body-font, 'Roboto Flex', sans-serif);
+  background: transparent;
+}
+
+.questions6 details p {
+  padding-left: 44px;
+}
+
+@media (max-width: 728px) {
+  .questions6 details p {
+    padding-left: 0;
+  }
+}
+
+/* Unified Form Inputs, Selects & Modals (radius 4px everywhere) */
+.feedback6 {
+  border-radius: 4px;
+}
+
+.add6 .add6-field :is(input, select),
+.feedback6 :is(input[type="text"], textarea),
+.finder-fixed select {
+  background-color: #0e0e0d;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #f1e7d524;
+  border-radius: 4px;
+  font: 400 15px/22px var(--body-font, 'Roboto Flex', sans-serif);
+  color: var(--paper-ink, #eddec4);
+}
+
+.add6 .add6-field :is(input, select):hover,
+.feedback6 :is(input[type="text"], textarea):hover,
+.finder-fixed select:hover {
+  box-shadow: inset 0 0 0 1px #f1e7d548;
+}
+
+/* Disabled Wiki item in left rail */
+body .rail nav.r-sections > .r-disabled {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font: 500 15px/20px var(--body-font, 'Roboto Flex', sans-serif);
+  color: #8e887e;
+  opacity: 0.62;
+  cursor: not-allowed;
+  user-select: none;
+  pointer-events: none;
+}
+
+body .rail nav.r-sections > .r-disabled .soon {
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ffffff0f;
+  color: #bcb7aa;
+}
+
+/* Prod 12 rates grid (3x4, no extra range bands) */
+body .app-layout .rates .multipliers .exact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Popular categories spacing fix */
+.seo-links .seo-links__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}

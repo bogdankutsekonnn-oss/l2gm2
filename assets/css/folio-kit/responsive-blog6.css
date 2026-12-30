@@ -1,0 +1,135 @@
+/* Journal. The compact navigation lives above this full-bleed illustration. */
+body.side-blog :is(.spotlight,main){
+  width:100%;margin-inline:0;min-width:0;
+}
+body.side-blog main:has(:is(#front,#results):not([hidden])){
+  padding:40px var(--margin) 0;
+}
+body.side-blog.inside main:has(#results:not([hidden])){padding-top:24px}
+body.side-blog .spotlight{height:264px}
+body.side-blog .hero{
+  inset:0 0 -64px;min-height:0;gap:16px;padding:24px var(--margin) 64px;
+  justify-content:center;
+}
+body.side-blog .hero .copy{width:min(48vw,456px)}
+body.side-blog .hero h2{font-size:48px;line-height:48px;text-wrap:balance}
+body.side-blog .hero p{font-size:20px;line-height:24px;max-width:none;text-wrap:pretty}
+body.side-blog .hero .meta{gap:16px}
+body.side-blog .hero .cover.img2{background-position:66% 20%}
+body.side-blog .hero:not([data-id="2"]) .cover{width:max(76%,584px)}
+body.side-blog .hero:not([data-id="2"]) .frame:before{
+  background:linear-gradient(90deg,#0b0c0a 24%,#0b0c0ada 34%,transparent 78%),
+    linear-gradient(transparent 62%,#0a0b0a);
+}
+body.side-blog .switch{right:var(--margin);bottom:8px;z-index:2}
+body.side-blog .hero .readbar{gap:16px}
+body.side-blog .hero .metrics{gap:16px}
+body.side-blog .spotlight .readbar .read{flex:none}
+body.side-blog .mast{padding-bottom:16px;margin-bottom:16px}
+body.side-blog :is(.mast h1,#caption){white-space:normal;text-wrap:balance}
+
+/* Preserve the natural order of lead stories, campaign, news and directories. */
+body.side-blog .journal{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--g);
+}
+body.side-blog .journal>:is(.stack,aside),body.side-blog .journal .lead{display:contents}
+body.side-blog .journal :is(.duo,.banner,.news,.start,.classes,.reviews,.actions){grid-column:1/-1}
+body.side-blog .journal .lead .duo{order:0}
+body.side-blog .journal .banner{order:1}
+body.side-blog .journal .news{order:2;scroll-margin-top:64px}
+body.side-blog .journal :is(.projects,.chronicles){order:3}
+body.side-blog .journal .start{order:4}
+body.side-blog .journal .classes{order:5}
+body.side-blog .journal .reviews{order:6}
+body.side-blog .journal .actions{order:7;display:flex;flex-direction:column;gap:0}
+body.side-blog .journal .actions .row:not(:last-child){box-shadow:inset 0 -1px var(--soft-rule)}
+body.side-blog #front,body.side-blog .continuation{gap:32px}
+body.side-blog #front :is(.start,.classes,.reviews,.spread)>.heading{
+  align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px
+}
+body.side-blog .journal .news h2 a,body.side-blog #front .heading>a{min-height:32px}
+body.side-blog #front .journal .manuals{gap:8px;margin-top:16px}
+body.side-blog #front .manuals h3{line-height:24px}
+body.side-blog .journal .banner span{right:8px;bottom:8px;line-height:16px}
+body.side-blog .journal .news .brief{display:flex;align-items:flex-start;line-height:20px;gap:8px}
+body.side-blog .journal .news .brief-meta{margin:0;gap:16px}
+body.side-blog .journal #show-news{width:100%}
+body.side-blog #results{gap:24px}
+body.side-blog #results>.heading{flex-wrap:wrap;gap:8px 16px}
+body.side-blog #results .browse.grid{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px}
+body.side-blog #results .browse.grid>aside{width:100%;position:static;display:block}
+body.side-blog #results .browse .projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.side-blog :is(#front,#results) :is(.duo:not(.split),.catalog){grid-template-columns:repeat(2,minmax(0,1fr))}
+body.side-blog #front .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.side-blog #front .tiles .card h3{font-size:20px;line-height:24px}
+body.side-blog :is(#front,#results) .group-title{margin:0;white-space:normal}
+body.side-blog #front .endnotes{margin:8px 0;padding-inline:8px;gap:0 16px}
+body.side-blog #front .endnotes .heading{flex-wrap:wrap;gap:0 8px}
+body.side-blog #front .endnotes .panel .brief{font-size:15px;line-height:20px}
+body.side-blog #front .endnotes .panel{padding:16px}
+body.side-blog :is(#front,#results) .compact .meta{display:none}
+body.side-blog :is(#front,#results) .compact .copy{min-width:0}
+body.side-blog :is(#front,#results) .compact .metrics{gap:16px}
+body.side-blog :is(#front,#results) .card .copy h3{overflow-wrap:anywhere}
+@media(min-width:720px){
+  body.side-blog .journal .news{grid-column:1;grid-row:3/6}
+  body.side-blog .journal .projects{grid-column:2;grid-row:3}
+  body.side-blog .journal .chronicles{grid-column:2;grid-row:4}
+  body.side-blog .journal .actions{grid-column:2;grid-row:5}
+  body.side-blog .journal #briefs{max-height:520px;overflow:auto}
+}
+@media(min-width:720px) and (max-width:940px){
+  body.side-blog #front .duo.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.side-blog #front .split .compact{column-gap:8px}
+  body.side-blog #front .split .compact .metrics{gap:8px}
+}
+@media(max-width:719px){
+  body.side-blog .spotlight{height:clamp(328px,round(nearest,86vw,8px),424px)}
+  body.side-blog .hero{justify-content:flex-end;gap:16px;padding:0 var(--margin) 80px}
+  body.side-blog .hero .copy{width:auto;gap:8px}
+  body.side-blog .hero h2{font-size:44px;line-height:48px}
+  body.side-blog .hero p{font-size:18px;line-height:20px}
+  body.side-blog .hero .frame{background:#0b0c0b}
+  body.side-blog .hero .cover.img2{
+    height:calc(100% - 88px);background-position:74% top
+  }
+  body.side-blog .hero:not([data-id="2"]) .cover{
+    width:max(100%,464px);top:0;left:50%;margin:0;translate:-50% 0;
+  }
+  body.side-blog .hero[data-id] .frame:before{
+    background:linear-gradient(0deg,#0b0c0b 0 96px,#0b0c0bce 180px,#0b0c0b77 240px,transparent 304px);
+  }
+  body.side-blog .hero .readbar,body.side-blog .hero .metrics{gap:8px}
+  body.side-blog .switch{bottom:16px}
+  body.side-blog .switch output{display:none}
+  body.side-blog :is(.mast h1,#caption){font-size:32px;line-height:32px}
+  body.side-blog .journal,body.side-blog :is(#front,#results) :is(.duo,.tiles,.catalog,.browse.grid .catalog){grid-template-columns:minmax(0,1fr)}
+  body.side-blog .journal>.stack,body.side-blog .journal>aside{grid-column:auto}
+  body.side-blog #front .lead .duo,body.side-blog #front .duo:not(.split),
+  body.side-blog :is(#front,#results) :is(.tiles,.catalog){row-gap:24px}
+  body.side-blog #front .journal .manuals a{padding-inline:8px}
+  body.side-blog #results .browse .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.side-blog :is(#front,#results) .card:not(.compact) h3{font-size:22px;line-height:24px}
+  body.side-blog #front .duo.split{row-gap:24px}
+  body.side-blog #front .duo.split .listing{display:flex;gap:32px}
+  body.side-blog #front .split .compact:not(:last-child):after{bottom:-16px}
+  body.side-blog :is(#front,#results) .card.compact{
+    grid-template-columns:32% minmax(0,1fr);gap:8px 16px
+  }
+  body.side-blog #front .split .compact .frame{grid-area:1/1/3/2;align-self:center}
+  body.side-blog #front .split .compact .copy{grid-area:1/2}
+  body.side-blog #front .split .compact .metrics{grid-area:2/2}
+  body.side-blog :is(#front,#results) .card.compact .copy h3{font-size:18px;line-height:20px}
+  body.side-blog :is(#front,#results) .compact .metrics{gap:8px}
+  body.side-blog #front .endnotes{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px;
+  }
+  body.side-blog #front .endnotes .panel{
+    grid-row:auto;grid-template-rows:none;--lift:0px;
+  }
+}
+@media(max-width:367px){
+  body.side-blog .hero h2{font-size:36px;line-height:40px}
+  body.side-blog .hero .metrics .views{display:none}
+  body.side-blog #front .manuals{display:grid;grid-template-columns:minmax(0,1fr)}
+}

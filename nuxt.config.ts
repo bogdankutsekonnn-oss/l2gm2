@@ -234,8 +234,8 @@ export default defineNuxtConfig({
     },
   },
 
-  // Шрифт Onest лежит на нашем сервере (пакет @fontsource/onest), к Google Fonts запросов нет
-  css: ['~/assets/css/fonts.css'],
+  // Folio v6: утверждённые Bebas Neue + Roboto Flex и глобальные модули редизайна
+  css: ['~/assets/css/folio.css'],
 
   // Основной URL сайта
   site: {

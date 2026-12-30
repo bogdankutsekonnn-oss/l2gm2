@@ -19,11 +19,12 @@
           class="breadcrumbs-link breadcrumbs-home"
           itemprop="item"
         >
-          <img src="/images/home.svg" alt="" class="breadcrumbs-icon" />
           <span itemprop="name">{{ crumb.title }}</span>
         </NuxtLink>
         <template v-else>
-          <span class="breadcrumbs-separator">/</span>
+          <svg class="breadcrumbs-separator" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m4 2 4 4-4 4" fill="none" stroke="currentColor" />
+          </svg>
           <LazyBreadcrumbsBlogCategoryLink
             v-if="crumb.blogArticleCategoryFromSlug"
             :slug="crumb.blogArticleCategoryFromSlug"
@@ -108,9 +109,15 @@ const crumbs = computed(() => {
   // Адрес в текущей локали — со слагом статьи или категории этой локали
   const rawPath = route.path.endsWith('/') ? route.path : `${route.path}/`
 
+  const isHomePage = normalizedPath === '/'
   const result = [
-    { path: lp('/'), title: t('common.homeBreadcrumb'), isHome: true },
+    { path: lp('/'), title: isHomePage ? t('common.home') : t('common.homeBreadcrumb'), isHome: true },
   ]
+
+  if (isHomePage) {
+    result.push({ path: lp('/'), title: t('common.homeBreadcrumb') })
+    return result
+  }
 
   const isBlogSection = normalizedPath.startsWith('/blog/')
 
@@ -220,66 +227,3 @@ const crumbs = computed(() => {
   return result
 })
 </script>
-
-<style scoped>
-.breadcrumbs {
-  padding: 8px 16px;
-}
-
-.breadcrumbs-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.breadcrumbs-item {
-  display: inline;
-}
-
-.breadcrumbs-link {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: var(--font-base);
-  transition: color 0.2s;
-}
-
-.breadcrumbs-link:hover {
-  color: var(--text-primary);
-}
-
-.breadcrumbs-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  vertical-align: middle;
-}
-
-.breadcrumbs-icon {
-  width: 20px;
-  height: 20px;
-}
-
-.breadcrumbs-separator {
-  color: var(--text-secondary);
-  font-size: var(--font-base);
-  margin: 0 6px;
-}
-
-.breadcrumbs-current {
-  color: var(--text-primary);
-  font-size: var(--font-base);
-  overflow-wrap: anywhere;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-</style>

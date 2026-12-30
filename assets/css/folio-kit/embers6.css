@@ -1,0 +1,79 @@
+/* Motion for the two torn edges. */
+
+/* The tile is cut directly from the same geometry as the paper. */
+@media(prefers-reduced-motion:no-preference){
+ .paper-edge .ember{
+  position:absolute;inset:64px 0 auto;height:56px;z-index:1;pointer-events:none;
+  filter:drop-shadow(0 1px 2px #ff2400) drop-shadow(0 0 5px #f20c00bb);
+  opacity:0;animation:embers 18s ease-in-out infinite;
+  --here:21%;--there:80%
+ }
+ .paper-edge .ember:nth-child(2){--here:65%;--there:38%;animation-delay:5.2s}
+ .paper-edge .ember:nth-child(3){--here:93%;--there:6%;animation-delay:11.5s}
+ .paper-edge .ember:after{
+  content:"";position:absolute;inset:0;
+  background:url('/images/folio/ember-strip.webp') left top/1200px 56px repeat-x;
+  --coal:linear-gradient(90deg,transparent 1%,#ec230864 16%,#fa240d 19%,transparent 23%,
+      #f31706bf 28%,#ff4a1a 33%,#ffbc72 36%,#ff602e 38%,#ff2411cc 44%,#ff311566 52%,
+      #ff4d21 55%,#ffd294 57%,#ff5a14 60%,#fb230dd9 66%,transparent 74%,#f9270e8c 80%,transparent);
+  mask:var(--coal) var(--here) 0/152px 100% no-repeat,var(--coal) var(--there) 0/64px 100% no-repeat
+ }
+ @keyframes embers{
+  0%,22%,100%{opacity:0}
+  4%{opacity:.42}
+  6%{opacity:.32}
+  9%{opacity:.98}
+  13%{opacity:.57}
+  15%{opacity:.72}
+  18%{opacity:.24}
+ }
+}
+/* Grade colours */
+body .app-layout .server-card--premium{
+ --rim:0% 1.5px,0.5% 2.2px,1% 2.3px,1.5% 2.5px,2% 1.9px,2.5% 2.3px,3% 2.1px,3.5% 2.3px,4% 2.6px,4.5% 2.2px,5% 4.1px,5.5% 1.5px,6% 2.5px,6.5% 2.2px,7% 1.1px,7.5% 2.0px,8% 2.2px,8.5% 0.8px,9% 1.1px,9.5% 2.1px,10% 1.7px,10.5% 3.6px,11% 1.9px,11.5% 2.7px,12% 1.5px,12.5% 3.5px,13% 2.1px,13.5% 2.3px,14% 2.8px,14.5% 4.0px,15% 2.2px,15.5% 3.1px,16% 2.9px,16.5% 2.1px,17% 3.3px,17.5% 1.0px,18% 2.0px,18.5% 0.9px,19% 1.4px,19.5% 1.3px,20% 0.2px,20.5% 1.9px,21% 0.5px,21.5% 1.2px,22% 1.1px,22.5% 2.7px,23% 1.9px,23.5% 0.8px,24% 2.0px,24.5% 2.0px,25% 2.3px,25.5% 1.8px,26% 1.4px,26.5% 2.3px,27% 1.9px,27.5% 1.2px,28% 1.8px,28.5% 1.9px,29% 0.9px,29.5% 0.7px,30% 0.6px,30.5% 0.9px,31% 0.4px,31.5% 0.6px,32% 0.9px,32.5% 1.1px,33% 0.9px,33.5% 0.9px,34% 0.7px,34.5% 1.7px,35% 1.9px,35.5% 2.0px,36% 3.1px,36.5% 2.8px,37% 1.8px,37.5% 3.6px,38% 3.2px,38.5% 2.6px,39% 2.8px,39.5% 2.1px,40% 2.2px,40.5% 2.4px,41% 2.3px,41.5% 1.8px,42% 2.9px,42.5% 2.2px,43% 1.9px,43.5% 2.1px,44% 1.2px,44.5% 1.9px,45% 1.8px,45.5% 1.9px,46% 1.5px,46.5% 2.7px,47% 2.6px,47.5% 2.4px,48% 3.0px,48.5% 2.9px,49% 3.1px,49.5% 2.3px,50% 2.3px,50.5% 2.6px,51% 2.8px,51.5% 1.8px,52% 2.4px,52.5% 1.4px,53% 0.7px,53.5% 0.7px,54% 1.7px,54.5% 0.3px,55% 0.9px,55.5% 1.3px,56% 1.4px,56.5% 0.3px,57% 1.3px,57.5% 0.5px,58% 2.6px,58.5% 1.9px,59% 3.6px,59.5% 3.5px,60% 1.7px,60.5% 1.2px,61% 1.2px,61.5% 2.2px,62% 1.5px,62.5% 1.3px,63% 1.3px,63.5% 1.3px,64% 1.5px,64.5% 1.3px,65% 1.2px,65.5% 1.3px,66% 2.6px,66.5% 0.8px,67% 0.1px,67.5% 1.3px,68% 0.8px,68.5% 1.2px,69% 0.7px,69.5% 0.9px,70% 2.2px,70.5% 1.9px,71% 1.8px,71.5% 2.2px,72% 2.6px,72.5% 2.5px,73% 2.4px,73.5% 1.9px,74% 3.4px,74.5% 2.5px,75% 1.8px,75.5% 1.4px,76% 2.3px,76.5% 1.2px,77% 1.0px,77.5% 1.0px,78% 1.2px,78.5% 0.8px,79% 2.1px,79.5% 1.4px,80% 2.1px,80.5% 1.7px,81% 2.0px,81.5% 1.5px,82% 2.1px,82.5% 2.8px,83% 2.6px,83.5% 2.1px,84% 3.0px,84.5% 2.2px,85% 2.5px,85.5% 4.4px,86% 1.6px,86.5% 1.3px,87% 2.2px,87.5% 3.5px,88% 1.1px,88.5% 1.3px,89% 0.6px,89.5% 0.2px,90% 0.3px,90.5% 0.2px,91% 2.3px,91.5% 0.7px,92% 0.6px,92.5% 2.3px,93% 2.8px,93.5% 1.0px,94% 2.9px,94.5% 1.6px,95% 1.6px,95.5% 2.4px,96% 2.2px,96.5% 1.8px,97% 1.1px,97.5% 1.7px,98% 1.9px,98.5% 1.0px,99% 1.2px,99.5% 1.5px,100% 1.6px;
+ clip-path:polygon(var(--rim),100% 100%,0 100%)
+}
+.server-card--premium .smoulder{
+ position:absolute;inset:0 0 auto;height:8px;pointer-events:none;
+ filter:drop-shadow(0 1px 3px #ff352590);opacity:0
+}
+.server-card--premium .smoulder:before{
+ content:"";position:absolute;inset:0;clip-path:polygon(0 0,var(--rim),100% 0);transform:translateY(2px);
+ background:linear-gradient(90deg,transparent 2%,#ef433752 12%,#ff774f 16%,#ffc492 17%,#f12a17 21%,transparent 30%,#ee463044 33%,transparent 37%,transparent 71%,#ff4a224d 76%,#ff9865 79%,transparent 84%)
+}
+@media(prefers-reduced-motion:no-preference){
+ /* 8 seconds of smouldering, followed by two seconds fully dark. */
+ .server-card--premium .smoulder{animation:kindle 10s ease-in-out -.8s infinite}
+ .server-card--premium .smoulder:before{animation:drift 10s ease-in-out infinite;background-size:144% 100%}
+ .category-col:nth-child(even) .server-card--premium .smoulder{animation-delay:-4s}
+ .server-category~.server-category .server-card--premium .smoulder{animation-delay:-6.5s}
+ .category-col:nth-child(even) .server-category~.server-category .server-card--premium .smoulder{animation-delay:-2.2s}
+ .server-card--premium:nth-child(even) .smoulder{animation-delay:-5.5s}
+ .server-card--premium .smoulder:before{animation-delay:inherit}
+ @keyframes kindle{
+  0%,80%,100%{opacity:0}
+  4%,58%{opacity:.68}
+  10%,44%,69%{opacity:1}
+  17%,38%,73%{opacity:.54}
+  24%,53%{opacity:.88}
+  32%,63%{opacity:.4}
+ }
+ @keyframes drift{0%,100%{background-position:0 0}42%{background-position:96% 0}80%{background-position:50% 0}}
+}
+/* End grades */
+
+/* Edge light follows the same mask as the navigation. Slightly offset from
+   the horizontal tear so the lights don't fire in lockstep. */
+@media(prefers-reduced-motion:no-preference){
+ body .rail:before,body .rail:after{
+  content:"";pointer-events:none;position:fixed;left:var(--rail);top:0;width:8px;height:100%;
+  mask:var(--binding) 0 0/8px 768px repeat-y,var(--binding) -2px 0/8px 768px repeat-y;
+  mask-composite:subtract;
+  --heat:linear-gradient(transparent,#f32b1322 11%,#f14119 26%,#ffa452 29%,#ff4a1a 33%,
+    #dd1f02a8 42%,#ff460edd 49%,#ffb666 55%,#f2300add 60%,transparent 73%,#e8351266 81%,transparent);
+  background:var(--heat) 0 24%/100% 104px no-repeat,var(--heat) 0 78%/100% 48px no-repeat;
+  animation:embers 15s ease-in-out -1s infinite;opacity:0
+ }
+ body .rail:before{filter:drop-shadow(-2px 0 3px #ff3111)}
+ body .rail:after{animation-delay:6s;background-position:0 62%,0 9%}
+}

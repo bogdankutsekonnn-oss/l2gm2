@@ -1,0 +1,64 @@
+/* One colophon for both editions, links and notices kept as text. */
+body footer.folio-end{
+ font:500 14px/20px var(--rail-font);font-variation-settings:"wdth" 100;color:var(--paper-note);
+ display:flex;flex-direction:column;gap:24px;
+ background:var(--charcoal) 0 0/160px 160px repeat,linear-gradient(160deg,#10110f,#0e0e0e 65%,#0c0c0b);
+ border:0;box-shadow:inset 0 1px #ffebca0d;position:relative;z-index:1;
+ padding:40px var(--margin) 32px;width:100%;margin:40px 0 0
+}
+.folio-end .foot-grid{display:grid;grid-template-columns:1.15fr 1.4fr 1.2fr 1fr 1fr;gap:var(--g);align-items:start}
+.folio-end .foot-group{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.folio-end .foot-mark img{display:block;width:120px;height:auto}
+.folio-end .foot-group strong{
+ font:600 18px/24px var(--rail-font);font-variation-settings:"wdth" 100;color:var(--paper-ink);margin-bottom:8px
+}
+body footer.folio-end :is(a,.footer-link-button){
+ padding:0;background:none;color:var(--paper-soft);text-decoration:none;border:0;border-radius:0;text-align:left;
+ font:500 14px/20px var(--rail-font)!important;font-variation-settings:"wdth" 100!important;
+ letter-spacing:0;text-transform:none;transition:color var(--feedback)
+}
+body footer.folio-end :is(a,.footer-link-button):is(:hover,:focus-visible){color:var(--accent)}
+body footer.folio-end :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.folio-end .foot-policies{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-top:24px;box-shadow:inset 0 1px var(--hairline)}
+body footer.folio-end .foot-policies :is(a,button){font-variation-settings:"wdth" 125!important}
+.folio-end .foot-contacts{display:flex;gap:8px;margin-top:8px}
+body footer.folio-end .foot-contacts .stamp-link{
+ --turn:-7deg;position:relative;isolation:isolate;width:40px;height:40px;display:grid;place-items:center;
+ color:#1e180d
+}
+body footer.folio-end .stamp-link:before{
+ content:"";position:absolute;inset:0;z-index:-1;background:var(--accent) var(--flecks) center/184px 80px;
+ mask:url('/images/folio/stamp.svg') center/100% 100% no-repeat;transform:rotate(var(--turn));transition:background-color var(--feedback)
+}
+body footer.folio-end .foot-contacts .stamp-link:last-child{--turn:6deg}
+body footer.folio-end .stamp-link:is(:hover,:focus-visible):before{background-color:var(--accent-over)}
+.folio-end .stamp-link svg{width:24px;height:24px;display:block}
+.folio-end .stamp-link:first-child svg{transform:translateX(-1px)}
+body footer.folio-end p{color:var(--paper-note);margin:0;line-height:20px;text-wrap:pretty}
+@media(max-width:1152px){
+ body footer.folio-end{padding-block:32px}
+ .folio-end .foot-grid{grid-template-columns:1.1fr 1.3fr 1.2fr 1fr 1fr}
+}
+/* Both sidebars use the same two choices and a single chevron. */
+body .rail .r-head .lang-dropdown{position:relative;display:flex;align-items:center}
+body .rail .r-head .lang-select{position:relative;display:flex;border:none;color:#baa98e;background:none;cursor:pointer;width:48px;padding:0}
+body .rail .r-head .lang-select:hover{color:var(--paper-ink);background:var(--quiet-face)}
+body .rail .r-head .lang-menu{
+ position:absolute;z-index:5;top:calc(100% + 8px);right:0;left:auto;min-width:144px;
+ display:grid;gap:0;padding:8px;border:0;border-radius:4px;
+ background:#222220;color:var(--paper-ink);box-shadow:0 12px 32px #0007
+}
+body .rail .r-head .lang-menu .lang-menu__item{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--paper-ink);height:40px;min-width:0;
+ padding:8px;background:transparent;border:0;border-radius:4px;cursor:pointer
+}
+body .rail .r-head .lang-menu .lang-menu__item:is(.is-active,:hover,:focus-visible){background:var(--chip-over);color:var(--paper-ink)}
+body .rail .r-head .lang-menu .lang-menu__check{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;background:none;color:var(--accent)}
+body .rail .r-head .lang-menu[hidden]{display:none}
+body.side-blog dialog.notice{padding:24px;color:var(--paper-ink);background:#222220;border:none;border-radius:4px;max-width:416px}
+body.side-blog dialog.notice::backdrop{background:#0009}
+body.side-blog .notice button{margin-top:16px}
+
+body .app-layout .category-title--top>svg{width:20px;height:20px;color:#baa98e;flex:none}
+body.side-blog .endnotes{margin-inline:0;padding-inline:8px}
+

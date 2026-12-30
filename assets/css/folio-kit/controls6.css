@@ -1,0 +1,87 @@
+/* Folio desktop. The same file is embedded in the catalogue and journal. */
+:root {
+  --choice-ink: #f1e7d5;
+  --choice-face: #ffffff0b;
+  --choice-hover: #ffffff16;
+  --choice-selected: #ffffff1a;
+  --choice-check: #ff6832;
+  --choice-focus: #ff925e;
+  --action-face: #fe3600;
+  --action-hover: #b93605;
+  --action-pressed: #a43104;
+  --action-ink: #fff;
+}
+
+.folio-chip, .folio-primary {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 8px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  text-transform: none;
+  white-space: nowrap;
+  letter-spacing: 0;
+  font: 500 14px/20px var(--rail-font, sans-serif);
+  font-variation-settings: "wdth" 125;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.folio-chip {
+  height: 32px;
+  padding: 0;
+  background: var(--choice-face);
+  color: var(--choice-ink);
+}
+/* Compact filter column. Keep the 14/20 type size and the check in one row. */
+.folio-choices { container-type: inline-size }
+@container (max-width: 264px) {
+  .folio-choices .folio-chip { font-variation-settings: "wdth" 100 }
+}
+.folio-chip.is-empty {
+  background: #ffffff05;
+  color: #a69f93;
+}
+.folio-chip:hover { background-color: var(--choice-hover) }
+.folio-chip:active { background-color: var(--choice-selected) }
+
+/* A button exposes its selection through aria-pressed, a link through aria-current. */
+.folio-chip:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+  color: var(--choice-ink);
+  background: var(--choice-selected);
+}
+.folio-chip:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]))::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--choice-check);
+  clip-path: polygon(0 53%, 12% 41%, 40% 67%, 88% 14%, 100% 25%, 40% 89%);
+}
+.folio-chip:focus-visible {
+  outline: 2px solid var(--choice-focus);
+  outline-offset: -2px;
+}
+.folio-primary {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--action-face) var(--flecks, none) center / 184px 80px;
+  color: var(--action-ink);
+  font-weight: 600;
+}
+.folio-primary svg { color: inherit }
+.folio-primary:hover { background-color: var(--action-hover) }
+.folio-primary:active { background-color: var(--action-pressed) }
+.folio-primary:focus-visible {
+  outline: 2px solid var(--action-ink);
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-chip, .folio-primary { transition: none }
+}

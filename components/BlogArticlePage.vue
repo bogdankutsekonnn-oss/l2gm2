@@ -1305,7 +1305,7 @@ details[open] > summary .summary-chevron {
   color: #f5f5f7;
   border: 0;
   border-radius: 32px;
-  font: 600 14px/24px 'Onest', sans-serif;
+  font: 600 14px/24px var(--body-font);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.18s ease;
@@ -1344,12 +1344,12 @@ details[open] > summary .summary-chevron {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 14px/20px 'Onest', sans-serif;
+  font: 500 14px/20px var(--body-font);
   color: #a5a7ad;
 }
 
 .neighbours__item strong {
-  font: 600 16px/24px 'Onest', sans-serif;
+  font: 600 16px/24px var(--body-font);
   color: #f5f5f7;
 }
 
@@ -1368,7 +1368,7 @@ details[open] > summary .summary-chevron {
   border-radius: 32px;
   background: rgba(255, 255, 255, 0.05);
   color: #f5f5f7;
-  font: 600 14px/24px 'Onest', sans-serif;
+  font: 600 14px/24px var(--body-font);
   text-decoration: none;
   transition: background-color 0.18s ease;
 }

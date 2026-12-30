@@ -1,0 +1,129 @@
+/* The examples intentionally share the catalogue's paper, shades and badge art. */
+.pl6 {
+ --pl-faint:var(--hairline,#f1e7d51a);
+ --pl-ink:var(--paper-ink,#f1e7d5);
+ --pl-muted:var(--paper-note,#b8afa0);
+ display:grid;grid-template-columns:minmax(0,1fr);gap:40px;
+ font:450 16px/24px var(--rail-font);font-variation-settings:"wdth" 105;
+ color:var(--pl-ink)
+}
+.pl6 :is(ul,p,h2,h3){margin:0;padding:0;list-style:none}
+.pl6 .pl6-contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl6 .pl6-contact a{gap:8px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.pl6 .pl6-contact .sub-secondary svg{color:var(--pl-muted)}
+.pl6-group,.pl6-info{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pl6 .pl6-group h2,.pl6 .pl6-info h2 {
+ font:650 32px/32px var(--rail-font);font-variation-settings:"wdth" 45;
+ letter-spacing:0;text-transform:uppercase;color:var(--pl-ink)
+}
+.pl6 .pl6-list{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--pl-faint)}
+.pl6-line{
+ display:grid;grid-template-columns:minmax(304px,44fr) minmax(0,44fr) 112px;
+ gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--pl-faint)
+}
+.pl6-line>p{color:var(--paper-soft,#dcd4c6);text-wrap:pretty}
+.pl6-status{
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--pl-muted);
+ font:500 14px/20px var(--rail-font);font-variation-settings:"wdth" 112
+}
+.pl6-status svg{color:var(--choice-check)}
+.pl6-line .pl6-status{justify-self:end}
+.pl6-sample{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 16px 8px 8px;
+ color:var(--high);background:var(--tone);font-variation-settings:"wdth" 115
+}
+.pl6-sample:before,.pl6-sample:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pl6-sample:before{
+ background:url('/images/folio/charcoal.webp') 17% 63%/300% auto;
+ opacity:.34;mix-blend-mode:luminosity
+}
+.pl6-sample:after{background:linear-gradient(90deg,transparent 0%,#11101555 55%,#111015d6 100%)}
+.pl6-premium{
+ --tone:#7c4dcc;--high:#e9d8ff;
+ clip-path:polygon(0 1px,4% 2px,5% 0,7% 3px,10% 1px,14% 2px,16% 1px,19% 3px,21% 1px,23% 2px,27% 0,28% 2px,31% 1px,34% 3px,36% 2px,37% 3px,38% 1px,41% 2px,43% 0,45% 3px,49% 1px,53% 3px,55% 0,59% 2px,62% 1px,67% 3px,69% 1px,72% 2px,73% 1px,75% 2px,79% 0,82% 3px,85% 2px,87% 1px,90% 2px,93% 0,96% 3px,98% 1px,100% 2px,100% 100%,0 100%)
+}
+.pl6-premium:before{
+ mix-blend-mode:multiply;filter:grayscale(1) brightness(2.6) contrast(1.33);
+ opacity:.73;background-size:202% auto;background-position:8% 47%
+}
+.pl6-premium:after{background:linear-gradient(90deg,#0e0b1312,transparent 40%,#100e148a 64%,#100e14c7)}
+@media(prefers-reduced-motion:no-preference){
+ .pl6-premium h3:before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,transparent 2%,#ef433752 12%,#ff774f 16%,#ffc492 17%,#f12a17 21%,transparent 30%,#ee463044 33%,transparent 37%,transparent 71%,#ff4a224d 76%,#ff9865 79%,transparent 84%) 0 0/144% 100%;
+  filter:drop-shadow(0 1px 3px #ff352590);
+  animation:pl6-burn 10s ease-in-out -.8s infinite
+ }
+ @keyframes pl6-burn{
+  0%,80%,100%{opacity:0}
+  4%,58%{opacity:.68}
+  10%,44%,69%{opacity:1}
+  17%,38%,73%{opacity:.54}
+  24%,53%{opacity:.88}
+  32%,63%{opacity:.4}
+  42%{background-position:96% 0}
+  80%{background-position:50% 0}
+ }
+}
+.pl6-vip{--tone:#705016;--high:#ffe196}
+.pl6-top{--tone:#333843;--high:#e1e6f5}
+.pl6-basic{--tone:#19191d;--high:#d8d9d6}
+.pl6-basic:before{opacity:.13}
+.pl6-regular{
+ text-align:center;width:16px;color:#68686e;
+ font:400 18px/24px var(--rail-font);font-variation-settings:"wdth" 25,"opsz" 76
+}
+.pl6 .pl6-sample h3 {
+ font:600 15px/20px var(--rail-font);font-variation-settings:"wdth" 115;
+ text-transform:none;color:inherit;letter-spacing:0
+}
+.pl6-sample img{flex:none;width:32px;height:32px;object-fit:contain}
+.pl6-stat{display:flex;gap:8px;margin-left:auto;white-space:nowrap;font-size:14px;line-height:20px}
+.pl6-stat b{font-weight:600}
+.pl6-stat span{color:#d3cecb}
+.pl6-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pl6-banner{display:flex;gap:24px;align-items:center;padding:24px}
+.pl6-scheme{display:block;width:40%;max-width:176px;height:auto;flex:none}
+.pl6-format{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl6 .pl6-format h3 {
+ color:var(--pl-ink);text-transform:none;
+ font:600 22px/24px var(--rail-font);font-variation-settings:"wdth" 92;letter-spacing:0
+}
+.pl6-format p{color:var(--paper-soft,#dcd4c6);line-height:20px;font-size:14px}
+.pl6 .pl6-note{font-size:14px;line-height:20px;color:var(--pl-muted);text-wrap:pretty}
+.pl6-note a,.pl6-info a{text-decoration:none;color:var(--choice-focus,#ff925e)}
+.pl6-note a:hover,.pl6-info a:hover{color:var(--pl-ink);text-decoration:underline;text-underline-offset:4px}
+.pl6-info{color:var(--pl-muted);padding-top:32px;border-top:1px solid var(--pl-faint)}
+.pl6-info p{max-width:84ch}
+.pl6-info nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:24px}
+@container (max-width:840px){
+ .pl6-line{gap:16px;grid-template-columns:minmax(296px,46fr) 40fr 104px}
+ .pl6-banner{gap:16px;padding:24px 16px}
+ .pl6 .pl6-format h3{font-size:20px}
+}
+@container (max-width:688px){
+ .pl6-line{grid-template-columns:1fr auto;gap:8px 16px}
+ .pl6-line .pl6-sample{grid-column:1/-1}
+ .pl6-line>p{font-size:14px;line-height:20px}
+ .pl6-line .pl6-status{align-self:start}
+ .pl6-banners{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:528px){
+ .pl6{gap:32px}
+ .pl6 .pl6-contact{display:grid;grid-template-columns:1fr minmax(auto,1fr)}
+ .pl6 .pl6-contact .folio-primary{grid-column:1/-1}
+ .pl6 .pl6-contact .sub-secondary{padding-inline:8px}
+ .pl6 .pl6-group h2,.pl6 .pl6-info h2{font-size:28px}
+ .pl6-line{gap:8px}
+ .pl6-info nav a{padding:8px 0}
+}
+@container (max-width:351px){
+ .pl6 .pl6-contact .sub-secondary svg{display:none}
+ .pl6-line .pl6-sample{display:grid;grid-template-columns:auto 1fr;gap:0 8px}
+ .pl6-sample :is(img,.pl6-regular){grid-row:span 2}
+ .pl6-stat{margin-left:0}
+ .pl6-banner{gap:8px}
+ .pl6-scheme{width:36%}
+ .pl6 .pl6-format h3{font-size:18px}
+}

@@ -1,0 +1,94 @@
+/* Keep the catalogue copy, both link indexes and all FAQ answers on the page. */
+body .app-layout .seo-section,
+body .app-layout .faq-block{
+ margin:32px 0 0;padding:24px var(--margin) 0;
+ scroll-margin-top:72px;min-width:0;
+}
+body .app-layout .seo-section{
+ --balance:repeat(2,minmax(0,1fr));--gutter:24px;
+ gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+body .app-layout .seo-text{grid-template-columns:inherit;gap:16px 24px}
+body .app-layout .seo-section .seo-links-section .seo-links{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px
+}
+body .app-layout .seo-section .seo-links .seo-links__item{
+ min-width:0;gap:8px;align-items:center;text-align:left;
+ font-variation-settings:"wdth" 100;background:none;
+}
+body .app-layout .seo-section .seo-links__item b{margin-left:auto}
+body .app-layout .seo-section .seo-links__item:focus-visible,
+body .app-layout .faq-block .faq-block__question:focus-visible{
+ outline:2px solid var(--choice-focus);outline-offset:-2px
+}
+body .app-layout .faq-block .faq-block__title{margin-bottom:16px}
+body .app-layout .faq-block .faq-block__list{gap:8px}
+body .app-layout .faq-block .faq-block__question{
+ gap:16px;padding:16px;min-height:56px;font:550 16px/24px var(--rail-font);color:var(--paper-ink)
+}
+body .app-layout .faq-block .faq-block__answer{padding:0 16px 16px}
+body .app-layout .faq-block details[open] .faq-block__arrow{color:var(--accent-ink)}
+
+/* The mark, copyright and stamps share the first row above the link groups. */
+body footer.folio-end{margin-top:32px;padding:24px var(--margin) 32px;gap:16px}
+body footer.folio-end .foot-grid{
+ grid-template-columns:minmax(208px,1.3fr) 1.15fr 1fr 1fr;gap:24px var(--g);min-width:0
+}
+body footer.folio-end .foot-group{gap:0;min-width:0}
+body footer.folio-end .foot-group:first-child{
+ display:grid;grid-column:1/-1;grid-template-columns:1fr auto;
+ align-items:center;gap:0 16px;justify-items:start;
+}
+body footer.folio-end .foot-contacts{
+ margin:0;gap:16px;grid-row:1/3;grid-column:2;align-self:center
+}
+body footer.folio-end .foot-group strong{margin-bottom:8px}
+body footer.folio-end .foot-group:not(:first-child)>a,
+body footer.folio-end .foot-policies :is(a,button){
+ display:flex;align-items:center;min-height:40px;white-space:normal;
+}
+body footer.folio-end .foot-policies{padding-top:16px;gap:0 24px}
+body footer.folio-end p{text-wrap:pretty;overflow-wrap:anywhere}
+
+/* Home uses a modal banner, the journal uses a native dialog. */
+body .cookie-banner[role=dialog]{
+ position:fixed;inset:0;display:grid;place-items:center;pointer-events:auto;
+ background:#0009;padding:16px;z-index:1100;
+}
+body .cookie-banner .cookie-banner__content,body.side-blog dialog.notice{
+ display:flex;flex-direction:column;align-items:stretch;gap:16px;
+ width:min(100%,416px);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+ color:var(--paper-ink);background:#222220;border:none;border-radius:4px;
+ padding:24px;overflow:auto;overscroll-behavior:contain;
+}
+body.side-blog dialog.notice{position:fixed;inset:0;margin:auto}
+body.side-blog dialog.notice:not([open]){display:none}
+body .cookie-banner .cookie-banner__text,body.side-blog dialog.notice p{
+ font:450 16px/24px var(--rail-font);color:var(--paper-ink);text-align:left;margin:0
+}
+body .cookie-banner .cookie-banner__button,body.side-blog dialog.notice button{
+ width:100%;margin:0
+}
+
+@media(min-width:928px){
+ body .app-layout .seo-section .seo-links-section .seo-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:719px){
+ body .app-layout .seo-section{grid-template-columns:minmax(0,1fr);gap:16px}
+ body .app-layout .seo-section>h2,body .app-layout .faq-block .faq-block__title{
+  font-size:32px;line-height:32px;text-wrap:balance
+ }
+ body .app-layout .seo-text{grid-template-columns:minmax(0,1fr)}
+ body .app-layout .seo-links-section{margin-top:8px}
+ body footer.folio-end .foot-grid{grid-template-columns:1.1fr 1fr}
+ body footer.folio-end .foot-group strong{font-size:16px;line-height:20px;font-variation-settings:"wdth" 90}
+ body footer.folio-end .foot-policies{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:374px){
+ html[lang=ru] body footer.folio-end .foot-group:is(:nth-child(2),:nth-child(3)) strong{
+  min-height:40px;display:flex;align-items:end
+ }
+}
+@media(min-width:464px) and (max-width:719px){
+ body .app-layout .seo-section .seo-links-section .seo-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

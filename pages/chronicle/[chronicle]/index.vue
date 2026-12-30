@@ -1,59 +1,8 @@
 <template>
   <div class="chronicle-page">
-    <div class="page-wrapper">
-      <Breadcrumbs />
-      <div class="page-header">
-        <h1>{{ h1 }}</h1>
-        <ClientOnly>
-          <span v-if="filteredServers.length" class="servers-count">{{ $t('common.found') }} {{ filteredServers.length }} {{ pluralServers(filteredServers.length, locale) }}</span>
-        </ClientOnly>
-      </div>
-
-      <MobileFilters />
-
-      <div class="page-layout">
-      <div class="servers-column">
-        <div v-if="filteredServers.length > 0" class="categories-grid">
-          <div class="category-col">
-            <div
-              v-for="category in categories.leftColumn"
-              :key="category.name"
-              class="server-category"
-            >
-              <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ $t(`serverCategories.${category.name}`) }}
-                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
-              </h2>
-              <div class="servers-grid">
-                <ServerCard
-                  v-for="server in category.servers"
-                  :key="server.id"
-                  :server="server"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="category-col">
-            <div
-              v-for="category in categories.rightColumn"
-              :key="category.name"
-              class="server-category"
-            >
-              <h2 :class="['category-title', { 'category-title--top': isTopCategory(category.name) }]">
-                {{ $t(`serverCategories.${category.name}`) }}
-                <span v-if="getCategoryDate(category.name, now, locale)" class="category-date">{{ getCategoryDate(category.name, now, locale) }}</span>
-              </h2>
-              <div class="servers-grid">
-                <ServerCard
-                  v-for="server in category.servers"
-                  :key="server.id"
-                  :server="server"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div v-else-if="neighborServers.length" class="chronicle-fallback">
+    <CatalogView :h1="h1" :servers="filteredServers">
+      <template #empty>
+        <div v-if="neighborServers.length" class="chronicle-fallback">
           <p class="chronicle-fallback__note">
             {{ $t('chroniclePage.fallbackPrefix', { name: chronicleName }) }}
             <template v-for="(n, i) in neighborChronicles" :key="n.slug">
@@ -71,13 +20,8 @@
         <div v-else class="no-servers">
           <p>{{ $t('common.noServers') }}</p>
         </div>
-      </div>
-
-      <div class="filters-column">
-        <FiltersPanel />
-      </div>
-    </div>
-    </div>
+      </template>
+    </CatalogView>
 
     <SeoSection
       :title="$t('chroniclePage.seoTitle', { name: chronicleName })"
@@ -223,19 +167,3 @@ useHead(() => ({
   ],
 }))
 </script>
-
-<style scoped>
-.chronicle-page {
-  padding: var(--spacing-lg) 0;
-}
-
-.chronicle-fallback__note {
-  margin: 0 0 var(--spacing-md);
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.chronicle-fallback__note a {
-  color: var(--text-primary);
-}
-</style>
