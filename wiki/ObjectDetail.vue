@@ -97,11 +97,7 @@
         <a v-if="canPlot(p)" class="w-button" :href="w.href('map/'+p.id)"><UiIcon name="map"/>{{w.t('Показать на карте','Show on map')}}</a>
       </div>
     </section>
-    <section class="w-server-bridge">
-      <h2>{{w.t('Серверы '+w.world.title+' на L2GM',w.world.title+' servers on L2GM')}}</h2>
-      <p>{{w.t('Выберите сервер по рейтам и дате открытия.','Choose a server by rates and launch date.')}}</p>
-      <a class="w-button" :href="w.site('/chronicle/'+(w.p.world==='h5'?'high-five':'interlude')+'/')">{{w.t('Смотреть серверы '+w.world.title,'Browse '+w.world.title+' servers')}}<UiIcon name="arrow-up-right"/></a>
-    </section>
+    <ServerBridge/>
     <Related :list="similar" :title="similarTitle"/>
   </aside>
 </template>
@@ -114,6 +110,7 @@ import Loot from './Loot.vue'
 import Attributes from './Attributes.vue'
 import GameIcon from './GameIcon.vue'
 import UiIcon from './UiIcon.vue'
+import ServerBridge from './ServerBridge.vue'
 const {e}=defineProps({e:Object})
 const w=useWiki(),item=e.group==='items',area=e.group==='locs'
 const notes={

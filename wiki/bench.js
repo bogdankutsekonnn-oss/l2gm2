@@ -90,8 +90,26 @@ export function createBench(){
  }
  function copy(){
   const shopping=plan.value.shopping.filter(v=>v.buy)
-  const lines=shopping.map(r=>w.name(w.db.items[r.id])+' ×'+w.fmt(r.buy))
-  w.copy([w.t('Покупки для ','Shopping list for ')+w.world.title,...lines].join('\n'))
+  const targetSummary=b.goals.map(g=>{
+   const r=w.db.recipes[g.rid]
+   return w.name(w.db.items[g.id])+(r&&r.rate<100?` (${r.rate}%)`:'')+' ×'+w.fmt(g.qty)
+  }).join(', ')
+  const lines=shopping.map(r=>{
+   const pricePart=r.cost!=null&&r.cost>0?` — ${w.fmt(r.cost)} ${w.t('аден','Adena')}`:''
+   return `- ${w.name(w.db.items[r.id])} ×${w.fmt(r.buy)}${pricePart}`
+  })
+  const out=[
+   `${w.t('Крафт','Crafting')} (${w.world.title}): ${targetSummary}`,
+   '',
+   ...lines,
+  ]
+  if(plan.value.cost>0){
+   const rates=[...new Set(b.goals.map(g=>w.db.recipes[g.rid]?.rate||100))]
+   const singleLow=rates.length===1&&rates[0]<100?rates[0]:null
+   const expPart=singleLow?` (${w.t('с учётом шанса','expected at')} ${singleLow}%: ~${w.fmt(Math.round(plan.value.cost*100/singleLow))})`:''
+   out.push('',`${w.t('Итого','Total')}: ${plan.value.unknown?w.t('от ','from '):''}${w.fmt(plan.value.cost)} ${w.t('аден','Adena')}${expPart}`)
+  }
+  w.copy(out.join('\n'))
  }
  function share(){
   const link=include=>new URL(w.href(include?snapshotPath():address()),location.href).href

@@ -66,6 +66,7 @@
             <div><dt>{{w.t('Позиций к покупке','Materials to buy')}}</dt><dd>{{w.fmt(plan.missingTypes)}}</dd></div>
             <div><dt>{{w.t('Общий расход MP','Total MP')}}</dt><dd class="w-mp">{{w.fmt(plan.mp)}}</dd></div>
             <div class="wc-price"><dt>{{w.t('Стоимость в аденах','Total in Adena')}}</dt><dd class="w-money"><GameIcon :name="w.db.items[57]?.icon" :size="24"/><span>{{cost}}</span></dd></div>
+            <div v-if="expectedInfo" class="wc-expected"><dt>{{expectedInfo.rate?w.t('С шансом '+expectedInfo.rate+'%','At '+expectedInfo.rate+'% rate'):w.t('С учётом шанса','Expected cost')}}</dt><dd class="w-money">~{{expectedInfo.text}}</dd></div>
           </dl>
           <button type="button" data-wc="copy" data-shopping class="w-button wc-copy" :disabled="!plan.missingTypes" @click="ctx.copy"><UiIcon name="copy"/>{{w.t('Скопировать покупки','Copy shopping list')}}</button>
         </section>
@@ -165,6 +166,15 @@ const itemName=g=>w.name(w.db.items[g.id])
 const examples=computed(()=>[...new Set([84,7575,79,6579,1891,1883,1880,1463,...Object.keys(w.db.makers).map(Number)])].filter(k=>w.db.makers[k]).slice(0,4).map(k=>w.db.items[k]))
 const uncertain=computed(()=>b.goals.some(g=>w.db.recipes[g.rid]?.rate<100&&plan.value.roots.some(n=>n.id===g.id&&n.attempts)))
 const cost=computed(()=>plan.value.unknown&&!plan.value.cost?w.t('Нет цен','No prices'):(plan.value.unknown?w.t('от ','from '):'')+w.fmt(plan.value.cost))
+const expectedInfo=computed(()=>{
+ if(!uncertain.value||!plan.value.cost)return null
+ const activeGoals=b.goals.filter(g=>plan.value.roots.some(n=>n.id===g.id&&n.attempts))
+ const rates=[...new Set(activeGoals.map(g=>w.db.recipes[g.rid]?.rate||100))]
+ const rate=rates.length===1&&rates[0]<100?rates[0]:Math.min(...rates)
+ if(!(rate>0&&rate<100))return null
+ const expected=Math.round(plan.value.cost*100/rate)
+ return {rate:rates.length===1?rate:null,text:(plan.value.unknown?w.t('от ','from '):'')+w.fmt(expected)}
+})
 const roots=computed(()=>plan.value.roots.filter(n=>!b.hide||n.missing))
 const shopping=computed(()=>b.tab==='shopping')
 const shortage=computed(()=>shopping.value?w.t('Купить','To buy'):w.t('Не хватает','Missing'))

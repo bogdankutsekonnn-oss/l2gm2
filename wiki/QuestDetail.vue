@@ -64,6 +64,7 @@
     </section>
     <Related :list="profs" :title="w.t('Доступные классы','Eligible classes')"/>
     <Related :list="boss?[boss]:[]" :title="w.t('Босс','Boss')"/>
+    <ServerBridge/>
   </aside>
 </template>
 <script setup>
@@ -77,6 +78,7 @@ import Related from './Related.vue'
 import RichText from './RichText.vue'
 import QuestStep from './QuestStep.vue'
 import Rewards from './Rewards.vue'
+import ServerBridge from './ServerBridge.vue'
 const {q}=defineProps({q:Object})
 const w=useWiki()
 const plan=computed(()=>w.plan(q))

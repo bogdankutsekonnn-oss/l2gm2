@@ -165,6 +165,29 @@ await Promise.all(
   }),
 )
 
+// Проверяем, что живой /wiki/ и главная реально загружают свои _nuxt/*.js и *.css
+// (ловит рассинхрон хэшей при частичном деплое с INCLUDE_WIKI=0).
+for (const probePath of ['/', '/wiki/']) {
+  try {
+    const res = await fetch(`${BASE}${probePath}`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) })
+    if (!res.ok) {
+      failures.push(`HTTP ${res.status} при проверке ассетов ${probePath}`)
+      continue
+    }
+    const html = await res.text()
+    const assets = [...new Set([...html.matchAll(/(?:src|href)=["'](\/_nuxt\/[^"']+\.(?:js|css))["']/g)].map((m) => m[1]))].slice(0, 8)
+    for (const asset of assets) {
+      const aRes = await fetch(`${BASE}${asset}`, { method: 'HEAD', headers: { 'user-agent': UA }, signal: AbortSignal.timeout(15000) })
+      const ct = aRes.headers.get('content-type') || ''
+      if (!aRes.ok || ct.includes('text/html')) {
+        failures.push(`битый ассет ${asset} со страницы ${probePath} (HTTP ${aRes.status}, ${ct})`)
+      }
+    }
+  } catch (e) {
+    failures.push(`ошибка проверки ассетов ${probePath}: ${e.message}`)
+  }
+}
+
 if (failures.length) {
   console.error(`\nЖивой сайт отдаёт битые страницы — ${failures.length} шт.:`)
   for (const f of failures.sort()) console.error(`  • ${f}`)

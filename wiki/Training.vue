@@ -60,6 +60,7 @@
     <Related :list="next" :title="w.t('Следующая профессия','Next class')"/>
     <Related :list="siblings" :title="w.t('Другие ветки','Other paths')"/>
     <section v-if="guide" class="w-panel"><h2>{{w.t('Из блога','From the blog')}}</h2><a class="w-row" :href="w.site('/blog/'+guide.slug+'/')">{{guide.title}}<UiIcon name="arrow-up-right"/></a></section>
+    <ServerBridge/>
   </aside>
 </template>
 <script setup>
@@ -72,6 +73,7 @@ import UiIcon from './UiIcon.vue'
 import Related from './Related.vue'
 import EntityLink from './EntityLink.vue'
 import DropSelect from './DropSelect.vue'
+import ServerBridge from './ServerBridge.vue'
 const {c}=defineProps({c:Object})
 const w=useWiki(),notes=ref(true),more=reactive({})
 onMounted(()=>{notes.value=w.read('notes',true)!==false})

@@ -29,6 +29,7 @@
     </section>
     <Related :list="quests" :title="w.t('В квестах','Related quests')"/>
     <Related :list="other" :title="w.t('Другие умения','Other skills')"/>
+    <ServerBridge/>
   </aside>
 </template>
 <script setup>
@@ -38,6 +39,7 @@ import UiIcon from './UiIcon.vue'
 import Related from './Related.vue'
 import EntityLink from './EntityLink.vue'
 import DropSelect from './DropSelect.vue'
+import ServerBridge from './ServerBridge.vue'
 const {e}=defineProps({e:Object})
 const w=useWiki()
 const options=computed(()=>Object.keys(e.by).map(k=>[k,w.db.classes[k].en]))

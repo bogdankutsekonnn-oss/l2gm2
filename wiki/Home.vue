@@ -86,6 +86,7 @@
     <div class="index-more">
       <Related :list="places" :title="w.topic('locs')" to="locs"/>
       <Related v-if="w.history.length" :title="w.t('Недавно открывали','Recently viewed')" to="recent" :list="w.history.slice(0,5).map(w.byPath).filter(Boolean)"/>
+      <ServerBridge/>
       <a class="w-all" :href="w.href('about')">{{w.t('О Вики L2GM','About L2GM Wiki')}}<UiIcon name="arrow-right" :size="16"/></a>
     </div>
   </div>
@@ -97,6 +98,7 @@ import {useWiki} from './useWiki.js'
 import GameIcon from './GameIcon.vue'
 import UiIcon from './UiIcon.vue'
 import Related from './Related.vue'
+import ServerBridge from './ServerBridge.vue'
 const w=useWiki()
 const tools=[['craft','anvil'],['map','map'],['hud','bookmark']]
 const starts=computed(()=>[['talking-island-village','human'],['elven-village','elf'],['dark-elven-village','darkelf'],['orc-village','orc'],['dwarven-village','dwarf'],['kamael-village','kamael']].filter(([id])=>w.db.locs[id]&&w.db.lists.quests.some(q=>q.loc===id)))
@@ -123,5 +125,5 @@ const columns=computed(()=>{
  ]
 })
 const places=computed(()=>['tower-of-insolence','antharas-lair','primeval-isle','forge-of-the-gods','ant-nest','cruma-tower','execution-grounds'].map(id=>w.db.locs[id]).filter(Boolean).slice(0,5))
-const bosses=computed(()=>[['baium',6658],['antaras',6656],['valakas',6657],['queen_ant',6660],['zaken',6659],['core',6662],['orfen',6661]].map(([k,i])=>[w.db.npcs[k],i]).filter(([e])=>e?.kind==='boss'))
+const bosses=computed(()=>[['baium',6658],['antaras',6656],['valakas',6657],['npc-29179',16025],['queen_ant',6660],['zaken',6659],['core',6662],['orfen',6661]].map(([k,i])=>[w.db.npcs[k],i]).filter(([e])=>e?.kind==='boss'))
 </script>

@@ -160,6 +160,10 @@ jobs:
               --exclude='en/wiki/'
               --exclude='wiki-media/'
               --exclude='sitemap-wiki.xml'
+              # Критично: старые HTML в /wiki/ ссылаются на хэши _nuxt/*.js/.css
+              # от прошлой полной сборки Вики. Без protect --delete-after сносит их,
+              # и вся клиентская гидрация Вики падает в 404 до следующей полной сборки.
+              --filter='P _nuxt/***'
             )
           fi
 
