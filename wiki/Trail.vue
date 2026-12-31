@@ -24,13 +24,23 @@ const previous=computed(()=>w.previous?parseWiki('#wiki/'+w.previous.route):null
 function filtered(p){
  const val=k=>p.params.get(k)
  if(p.group==='find')return val('q')
- if(val('loc')&&w.db.locs[val('loc')])return w.name(w.db.locs[val('loc')])
- if(val('prof')&&w.db.classes[val('prof')])return w.name(w.db.classes[val('prof')])
- if(val('race'))return w.race(val('race'))||val('race')
- if(val('region')){const place=w.db.lists.locs.find(e=>e.region===val('region'));if(place)return w.t(place.area,place.areaEn)}
+ const parts=[]
  const kind=w.text(kinds[p.group]?.[val('kind')])
- if(kind||val('grade'))return [kind||w.t('Ранг','Grade'),val('grade')].filter(Boolean).join(' ')
- if(val('min')||val('max'))return w.t('Квесты по уровню','Quests by level')
+ if(kind||val('grade'))parts.push([kind||(val('grade')?w.t('Ранг','Grade'):''),val('grade')].filter(Boolean).join(' '))
+ if(val('race'))parts.push(w.race(val('race'))||val('race'))
+ if(val('prof')&&w.db.classes[val('prof')])parts.push(w.name(w.db.classes[val('prof')]))
+ if(val('region')){const place=w.db.lists.locs.find(e=>e.region===val('region'));if(place)parts.push(w.t(place.area,place.areaEn))}
+ if(val('loc')&&w.db.locs[val('loc')])parts.push(w.name(w.db.locs[val('loc')]))
+ if(val('repeat')==='1')parts.push(w.t('Повторяемые','Repeatable'))
+ else if(val('repeat')==='0')parts.push(w.t('Одноразовые','One-time'))
+ if(val('loot')==='drop')parts.push(w.t('С дропом','Has drops'))
+ else if(val('loot')==='spoil')parts.push(w.t('Со спойлом','Has spoil'))
+ if(val('min')||val('max')){
+  const lo=val('min'),hi=val('max')
+  parts.push(w.t('Ур. ','Lv. ')+(lo&&hi?lo+'–'+hi:lo?lo+'+':'1–'+hi))
+ }
+ if(val('filter'))parts.push('«'+val('filter')+'»')
+ if(parts.length)return parts.join(', ')
  if(val('view')==='list')return w.t('Список профессий','Class list')
  return ''
 }

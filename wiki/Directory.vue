@@ -276,9 +276,16 @@ const list=computed(()=>{
  const mode=sort||(g==='items'?'id':['quests','skills','npcs'].includes(g)?'level':g==='find'?'':'name')
  if(mode==='name')a.sort(title)
  if(mode==='id')a.sort((a,b)=>collator.compare(String(a.num||a.id),String(b.num||b.id)))
- if(mode.startsWith('level'))a.sort((a,b)=>Number(!a.level)-Number(!b.level)||((a.level||0)-(b.level||0))*(mode==='level'?1:-1)||Number(b.kind==='start')-Number(a.kind==='start')||title(a,b))
+ if(mode==='level')a.sort((a,b)=>Number(!a.level)-Number(!b.level)||((a.level||0)-(b.level||0))||Number(b.kind==='start')-Number(a.kind==='start')||title(a,b))
+ if(mode==='level-desc')a.sort((a,b)=>Number(!a.level)-Number(!b.level)||((b.high||b.level||0)-(a.high||a.level||0))||((b.level||0)-(a.level||0))||title(a,b))
  if(mode.startsWith('price'))a.sort((a,b)=>a.price&&b.price?(a.price-b.price)*(mode==='price'?1:-1):Number(!!b.price)-Number(!!a.price))
- if(mode==='grade')a.sort((a,b)=>grades.indexOf(a.grade)-grades.indexOf(b.grade))
+ if(mode==='grade')a.sort((a,b)=>{
+  const ga=grades.indexOf(a.grade),gb=grades.indexOf(b.grade)
+  if(ga<0&&gb<0)return title(a,b)
+  if(ga<0)return 1
+  if(gb<0)return -1
+  return gb-ga||title(a,b)
+ })
  return a
 })
 const size=30

@@ -95,7 +95,13 @@ const list=computed(()=>{
   else if(by==='qty')d=((a.high-b.high)||(a.low-b.low))*dir
   else if(by==='tier'){
    if(props.source)d=((a.obj.level||0)-(b.obj.level||0))*dir
-   else d=(grades.indexOf(a.obj.grade)-grades.indexOf(b.obj.grade))*dir
+   else{
+    const ga=grades.indexOf(a.obj.grade),gb=grades.indexOf(b.obj.grade)
+    if(ga<0&&gb<0)d=0
+    else if(ga<0)d=1
+    else if(gb<0)d=-1
+    else d=(ga-gb)*dir
+   }
   }
   else d=collator.compare(w.name(a.obj),w.name(b.obj))*dir
   return d||b.chance-a.chance||collator.compare(w.name(a.obj),w.name(b.obj))

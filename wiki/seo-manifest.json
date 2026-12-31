@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T22:04:50.363Z",
+  "generatedAt": "2026-12-30T22:50:48.634Z",
   "defaultWorld": "il",
   "worlds": {
     "il": {
-      "file": "wiki-media/db/il-a85777f412a3.bin",
-      "bytes": 1238682,
+      "file": "wiki-media/db/il-3770f0e8251c.bin",
+      "bytes": 1272704,
       "seo": {
         "quests": 341,
         "classes": 89,
@@ -15,8 +15,8 @@
       }
     },
     "h5": {
-      "file": "wiki-media/db/h5-dfef905397cc.bin",
-      "bytes": 1633617,
+      "file": "wiki-media/db/h5-c85bb63e243b.bin",
+      "bytes": 1685990,
       "seo": {
         "quests": 531,
         "classes": 103,

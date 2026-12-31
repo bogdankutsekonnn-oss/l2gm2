@@ -97,7 +97,7 @@
   .w-tree-switch a {flex:1}
   #wiki .w-race-nav .folio-chip {padding:0 8px}
   #wiki .w-role-key button {display:none}
-  .w-role-key select {display:block;flex:1}
+  .w-role-key select {display:inline-flex;align-items:center;line-height:normal;flex:1}
   .w-diagram {display:none}
   .w-race-art {width:224px;right:-32px}
   .wt-legend {max-width:60%;text-shadow:0 1px 8px #000}
@@ -144,7 +144,7 @@
 #w-map-note p {margin:0}
 #w-map-note a {color:var(--choice-focus)}
 #wiki .w-map-list {display:grid;position:relative;align-items:center;width:min(100%,352px)}
-#wiki .w-map-list select {width:100%;padding:0 40px;height:48px;appearance:none;text-overflow:ellipsis}
+#wiki .w-map-list select {display:inline-flex;align-items:center;line-height:normal;width:100%;padding:0 40px;height:48px;appearance:none;text-overflow:ellipsis}
 #wiki .w-map-list svg {pointer-events:none;position:absolute;inset:auto 16px auto auto}
 #wiki .w-map-list svg:first-child {left:16px;color:var(--accent-ink)}
 .w-map-region {display:grid;gap:16px}

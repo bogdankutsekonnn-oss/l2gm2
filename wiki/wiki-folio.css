@@ -120,10 +120,9 @@ body.wiki-page main.has-cover::before {
   padding-inline: 8px;
 }
 
-/* Fix Chromium 152+ native select::picker-icon & top-aligned label regression */
-#wiki select {
-  display: inline-flex;
-  align-items: center;
+/* Fix Chromium 152+ native select::picker-icon & top-aligned label regression.
+ * Keep display untouched here so component display:none rules (like .w-role-key select on desktop) keep priority. */
+:where(#wiki) select {
   line-height: normal;
   white-space: nowrap;
 }

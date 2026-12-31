@@ -101,7 +101,9 @@
 .w-levels input::-webkit-inner-spin-button,.w-levels input::-webkit-outer-spin-button {appearance:none;margin:0}
 .w-select {position:relative;display:flex;min-width:0;align-items:center}
 .w-select select {
-  display:block;
+  display:inline-flex;
+  align-items:center;
+  line-height:normal;
   appearance:none;
   width:100%;
   min-width:0;

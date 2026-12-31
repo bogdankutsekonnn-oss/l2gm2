@@ -10,8 +10,17 @@ const termSynonyms={
  ворпал:'vorpal',верпес:'vorpal',веспер:'vesper',венера:'vesper',венеры:'vesper',
  мойрай:'moirai',морай:'moirai',дестино:'moirai',элегия:'elegia',элегии:'elegia',
  династия:'dynasty',дино:'dynasty',икарус:'icarus',икар:'icarus',фрея:'freya',фреи:'freya',
+ биш:'bishop',бишоп:'bishop',бд:'bladedancer',свс:'swordsinger',пп:'prophet',глад:'gladiator',
+ дестр:'destroyer',хавк:'hawkeye',некр:'necromancer',сорк:'sorcerer',сх:'spellhowler',
+ мм:'spellsinger',варк:'warcryer',овер:'overlord',тх:'treasure',ав:'abyss',пв:'plain',
+ сыр:'silver',фр:'phantom',пал:'paladin',тк:'temple',шк:'shillien knight',спойлер:'bounty',крафтер:'warsmith',
 }
-export const matchWord=(hay,w)=>hay.includes(w)||(termSynonyms[w]?hay.includes(termSynonyms[w]):false)
+export const matchWord=(hay,w)=>{
+ if(hay.includes(w))return true
+ if(termSynonyms[w]&&hay.includes(termSynonyms[w]))return true
+ if(w.length>=5&&/[аяуеыиою]$/.test(w)&&hay.includes(w.slice(0,-1)))return true
+ return false
+}
 export const media=path=>globalThis.__WIKI_MEDIA__?.[path]||'/wiki-media/'+path
 export function joinQuery(path,values={}){
  const [base,search]=path.split('?')
@@ -59,6 +68,7 @@ const aliases={
  'classes/spoiler':'спойлер гном спойл',
  'classes/bounty_hunter':'спойлер гном спойл бх bh',
  'locs/tower-of-insolence':'тои toi',
+ 'locs/cruma-tower':'крума башня крумы cruma',
  'locs/antharas-lair':'лоа логово антараса loa',
  'locs/forge-of-the-gods':'фог fog кузница богов',
  'npcs/queen_ant':'ак aq qa королева муравьев queen ant',
