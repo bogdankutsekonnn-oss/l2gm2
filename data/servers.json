@@ -1839,6 +1839,21 @@
     "expiresAt": null
   },
   {
+    "id": 758,
+    "name": "L2REST",
+    "url": "https://l2rest.eu/",
+    "chronicle": "Interlude+",
+    "rate": 8,
+    "startDate": "2027-01-02",
+    "cardType": "basic",
+    "icons": [],
+    "avatarUrl": null,
+    "ownerId": null,
+    "description": null,
+    "createdAt": "2026-12-31",
+    "expiresAt": null
+  },
+  {
     "id": 681,
     "name": "INTERLUDE-ONLINE",
     "url": "https://interlude-online.com",
