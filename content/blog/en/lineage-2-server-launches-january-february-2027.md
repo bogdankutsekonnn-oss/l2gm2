@@ -6,7 +6,7 @@ chronicles: ['high-five', 'interlude', 'essence', 'classic']
 image: '/images/blog/glavnye-starty-lineage-2-yanvar-fevral-2027.jpg'
 date: 2026-12-24
 publishedAt: '2026-12-24T14:17:17+03:00'
-updated: 2026-12-31
+updated: 2027-01-02
 slug: 'lineage-2-server-launches-january-february-2027'
 translationKey: 'glavnye-starty-lineage-2-yanvar-fevral-2027'
 faq:
@@ -100,6 +100,12 @@ More: [our Russia Lite article](/en/blog/lineage-2-lite-in-russia/), [4game anno
 ## January 15: L2Classic.club Floran x3
 
 A Classic server with ten progression stages, an initial level cap of 65, full C-grade and selected B-grade equipment. EXP/SP, adena and regular drops are announced at x3; raid bosses and quests at x1. Earlier announcements mentioned January 8, but the updated opening date is **January 15**. The final open beta is scheduled from January 4, 16:00 UTC to January 7, 16:00 UTC; check the forum for changes.
+
+### Proposed changes to EXP and Spoil
+
+After the first open beta, [the Floran team outlined plans](https://l2classic.club/forum/topic/130868-dev-spotlight-floran-development-update/) to remove the 10% Premium Account EXP bonus along with EXP boosts from achievements and daily login rewards. Stews would still grant 10% extra EXP.
+
+Under the proposal, a successful Spoil would yield twice as much Animal Bone and Iron Ore. Steel and Mithril Ore would stay at x1. The chance of a successful Spoil would stay the same.
 
 **Who should play:** fans of Classic and gradual world progression rather than Interlude specifically.
 
