@@ -197,6 +197,8 @@
             <ContentRenderer :value="article" />
           </div>
 
+          <LazyGuideServers v-if="hasGuideServers(article)" />
+
           <section
             v-if="faqItems.length"
             id="article-faq"
@@ -400,6 +402,7 @@
 </template>
 
 <script setup>
+import { hasGuideServers } from '~/utils/guideServers'
 import { formatFullDate, normalizeBlogEntry } from '~/utils/blogHelpers.js'
 import { isNewsCategory } from '~/utils/blogLocale.js'
 
